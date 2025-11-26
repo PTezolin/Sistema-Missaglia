@@ -1,0 +1,587 @@
+/* carousel.css - Sistema Hero Carousel para Missaglia Presentes */
+/* Versão: 2.1.0 - Correções mobile e otimizações */
+
+/* ===== VARIÁVEIS DO CARROSSEL ===== */
+:root {
+  --carousel-height-desktop: clamp(50vh, 65vh, 70vh);
+  --carousel-height-mobile: 30vh; /* 🔥 ALTERADO: 30vh para mobile */
+  --carousel-min-height: 400px;
+}
+
+/* ===== ESTRUTURA BASE DO HERO ===== */
+.hero-carousel {
+  position: relative;
+  width: 100%;
+  height: var(--carousel-height-desktop);
+  min-height: var(--carousel-min-height);
+  margin-top: calc(
+    var(--altura-primeira-navbar) + var(--altura-segunda-navbar)
+  );
+  overflow: hidden;
+}
+
+/* Container do Splide com altura total */
+.splide {
+  height: 100%;
+}
+
+.splide__track {
+  height: 100%;
+}
+
+.splide__list {
+  height: 100%;
+}
+
+.splide__slide {
+  height: 100%;
+  position: relative;
+}
+
+/* ===== SLIDES E IMAGENS ===== */
+.carousel-slide {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+/* Imagem de fundo com cover perfeito */
+.carousel-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 1;
+}
+
+.splide__slide.is-active .carousel-image {
+  transform: scale(1.05);
+}
+
+/* Gradiente sobre a imagem - MESMO GRADIENTE */
+.carousel-slide::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    85deg,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.75) 70%,
+    rgba(0, 0, 0, 0.2) 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ===== CONTEÚDO DOS SLIDES - MESMA ESTRUTURA ===== */
+.carousel-content {
+  position: relative;
+  z-index: 3;
+  color: var(--branco-primario);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+/* ESTILO UNIFICADO PARA TODOS OS SLIDES - MESMAS FONTES */
+.carousel-title {
+  font-family: var(--fonte-display); /* Parisienne */
+  font-size: var(--texto-hero);
+  font-weight: var(--peso-normal);
+  line-height: 1.1;
+  margin-bottom: var(--espacamento-sm);
+  letter-spacing: 1px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.5s ease 0.2s;
+
+  /* 🔥 CORREÇÃO: Evita quebra desnecessária no desktop */
+  white-space: nowrap;
+}
+
+.splide__slide.is-active .carousel-title {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.carousel-description {
+  font-family: var(--fonte-corpo); /* Cormorant Garamond */
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  font-weight: var(--peso-leve);
+  line-height: 1.4;
+  margin-bottom: var(--espacamento-md);
+  opacity: 0.95;
+  max-width: 700px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s ease 0.2s;
+}
+
+.splide__slide.is-active .carousel-description {
+  opacity: 0.95;
+  transform: translateY(0);
+}
+
+/* ===== POSICIONAMENTO DO CONTEÚDO - MESMA DISTRIBUIÇÃO ===== */
+
+/* Conteúdo alinhado à esquerda - MESMO ESTILO */
+.carousel-left {
+  text-align: left;
+  margin-left: 6rem;
+}
+
+.carousel-left .carousel-description {
+  max-width: 800px;
+}
+
+/* Conteúdo institucional centralizado - MESMO ESTILO */
+.carousel-center {
+  text-align: center;
+  margin: 0 auto;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  position: absolute;
+}
+
+.carousel-center .carousel-description {
+  margin: 0 auto;
+}
+
+/* Quebra de linha específica para mobile */
+.quebra-linha {
+  display: inline-block;
+}
+
+/* ===== BOTÕES - MESMO ESTILO ===== */
+.carousel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 2.2rem;
+  background: var(--preto-primario);
+  color: var(--branco-primario);
+  text-decoration: none;
+  border-radius: 36px;
+  font-family: var(--fonte-ui); /* Poppins */
+  font-weight: var(--peso-semi-negrito);
+  font-size: 0.85rem;
+  border: 2px solid var(--branco-primario);
+  transition: var(--transicao);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s ease 0.2s;
+}
+
+.splide__slide.is-active .carousel-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.carousel-btn:hover {
+  background: transparent;
+  color: var(--branco-primario);
+  transform: translateY(-2px);
+}
+
+/* ===== PAGINAÇÃO - MESMO ESTILO ===== */
+.splide__pagination {
+  bottom: var(--espacamento-lg);
+  gap: 8px;
+  padding: 0 var(--espacamento-lg);
+}
+
+.splide__pagination__page {
+  width: 32px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 1px;
+  border: none;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0.7;
+  transform-origin: center;
+
+  /* 🔥 CORREÇÃO: Torna os botões clicáveis em mobile */
+  cursor: pointer;
+}
+
+.splide__pagination__page:hover {
+  background: rgba(255, 255, 255, 0.8);
+  opacity: 1;
+  transform: scaleY(1.5);
+}
+
+.splide__pagination__page.is-active {
+  background: #f5f5f5;
+  opacity: 1;
+  transform: scaleX(1.2);
+  box-shadow: 0 2px 8px rgba(219, 219, 219, 0.4);
+}
+
+/* Esconde setas de navegação padrão do Splide */
+.splide__arrows {
+  display: none;
+}
+
+/* ===== RESPONSIVIDADE CARROSSEL COM NAVBAR MOBILE ===== */
+
+/* Tablet (1024px - 768px) - Ajustes de escala */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .carousel-left {
+    margin-left: 4rem; /* Redução sutil da margem */
+  }
+
+  .carousel-title {
+    font-size: clamp(2.2rem, 4.5vw, 3.5rem); /* Escala suave */
+  }
+}
+
+/* Tablet (768px) - Transição para mobile */
+@media (max-width: 768px) {
+  .hero-carousel {
+    margin-top: var(--altura-navbar-mobile);
+    height: 40vh;
+    min-height: 280px;
+  }
+
+  /* CONTEÚDO MAIS COMPACTO HORIZONTALMENTE NO MOBILE */
+  .carousel-content {
+    text-align: center;
+    padding: 0 var(--espacamento-md);
+    width: 90%;
+    margin: 0 auto;
+    max-width: 400px;
+  }
+
+  /* 🔥 CORREÇÃO: Apenas slide institucional centralizado */
+  .carousel-center {
+    margin-left: 0;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  /* 🔥 CORREÇÃO: Slides não-institucionais mantêm alinhamento à esquerda */
+  .carousel-left {
+    margin-left: 2rem !important; /* 🔥 MANTÉM MARGEM ESQUERDA */
+    text-align: left; /* 🔥 MANTÉM ALINHAMENTO ESQUERDA */
+    width: auto; /* 🔥 LARGURA AUTOMÁTICA */
+    max-width: 75%; /* 🔥 LARGURA MÁXIMA REDUZIDA */
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%); /* 🔥 APENAS VERTICAL */
+  }
+
+  /* 🔥 NOVA SOLUÇÃO: Título maior apenas para o primeiro slide em mobile */
+  .carousel-center .carousel-title {
+    font-size: clamp(2rem, 4.5vw, 2.8rem) !important; /* 🔥 FONTE MAIOR */
+    white-space: normal;
+    line-height: 1.2;
+    margin-bottom: 0.8rem;
+  }
+
+  /* Tipografia mobile padrão para outros slides */
+  .carousel-title {
+    font-size: clamp(1.6rem, 3.8vw, 2.2rem);
+    margin-bottom: 1rem;
+    line-height: 1.3;
+    white-space: normal;
+  }
+
+  .carousel-description {
+    font-size: clamp(0.9rem, 1.6vw, 1.1rem);
+    margin: 0 auto 1.5rem;
+    max-width: 320px;
+    line-height: 1.4;
+  }
+
+  /* 🔥 CORREÇÃO: Descrição à esquerda para slides não-institucionais */
+  .carousel-left .carousel-description {
+    margin: 0 0 1.5rem 0; /* 🔥 REMOVE margin-auto, mantém à esquerda */
+    max-width: 300px; /* 🔥 LARGURA REDUZIDA */
+    text-align: left; /* 🔥 GARANTE ALINHAMENTO ESQUERDA */
+  }
+
+  /* Botão mobile com melhor margem */
+  .carousel-btn {
+    padding: 0.8rem 2rem;
+    font-size: 0.8rem;
+    margin-top: 1rem;
+  }
+
+  /* 🔥 CORREÇÃO: Botão à esquerda para slides não-institucionais */
+  .carousel-left .carousel-btn {
+    margin-left: 0; /* 🔥 GARANTE ALINHAMENTO ESQUERDA */
+  }
+
+  /* Paginação mobile */
+  .splide__pagination {
+    bottom: var(--espacamento-md);
+  }
+
+  .splide__pagination__page {
+    width: 24px;
+    height: 3px;
+  }
+
+  .quebra-linha {
+    display: block;
+    margin-top: 0.5rem;
+  }
+}
+
+/* Mobile Pequeno (480px) - Conteúdo ainda mais compacto */
+@media (max-width: 480px) {
+  .hero-carousel {
+    margin-top: var(--altura-navbar-mobile);
+    height: 30vh;
+    min-height: 220px;
+  }
+
+  /* CONTEÚDO AINDA MAIS COMPACTO */
+  .carousel-content {
+    padding: 0 var(--espacamento-sm);
+    width: 88%;
+    max-width: 400px;
+  }
+
+  /* 🔥 CORREÇÃO: Slides não-institucionais mantêm alinhamento à esquerda */
+  .carousel-left {
+    margin-left: 1.5rem !important; /* 🔥 MARGEM REDUZIDA MAS MANTIDA */
+    text-align: left;
+    width: auto;
+    max-width: 100%; /* 🔥 LARGURA MÁXIMA AJUSTADA */
+    left: 0;
+    transform: translateY(-50%);
+  }
+
+  .carousel-center {
+    width: 88%;
+    max-width: 350px;
+  }
+
+  /* 🔥 NOVA SOLUÇÃO: Título ainda maior para primeiro slide em mobile pequeno */
+  .carousel-center .carousel-title {
+    margin-top: -1rem;
+    font-size: clamp(2.1rem, 4.2vw, 2.4rem) !important; /* 🔥 FONTE MAIOR */
+    white-space: normal;
+    line-height: 1.2;
+    margin-bottom: 1.2rem;
+  }
+
+  .carousel-center .carousel-description {
+    font-size: clamp(1rem, 1.4vw, 1rem);
+    max-width: 100%;
+  }
+
+  .carousel-title {
+    font-size: clamp(1.8rem, 3.2vw, 1.9rem);
+    margin-bottom: 0.8rem;
+    line-height: 1.25;
+  }
+
+  .carousel-description {
+    font-size: clamp(0.85rem, 1.4vw, 1rem);
+    max-width: 280px;
+    margin-bottom: 0.4rem;
+    line-height: 1.35;
+  }
+
+  /* 🔥 CORREÇÃO: Descrição à esquerda mantida */
+  .carousel-left .carousel-description {
+    margin: 0 0 0.4rem 0;
+    max-width: 260px;
+    text-align: left;
+  }
+
+  .carousel-btn {
+    padding: 0.5rem 1.6rem;
+    font-size: 0.6rem;
+    margin-top: 0.8rem;
+  }
+
+  .splide__pagination {
+    bottom: 1.2rem;
+  }
+
+  .splide__pagination__page {
+    width: 20px;
+    height: 2.5px;
+  }
+}
+
+/* Mobile Muito Pequeno (360px) - Ajuste máximo de compactação */
+@media (max-width: 360px) {
+  .hero-carousel {
+    margin-top: var(--altura-navbar-mobile);
+    height: 32vh;
+    min-height: 250px;
+  }
+
+  .carousel-content {
+    width: 85%;
+    max-width: 300px;
+  }
+
+  /* 🔥 CORREÇÃO: Slides não-institucionais mantêm alinhamento à esquerda */
+  .carousel-left {
+    margin-left: 1rem !important;
+    text-align: left;
+    width: auto;
+    max-width: 95%;
+    left: 0;
+    transform: translateY(-50%);
+  }
+
+  .carousel-center {
+    width: 85%;
+    max-width: 400px;
+  }
+
+  /* 🔥 NOVA SOLUÇÃO: Título otimizado para mobile muito pequeno */
+  .carousel-center .carousel-title {
+    margin-top: -0.5rem;
+    font-size: clamp(1.8rem, 4vw, 2.1rem) !important;
+    white-space: normal;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .carousel-center .carousel-description {
+    font-size: clamp(0.9rem, 1.2vw, 1rem);
+    max-width: 100%;
+    margin-bottom: 1rem;
+  }
+
+  .carousel-title {
+    font-size: clamp(1.4rem, 3vw, 1.7rem);
+    margin-bottom: 0.7rem;
+    line-height: 1.2;
+  }
+
+  .carousel-description {
+    font-size: clamp(0.8rem, 1.2vw, 0.9rem);
+    max-width: 100%;
+    line-height: 1.3;
+  }
+
+  /* 🔥 CORREÇÃO: Descrição à esquerda mantida */
+  .carousel-left .carousel-description {
+    margin: 0;
+    max-width: 100%;
+    text-align: left;
+  }
+
+  .carousel-btn {
+    padding: 0.4rem 1.2rem;
+    font-size: 0.5rem;
+    margin-top: 0.8rem;
+  }
+
+  .splide__pagination {
+    bottom: 1rem;
+  }
+
+  .splide__pagination__page {
+    width: 18px;
+    height: 2.5px;
+  }
+}
+
+/* Acessibilidade - Redução de movimento */
+@media (prefers-reduced-motion: reduce) {
+  .carousel-btn,
+  .splide__pagination__page,
+  .carousel-title,
+  .carousel-description {
+    transition: none;
+  }
+
+  .carousel-btn:hover {
+    transform: none;
+  }
+
+  .splide__slide.is-active .carousel-title,
+  .splide__slide.is-active .carousel-description,
+  .splide__slide.is-active .carousel-btn {
+    transform: none;
+  }
+}
+
+/* ===== ESTILOS PARA BANNER ÚNICO ===== */
+.banner-unico {
+  position: relative;
+  width: 100%;
+  height: var(--carousel-height-desktop);
+  min-height: var(--carousel-min-height);
+  overflow: hidden;
+}
+
+.banner-unico .carousel-slide {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+/* Remove paginação e navegação quando há apenas um banner */
+.banner-unico .splide__pagination,
+.banner-unico .splide__arrows {
+  display: none !important;
+}
+
+/* Ajustes responsivos para banner único */
+@media (max-width: 768px) {
+  .banner-unico {
+    height: 40vh;
+    min-height: 280px;
+  }
+}
+
+@media (max-width: 480px) {
+  .banner-unico {
+    height: 30vh;
+    min-height: 220px;
+  }
+}
+
+/* Garante que as animações funcionem mesmo sem Splide */
+.banner-unico .carousel-title,
+.banner-unico .carousel-description,
+.banner-unico .carousel-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== MELHORIAS DE PERFORMANCE ===== */
+.banner-unico .carousel-image {
+  animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

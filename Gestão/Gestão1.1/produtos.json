@@ -1,0 +1,764 @@
+[
+  {
+    "id": "banhada-13210301",
+    "nome": "Aliança Folheada a Ouro Lisa 3MM",
+    "categoria": "aliancas",
+    "subcategoria": "folhada-ouro",
+    "descricao": "Aliança folheada a ouro com design liso e anatômico de 3mm, perfeita para casamentos e compromissos.",
+    "tags": ["lisa", "anatômica", "tradicional", "clássica", "3mm", "folheada"],
+    "preco": 0,
+    "estoque": 12,
+    "imagens": {
+      "principal": "banhado/alianca-banhada-13210301.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/daa520?text=Aliança+Banhada",
+      "adicionais": []
+    },
+    "status": "ativo",
+    "destaque": "destaque"
+  },
+  {
+    "id": "banhada-3112",
+    "nome": "Aliança Folheada a Ouro Anatômica Reta 2MM",
+    "categoria": "aliancas",
+    "subcategoria": "folhada-ouro",
+    "descricao": "Aliança folheada a ouro com design anatômico reto de 2mm, ideal para quem busca elegância discreta.",
+    "tags": ["lisa", "anatômica", "reta", "clássica", "2mm", "folheada"],
+    "preco": 0,
+    "estoque": 10,
+    "imagens": {
+      "principal": "banhado/alianca-banhada-3112.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/daa520?text=Aliança+Banhada",
+      "adicionais": []
+    },
+    "status": "ativo",
+    "destaque": "destaque"
+  },
+  {
+    "id": "banhada-3111",
+    "nome": "Aliança Folheada a Ouro Anatômica Reta 4.5MM",
+    "categoria": "aliancas",
+    "subcategoria": "folhada-ouro",
+    "descricao": "Aliança folheada a ouro anatômica reta com 4.5mm de largura, combinando conforto e sofisticação.",
+    "tags": ["lisa", "anatômica", "reta", "clássica", "4.5mm", "folheada"],
+    "preco": 0,
+    "estoque": 8,
+    "imagens": {
+      "principal": "banhado/alianca-banhada-3111.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/daa520?text=Aliança+Banhada",
+      "adicionais": []
+    },
+    "status": "ativo",
+    "destaque": "destaque"
+  },
+  {
+    "id": "banhada-3107",
+    "nome": "Aliança Folheada a Ouro Anatômica Reta Lisa 3MM",
+    "categoria": "aliancas",
+    "subcategoria": "folhada-ouro",
+    "descricao": "Aliança folheada a ouro com design anatômico reto e liso de 3mm, para um visual clássico e elegante.",
+    "tags": ["lisa", "anatômica", "reta", "clássica", "3mm", "folheada"],
+    "preco": 0,
+    "estoque": 15,
+    "imagens": {
+      "principal": "banhado/alianca-banhada-3107.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/daa520?text=Aliança+Banhada",
+      "adicionais": []
+    },
+    "status": "ativo",
+    "destaque": "destaque"
+  },
+  {
+    "id": "banhada-3108",
+    "nome": "Aliança Folheada a Ouro Anatômica Quinada 2.7MM",
+    "categoria": "aliancas",
+    "subcategoria": "folhada-ouro",
+    "descricao": "Aliança folheada a ouro com design anatômico quinado de 2.7mm, oferecendo um toque moderno e confortável.",
+    "tags": ["lisa", "anatômica", "quinada", "moderna", "2.7mm", "folheada"],
+    "preco": 0,
+    "estoque": 9,
+    "imagens": {
+      "principal": "banhado/alianca-banhada-3108.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/daa520?text=Aliança+Banhada",
+      "adicionais": []
+    },
+    "status": "ativo",
+    "destaque": "destaque"
+  },
+  {
+    "id": "banhada-3109",
+    "nome": "Aliança Folheada a Ouro Lisa Quinada 3.5MM",
+    "categoria": "aliancas",
+    "subcategoria": "folhada-ouro",
+    "descricao": "Aliança folheada a ouro lisa com design quinado de 3.5mm, perfeita para quem busca modernidade e conforto.",
+    "tags": ["lisa", "anatômica", "quinada", "clássica", "3.5mm", "folheada"],
+    "preco": 0,
+    "estoque": 11,
+    "imagens": {
+      "principal": "banhado/alianca-banhada-3109.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/daa520?text=Aliança+Banhada",
+      "adicionais": []
+    },
+    "status": "ativo",
+    "destaque": "destaque"
+  },
+  {
+    "id": "banhada-3110",
+    "nome": "Aliança Folheada a Ouro Anatômica Quinada 4.8MM",
+    "categoria": "aliancas",
+    "subcategoria": "folhada-ouro",
+    "descricao": "Aliança folheada a ouro anatômica quinada com 4.8mm, combinando design moderno com máximo conforto.",
+    "tags": ["lisa", "anatômica", "quinada", "clássica", "4.8mm", "folheada"],
+    "preco": 0,
+    "estoque": 7,
+    "imagens": {
+      "principal": "banhado/alianca-banhada-3110.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/daa520?text=Aliança+Banhada",
+      "adicionais": []
+    },
+    "status": "ativo",
+    "destaque": "destaque"
+  },
+  {
+    "id": "banhada-3106",
+    "nome": "Aliança Folheada a Ouro Anatômica Quinada 6MM",
+    "categoria": "aliancas",
+    "subcategoria": "folhada-ouro",
+    "descricao": "Aliança folheada a ouro anatômica quinada com 6mm de largura, para um visual marcante e confortável.",
+    "tags": ["lisa", "anatômica", "quinada", "clássica", "6mm", "folheada"],
+    "preco": 0,
+    "estoque": 6,
+    "imagens": {
+      "principal": "banhado/alianca-banhada-3106.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/daa520?text=Aliança+Banhada",
+      "adicionais": []
+    },
+    "status": "ativo",
+    "destaque": "destaque"
+  },
+  {
+    "id": "banhada-3105",
+    "nome": "Aliança Folheada a Ouro Reta Lisa 6MM",
+    "categoria": "aliancas",
+    "subcategoria": "folhada-ouro",
+    "descricao": "Aliança folheada a ouro reta e lisa de 6mm, ideal para quem aprecia designs clássicos e elegantes.",
+    "tags": ["lisa", "anatômica", "reta", "clássica", "6mm", "folheada"],
+    "preco": 0,
+    "estoque": 8,
+    "imagens": {
+      "principal": "banhado/alianca-banhada-3105.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/daa520?text=Aliança+Banhada",
+      "adicionais": []
+    },
+    "status": "ativo",
+    "destaque": "destaque"
+  },
+  {
+    "id": "banhada-13240601",
+    "nome": "Aliança Folheada a Ouro Lisa 6MM com Zircônia",
+    "categoria": "aliancas",
+    "subcategoria": "folhada-ouro",
+    "descricao": "Aliança folheada a ouro lisa de 6mm com detalhes em zircônia, adicionando brilho e sofisticação.",
+    "tags": ["lisa", "anatômica", "zircônia", "clássica", "6mm", "folheada"],
+    "preco": 0,
+    "estoque": 10,
+    "imagens": {
+      "principal": "banhado/alianca-banhada-13240601.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/daa520?text=Aliança+Banhada",
+      "adicionais": []
+    },
+    "status": "ativo",
+    "destaque": "destaque"
+  },
+  {
+    "id": "banhada-13210601",
+    "nome": "Aliança Folheada a Ouro Lisa 6MM",
+    "categoria": "aliancas",
+    "subcategoria": "folhada-ouro",
+    "descricao": "Aliança folheada a ouro lisa de 6mm com acabamento tradicional, para momentos especiais.",
+    "tags": ["lisa", "anatômica", "tradicional", "clássica", "6mm", "folheada"],
+    "preco": 0,
+    "estoque": 12,
+    "imagens": {
+      "principal": "banhado/alianca-banhada-13210601.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/daa520?text=Aliança+Banhada",
+      "adicionais": []
+    },
+    "status": "ativo",
+    "destaque": "destaque"
+  },
+  {
+    "id": "banhada-13210401",
+    "nome": "Aliança Folheada a Ouro Lisa Quinada 4MM",
+    "categoria": "aliancas",
+    "subcategoria": "folhada-ouro",
+    "descricao": "Aliança folheada a ouro lisa com design quinado de 4mm, unindo tradição e modernidade.",
+    "tags": ["lisa", "anatômica", "quinada", "clássica", "4mm", "folheada"],
+    "preco": 0,
+    "estoque": 9,
+    "imagens": {
+      "principal": "banhado/alianca-banhada-13210401.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/daa520?text=Aliança+Banhada",
+      "adicionais": []
+    },
+    "status": "ativo",
+    "destaque": "destaque"
+  },
+  {
+    "id": "banhada-13210501",
+    "nome": "Aliança Folheada a Ouro Lisa 5MM",
+    "categoria": "aliancas",
+    "subcategoria": "folhada-ouro",
+    "descricao": "Aliança folheada a ouro lisa de 5mm, com design tradicional e acabamento impecável.",
+    "tags": ["lisa", "anatômica", "tradicional", "clássica", "5mm", "folheada"],
+    "preco": 0,
+    "estoque": 11,
+    "imagens": {
+      "principal": "banhado/alianca-banhada-13210501.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/daa520?text=Aliança+Banhada",
+      "adicionais": []
+    },
+    "status": "ativo",
+    "destaque": "destaque"
+  },
+  {
+    "id": "banhada-3203",
+    "nome": "Aliança Folheada a Ouro Anatômica 6MM com Friso Escovado Central",
+    "categoria": "aliancas",
+    "subcategoria": "folhada-ouro",
+    "descricao": "Aliança folheada a ouro anatômica de 6mm com friso escovado central, para um visual sofisticado.",
+    "tags": ["mista", "anatômica", "friso", "moderna", "6mm", "folheada"],
+    "preco": 0,
+    "estoque": 7,
+    "imagens": {
+      "principal": "banhado/alianca-banhada-3203.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/daa520?text=Aliança+Banhada",
+      "adicionais": []
+    },
+    "status": "ativo",
+    "destaque": "destaque"
+  },
+  {
+    "id": "banhada-3202",
+    "nome": "Aliança Folheada a Ouro Reta 6MM com Friso Escovado Central",
+    "categoria": "aliancas",
+    "subcategoria": "folhada-ouro",
+    "descricao": "Aliança folheada a ouro reta de 6mm com friso escovado central, elegante e moderna.",
+    "tags": [
+      "mista",
+      "anatômica",
+      "reta",
+      "friso",
+      "moderna",
+      "6mm",
+      "folheada"
+    ],
+    "preco": 0,
+    "estoque": 8,
+    "imagens": {
+      "principal": "banhado/alianca-banhada-3202.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/daa520?text=Aliança+Banhada",
+      "adicionais": []
+    },
+    "status": "ativo",
+    "destaque": "destaque"
+  },
+  {
+    "id": "banhada-3201",
+    "nome": "Aliança Folheada a Ouro Reta 6MM com Friso Lateral",
+    "categoria": "aliancas",
+    "subcategoria": "folhada-ouro",
+    "descricao": "Aliança folheada a ouro reta de 6mm com friso lateral, design moderno e sofisticado.",
+    "tags": [
+      "mista",
+      "anatômica",
+      "reta",
+      "friso",
+      "moderna",
+      "6mm",
+      "folheada"
+    ],
+    "preco": 0,
+    "estoque": 9,
+    "imagens": {
+      "principal": "banhado/alianca-banhada-3201.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/daa520?text=Aliança+Banhada",
+      "adicionais": []
+    },
+    "status": "ativo",
+    "destaque": "destaque"
+  },
+  {
+    "id": "banhada-3249L",
+    "nome": "Aliança Folheada a Ouro Reta Anatômica com 2 Frisos em Alto Relevo 6.50MM",
+    "categoria": "aliancas",
+    "subcategoria": "folhada-ouro",
+    "descricao": "Aliança folheada a ouro reta anatômica com 2 frisos em alto relevo de 6.50mm, design exclusivo.",
+    "tags": [
+      "lisa",
+      "anatômica",
+      "reta",
+      "friso",
+      "moderna",
+      "6.5mm",
+      "folheada"
+    ],
+    "preco": 0,
+    "estoque": 7,
+    "imagens": {
+      "principal": "banhado/alianca-banhada-3249L.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/daa520?text=Aliança+Banhada",
+      "adicionais": []
+    },
+    "status": "ativo",
+    "destaque": "destaque"
+  },
+  {
+    "id": "banhada-3250L",
+    "nome": "Aliança Folheada a Ouro Reta Anatômica com 2 Frisos em Alto Relevo e Coração Vazado 6.50MM",
+    "categoria": "aliancas",
+    "subcategoria": "folhada-ouro",
+    "descricao": "Aliança folheada a ouro reta anatômica com 2 frisos em alto relevo e coração vazado de 6.50mm, romântica e elegante.",
+    "tags": [
+      "lisa",
+      "anatômica",
+      "reta",
+      "friso",
+      "coração",
+      "moderna",
+      "6.5mm",
+      "folheada"
+    ],
+    "preco": 0,
+    "estoque": 6,
+    "imagens": {
+      "principal": "banhado/alianca-banhada-3250L.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/daa520?text=Aliança+Banhada",
+      "adicionais": []
+    },
+    "status": "ativo",
+    "destaque": "destaque"
+  },
+  {
+    "id": "banhada-3249",
+    "nome": "Aliança Folheada a Ouro Reta Anatômica com 2 Frisos em Alto Relevo Fosco 6.50MM",
+    "categoria": "aliancas",
+    "subcategoria": "folhada-ouro",
+    "descricao": "Aliança folheada a ouro reta anatômica com 2 frisos em alto relevo fosco de 6.50mm, acabamento diferenciado.",
+    "tags": [
+      "fosca",
+      "anatômica",
+      "reta",
+      "friso",
+      "moderna",
+      "6.5mm",
+      "folheada"
+    ],
+    "preco": 0,
+    "estoque": 8,
+    "imagens": {
+      "principal": "banhado/alianca-banhada-3249.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/daa520?text=Aliança+Banhada",
+      "adicionais": []
+    },
+    "status": "ativo",
+    "destaque": "destaque"
+  },
+  {
+    "id": "banhada-3250",
+    "nome": "Aliança Folheada a Ouro Reta Anatômica com 2 Frisos em Alto Relevo Fosco e Coração Vazado 6.5MM",
+    "categoria": "aliancas",
+    "subcategoria": "folhada-ouro",
+    "descricao": "Aliança folheada a ouro reta anatômica com 2 frisos em alto relevo fosco e coração vazado de 6.5mm, design único.",
+    "tags": [
+      "fosca",
+      "anatômica",
+      "reta",
+      "friso",
+      "coração",
+      "moderna",
+      "6.5mm",
+      "folheada"
+    ],
+    "preco": 0,
+    "estoque": 5,
+    "imagens": {
+      "principal": "banhado/alianca-banhada-3250.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/daa520?text=Aliança+Banhada",
+      "adicionais": []
+    },
+    "status": "ativo",
+    "destaque": "destaque"
+  },
+  {
+    "id": "banhada-3205",
+    "nome": "Aliança Folheada a Ouro Anatômica Reta com 2 Frisos Foscos 7MM",
+    "categoria": "aliancas",
+    "subcategoria": "folhada-ouro",
+    "descricao": "Aliança folheada a ouro anatômica reta com 2 frisos foscos de 7mm, visual marcante e moderno.",
+    "tags": [
+      "fosca",
+      "anatômica",
+      "reta",
+      "friso",
+      "moderna",
+      "7mm",
+      "folheada"
+    ],
+    "preco": 0,
+    "estoque": 7,
+    "imagens": {
+      "principal": "banhado/alianca-banhada-3205.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/daa520?text=Aliança+Banhada",
+      "adicionais": []
+    },
+    "status": "ativo",
+    "destaque": "destaque"
+  },
+  {
+    "id": "banhada-3204",
+    "nome": "Aliança Folheada a Ouro Anatômica Reta com Friso Fosco Lateral 6MM",
+    "categoria": "aliancas",
+    "subcategoria": "folhada-ouro",
+    "descricao": "Aliança folheada a ouro anatômica reta com friso fosco lateral de 6mm, elegante e sofisticada.",
+    "tags": [
+      "fosca",
+      "anatômica",
+      "reta",
+      "friso",
+      "moderna",
+      "6mm",
+      "folheada"
+    ],
+    "preco": 0,
+    "estoque": 8,
+    "imagens": {
+      "principal": "banhado/alianca-banhada-3204.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/daa520?text=Aliança+Banhada",
+      "adicionais": []
+    },
+    "status": "ativo",
+    "destaque": "destaque"
+  },
+  {
+    "id": "banhada-3208",
+    "nome": "Aliança Folheada a Ouro Reta com Friso Lateral 4MM",
+    "categoria": "aliancas",
+    "subcategoria": "folhada-ouro",
+    "descricao": "Aliança folheada a ouro reta com friso lateral de 4mm, perfeita para quem busca delicadeza.",
+    "tags": [
+      "mista",
+      "anatômica",
+      "reta",
+      "friso",
+      "moderna",
+      "4mm",
+      "folheada"
+    ],
+    "preco": 0,
+    "estoque": 10,
+    "imagens": {
+      "principal": "banhado/alianca-banhada-3208.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/daa520?text=Aliança+Banhada",
+      "adicionais": []
+    },
+    "status": "ativo",
+    "destaque": "destaque"
+  },
+  {
+    "id": "banhada-13240401",
+    "nome": "Aliança Folheada a Ouro Abaulada com Zircônia 4MM",
+    "categoria": "aliancas",
+    "subcategoria": "folhada-ouro",
+    "descricao": "Aliança folheada a ouro abaulada com zircônia de 4mm, brilho e sofisticação em um só modelo.",
+    "tags": ["lisa", "abaulada", "zircônia", "clássica", "4mm", "folheada"],
+    "preco": 0,
+    "estoque": 9,
+    "imagens": {
+      "principal": "banhado/alianca-banhada-13240401.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/daa520?text=Aliança+Banhada",
+      "adicionais": []
+    },
+    "status": "ativo",
+    "destaque": "destaque"
+  },
+  {
+    "id": "banhada-13240501",
+    "nome": "Aliança Folheada a Ouro Abaulada com Zircônia 5MM",
+    "categoria": "aliancas",
+    "subcategoria": "folhada-ouro",
+    "descricao": "Aliança folheada a ouro abaulada com zircônia de 5mm, elegância e brilho em perfeita harmonia.",
+    "tags": ["lisa", "abaulada", "zircônia", "clássica", "5mm", "folheada"],
+    "preco": 0,
+    "estoque": 8,
+    "imagens": {
+      "principal": "banhado/alianca-banhada-13240501.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/daa520?text=Aliança+Banhada",
+      "adicionais": []
+    },
+    "status": "ativo",
+    "destaque": "destaque"
+  },
+  {
+    "id": "banhada-3303",
+    "nome": "Aliança Folheada a Ouro Reta com Friso Lateral e Zircônia 6MM",
+    "categoria": "aliancas",
+    "subcategoria": "folhada-ouro",
+    "descricao": "Aliança folheada a ouro reta com friso lateral e zircônia de 6mm, modernidade e brilho combinados.",
+    "tags": [
+      "mista",
+      "anatômica",
+      "reta",
+      "friso",
+      "zircônia",
+      "moderna",
+      "6mm",
+      "folheada"
+    ],
+    "preco": 0,
+    "estoque": 7,
+    "imagens": {
+      "principal": "banhado/alianca-banhada-3303.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/daa520?text=Aliança+Banhada",
+      "adicionais": []
+    },
+    "status": "ativo",
+    "destaque": "destaque"
+  },
+  {
+    "id": "banhada-3335L",
+    "nome": "Aliança Folheada a Ouro Reta Anatômica com 2 Frisos em Alto Relevo, Coração Vazado e 2 Zircônias",
+    "categoria": "aliancas",
+    "subcategoria": "folhada-ouro",
+    "descricao": "Aliança folheada a ouro reta anatômica com 2 frisos em alto relevo, coração vazado e 2 zircônias, design romântico e sofisticado.",
+    "tags": [
+      "lisa",
+      "anatômica",
+      "reta",
+      "friso",
+      "zircônia",
+      "coração",
+      "moderna",
+      "folheada"
+    ],
+    "preco": 0,
+    "estoque": 5,
+    "imagens": {
+      "principal": "banhado/alianca-banhada-3335L.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/daa520?text=Aliança+Banhada",
+      "adicionais": []
+    },
+    "status": "ativo",
+    "destaque": "destaque"
+  },
+  {
+    "id": "banhada-3335",
+    "nome": "Aliança Folheada a Ouro Reta Anatômica com 2 Frisos em Alto Relevo Fosco, Coração Vazado e 2 Zircônias 6.5MM",
+    "categoria": "aliancas",
+    "subcategoria": "folhada-ouro",
+    "descricao": "Aliança folheada a ouro reta anatômica com 2 frisos em alto relevo fosco, coração vazado e 2 zircônias de 6.5mm, exclusividade e romantismo.",
+    "tags": [
+      "fosca",
+      "anatômica",
+      "reta",
+      "friso",
+      "zircônia",
+      "coração",
+      "moderna",
+      "6.5mm",
+      "folheada"
+    ],
+    "preco": 0,
+    "estoque": 4,
+    "imagens": {
+      "principal": "banhado/alianca-banhada-3335.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/daa520?text=Aliança+Banhada",
+      "adicionais": []
+    },
+    "status": "ativo",
+    "destaque": "destaque"
+  },
+  {
+    "id": "banhada-3319",
+    "nome": "Aliança Folheada a Ouro Anatômica Reta Cravejada no Centro 4MM",
+    "categoria": "aliancas",
+    "subcategoria": "folhada-ouro",
+    "descricao": "Aliança folheada a ouro anatômica reta cravejada no centro de 4mm, brilho centralizado e elegante.",
+    "tags": [
+      "lisa",
+      "anatômica",
+      "reta",
+      "zircônia",
+      "cravejada",
+      "moderna",
+      "4mm",
+      "folheada"
+    ],
+    "preco": 0,
+    "estoque": 8,
+    "imagens": {
+      "principal": "banhado/alianca-banhada-3319.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/daa520?text=Aliança+Banhada",
+      "adicionais": []
+    },
+    "status": "ativo",
+    "destaque": "destaque"
+  },
+  {
+    "id": "banhada-3309",
+    "nome": "Aliança Folheada a Ouro Anatômica Reta Cravejada Lateral 4.6MM",
+    "categoria": "aliancas",
+    "subcategoria": "folhada-ouro",
+    "descricao": "Aliança folheada a ouro anatômica reta cravejada lateral de 4.6mm, brilho lateral diferenciado.",
+    "tags": [
+      "lisa",
+      "anatômica",
+      "reta",
+      "zircônia",
+      "cravejada",
+      "moderna",
+      "4.6mm",
+      "folheada"
+    ],
+    "preco": 0,
+    "estoque": 7,
+    "imagens": {
+      "principal": "banhado/alianca-banhada-3309.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/daa520?text=Aliança+Banhada",
+      "adicionais": []
+    },
+    "status": "ativo",
+    "destaque": "destaque"
+  },
+  {
+    "id": "banhada-3338",
+    "nome": "Aliança Folheada a Ouro Anatômica Abaulada com 2 Frisos Cravejados Paralelos 6MM",
+    "categoria": "aliancas",
+    "subcategoria": "folhada-ouro",
+    "descricao": "Aliança folheada a ouro anatômica abaulada com 2 frisos cravejados paralelos de 6mm, máximo brilho e sofisticação.",
+    "tags": [
+      "lisa",
+      "anatômica",
+      "abaulada",
+      "zircônia",
+      "cravejada",
+      "friso",
+      "moderna",
+      "6mm",
+      "folheada"
+    ],
+    "preco": 0,
+    "estoque": 6,
+    "imagens": {
+      "principal": "banhado/alianca-banhada-3338.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/daa520?text=Aliança+Banhada",
+      "adicionais": []
+    },
+    "status": "ativo",
+    "destaque": "destaque"
+  },
+  {
+    "id": "banhada-3305",
+    "nome": "Aliança Folheada a Ouro Anatômica Cravejada no Centro 6MM",
+    "categoria": "aliancas",
+    "subcategoria": "folhada-ouro",
+    "descricao": "Aliança folheada a ouro anatômica cravejada no centro de 6mm, clássica e brilhante.",
+    "tags": [
+      "lisa",
+      "anatômica",
+      "zircônia",
+      "cravejada",
+      "clássica",
+      "6mm",
+      "folheada"
+    ],
+    "preco": 0,
+    "estoque": 9,
+    "imagens": {
+      "principal": "banhado/alianca-banhada-3305.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/daa520?text=Aliança+Banhada",
+      "adicionais": []
+    },
+    "status": "ativo",
+    "destaque": "destaque"
+  },
+  {
+    "id": "banhada-3304",
+    "nome": "Aliança Folheada a Ouro Reta Cravejada no Centro 6MM",
+    "categoria": "aliancas",
+    "subcategoria": "folhada-ouro",
+    "descricao": "Aliança folheada a ouro reta cravejada no centro de 6mm, elegância reta com toque de brilho.",
+    "tags": [
+      "lisa",
+      "anatômica",
+      "reta",
+      "zircônia",
+      "cravejada",
+      "clássica",
+      "6mm",
+      "folheada"
+    ],
+    "preco": 0,
+    "estoque": 8,
+    "imagens": {
+      "principal": "banhado/alianca-banhada-3304.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/daa520?text=Aliança+Banhada",
+      "adicionais": []
+    },
+    "status": "ativo",
+    "destaque": "destaque"
+  },
+  {
+    "id": "banhada-3307",
+    "nome": "Aliança Folheada a Ouro Anatômica Reta com 2 Frisos Cravejados 7MM",
+    "categoria": "aliancas",
+    "subcategoria": "folhada-ouro",
+    "descricao": "Aliança folheada a ouro anatômica reta com 2 frisos cravejados de 7mm, brilho intenso e design marcante.",
+    "tags": [
+      "lisa",
+      "anatômica",
+      "reta",
+      "zircônia",
+      "cravejada",
+      "friso",
+      "moderna",
+      "7mm",
+      "folheada"
+    ],
+    "preco": 0,
+    "estoque": 5,
+    "imagens": {
+      "principal": "banhado/alianca-banhada-3307.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/daa520?text=Aliança+Banhada",
+      "adicionais": []
+    },
+    "status": "ativo",
+    "destaque": "destaque"
+  },
+  {
+    "id": "banhada-3306",
+    "nome": "Aliança Folheada a Ouro Anatômica Reta Cravejada Lateral 6.00MM",
+    "categoria": "aliancas",
+    "subcategoria": "folhada-ouro",
+    "descricao": "Aliança folheada a ouro anatômica reta cravejada lateral de 6.00mm, brilho lateral clássico e sofisticado.",
+    "tags": [
+      "lisa",
+      "anatômica",
+      "reta",
+      "zircônia",
+      "cravejada",
+      "friso",
+      "clássica",
+      "6mm",
+      "folheada"
+    ],
+    "preco": 0,
+    "estoque": 7,
+    "imagens": {
+      "principal": "banhado/alianca-banhada-3306.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/daa520?text=Aliança+Banhada",
+      "adicionais": []
+    },
+    "status": "ativo",
+    "destaque": "destaque"
+  }
+]

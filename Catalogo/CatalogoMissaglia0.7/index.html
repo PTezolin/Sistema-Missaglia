@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Missaglia Presentes - Joias, Relógios e Acessórios</title>
+    <meta
+      name="description"
+      content="Missaglia Presentes - Loja especializada em joias, relógios, alianças, anéis, brincos e acessórios de alta qualidade."
+    />
+
+    <!-- Otimização de carregamento -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="icon" href="assets/img/logo.jpg" />
+
+    <!-- Splide Carousel -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css"
+    />
+
+    <!-- CSS otimizado -->
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/navbar.css" />
+    <link rel="stylesheet" href="css/carousel.css" />
+    <link rel="stylesheet" href="css/categorias-styles.css" />
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    <script src="js/navbar.js"></script>
+
+    <!-- Hero Carousel -->
+    <section
+      class="hero-carousel"
+      aria-label="Carrossel de banners da Missaglia"
+    >
+      <div class="splide" id="heroSplide">
+        <div class="splide__track">
+          <ul class="splide__list">
+            <!-- Banner 1 - Institucional (Conteúdo Centralizado) -->
+            <li class="splide__slide">
+              <div class="carousel-slide">
+                <picture>
+                  <source
+                    media="(max-width: 768px)"
+                    srcset="assets/img/banner-mobile.jpg"
+                  />
+                  <img
+                    src="assets/img/banner.jpg"
+                    alt="Missaglia Presentes - Coleção de produtos sofisticados"
+                    class="carousel-image"
+                  />
+                </picture>
+                <div class="carousel-content carousel-center">
+                  <h2 class="carousel-title">
+                    Bem-vindos à Missaglia Presentes
+                  </h2>
+                  <p class="carousel-description">
+                    Descubra nossa coleção de produtos sofisticadas
+                  </p>
+                </div>
+              </div>
+            </li>
+
+            <!-- Banner 2 - Alianças (Conteúdo à Esquerda) -->
+            <li class="splide__slide">
+              <div class="carousel-slide">
+                <picture>
+                  <source
+                    media="(max-width: 768px)"
+                    srcset="assets/img/banner-aliancas-mobile.jpg"
+                  />
+                  <img
+                    src="assets/img/banner-aliancas.jpg"
+                    alt="Alianças que celebram o amor - Coleção Missaglia"
+                    class="carousel-image"
+                  />
+                </picture>
+                <div class="carousel-content carousel-left">
+                  <h2 class="carousel-title">Alianças que celebram o amor</h2>
+                  <p class="carousel-description">
+                    Descubra nossos modelos de alianças em ouro, prata e
+                    semi-joia, com acabamento artesanal e design atemporal.
+                  </p>
+                  <a href="aliancas.html" class="carousel-btn">Ver Alianças</a>
+                </div>
+              </div>
+            </li>
+
+            <!-- Banner 3 - Relógios de Pulso -->
+            <li class="splide__slide">
+              <div class="carousel-slide">
+                <picture>
+                  <source
+                    media="(max-width: 768px)"
+                    srcset="assets/img/banner-relogio-mobile.jpg"
+                  />
+                  <img
+                    src="assets/img/banner-relogio.jpg"
+                    alt="Relógios de Pulso Elegantes - Champion, Condor, Mormaii"
+                    class="carousel-image"
+                  />
+                </picture>
+                <div class="carousel-content carousel-left">
+                  <h2 class="carousel-title">Relógios de Pulso Elegantes</h2>
+                  <p class="carousel-description">
+                    Coleções das marcas Champion, Condor e Mormaii, com estilo,
+                    durabilidade e precisão para o seu dia a dia.
+                  </p>
+                  <a href="relogios.html" class="carousel-btn">Ver Relógios</a>
+                </div>
+              </div>
+            </li>
+
+            <!-- Banner 4 - Relógios de Parede -->
+            <li class="splide__slide">
+              <div class="carousel-slide">
+                <picture>
+                  <source
+                    media="(max-width: 768px)"
+                    srcset="
+                      assets/img/banner-relogio-parede-despertador-mobile.jpg
+                    "
+                  />
+                  <img
+                    src="assets/img/banner-relogio-parede-despertador.jpg"
+                    alt="Relógios de Parede Modernos - Coleção Missaglia"
+                    class="carousel-image"
+                  />
+                </picture>
+                <div class="carousel-content carousel-left">
+                  <h2 class="carousel-title">Relógios de Parede Modernos</h2>
+                  <p class="carousel-description">
+                    Modelos elegantes que unem funcionalidade e decoração para
+                    diversos ambientes.
+                  </p>
+                  <a href="relogios-parede.html" class="carousel-btn"
+                    >Ver Modelos</a
+                  >
+                </div>
+              </div>
+            </li>
+
+            <!-- Banner 5 - Despertadores -->
+            <li class="splide__slide">
+              <div class="carousel-slide">
+                <picture>
+                  <source
+                    media="(max-width: 768px)"
+                    srcset="assets/img/banner-despertador-mobile.jpg"
+                  />
+                  <img
+                    src="assets/img/banner-despertador.jpg"
+                    alt="Despertadores Elegantes - Pontualidade e Estilo"
+                    class="carousel-image"
+                  />
+                </picture>
+                <div class="carousel-content carousel-left">
+                  <h2 class="carousel-title">Elegância e Pontualidade</h2>
+                  <p class="carousel-description">
+                    Modelos silenciosos e modernos que aliam pontualidade e
+                    estilo para começar bem o dia.
+                  </p>
+                  <a href="despertadores.html" class="carousel-btn"
+                    >Ver Despertadores</a
+                  >
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção de Categorias Refatorada - Missaglia Presentes -->
+    <section class="segmento-categorias">
+      <div class="segmento-container">
+        <h2 class="titulo-secao">
+          Produtos por Segmento<span class="titulo-secao-ponto">.</span>
+        </h2>
+
+        <div class="segmento-wrapper">
+          <div class="segmento-carousel" id="segmento-carousel">
+            <div class="splide">
+              <div class="splide__track">
+                <ul class="splide__list">
+                  <!-- Categoria: Alianças -->
+                  <li class="splide__slide">
+                    <a href="aliancas.html" class="segmento-card">
+                      <div class="segmento-imagem-wrapper">
+                        <img
+                          src="assets/img/banner-aliancas.jpg"
+                          alt="Alianças em Ouro, Prata e Banhado"
+                          class="segmento-imagem"
+                          loading="lazy"
+                        />
+                        <div class="segmento-overlay"></div>
+                      </div>
+                      <div class="segmento-conteudo">
+                        <h3 class="segmento-titulo">Alianças</h3>
+                        <span class="segmento-link">Ver Coleção →</span>
+                      </div>
+                    </a>
+                  </li>
+
+                  <!-- Categoria: Relógios de Pulso -->
+                  <li class="splide__slide">
+                    <a href="relogios-pulso.html" class="segmento-card">
+                      <div class="segmento-imagem-wrapper">
+                        <img
+                          src="assets/img/banner-relogio.jpg"
+                          alt="Relógios de Pulso Masculinos e Femininos"
+                          class="segmento-imagem"
+                          loading="lazy"
+                        />
+                        <div class="segmento-overlay"></div>
+                      </div>
+                      <div class="segmento-conteudo">
+                        <h3 class="segmento-titulo">Relógios de Pulso</h3>
+                        <span class="segmento-link">Ver Coleção →</span>
+                      </div>
+                    </a>
+                  </li>
+
+                  <!-- Categoria: Relógios de Parede -->
+                  <li class="splide__slide">
+                    <a href="relogios-parede.html" class="segmento-card">
+                      <div class="segmento-imagem-wrapper">
+                        <img
+                          src="assets/img/banner-relogio-parede-despertador.jpg"
+                          alt="Relógios de Parede Decorativos"
+                          class="segmento-imagem"
+                          loading="lazy"
+                        />
+                        <div class="segmento-overlay"></div>
+                      </div>
+                      <div class="segmento-conteudo">
+                        <h3 class="segmento-titulo">Relógios de Parede</h3>
+                        <span class="segmento-link">Ver Coleção →</span>
+                      </div>
+                    </a>
+                  </li>
+
+                  <!-- Categoria: Despertadores -->
+                  <li class="splide__slide">
+                    <a href="despertadores.html" class="segmento-card">
+                      <div class="segmento-imagem-wrapper">
+                        <img
+                          src="assets/img/banner-despertador.jpg"
+                          alt="Despertadores Modernos"
+                          class="segmento-imagem"
+                          loading="lazy"
+                        />
+                        <div class="segmento-overlay"></div>
+                      </div>
+                      <div class="segmento-conteudo">
+                        <h3 class="segmento-titulo">Despertadores</h3>
+                        <span class="segmento-link">Ver Coleção →</span>
+                      </div>
+                    </a>
+                  </li>
+
+                  <!-- Categoria: Anéis -->
+                  <li class="splide__slide">
+                    <a href="aneis.html" class="segmento-card">
+                      <div class="segmento-imagem-wrapper">
+                        <img
+                          src="assets/img/banner-anel.jpg"
+                          alt="Anéis em Ouro, Prata e Banhado"
+                          class="segmento-imagem"
+                          loading="lazy"
+                        />
+                        <div class="segmento-overlay"></div>
+                      </div>
+                      <div class="segmento-conteudo">
+                        <h3 class="segmento-titulo">Anéis</h3>
+                        <span class="segmento-link">Ver Coleção →</span>
+                      </div>
+                    </a>
+                  </li>
+
+                  <!-- Categoria: Brincos -->
+                  <li class="splide__slide">
+                    <a href="brincos.html" class="segmento-card">
+                      <div class="segmento-imagem-wrapper">
+                        <img
+                          src="assets/img/banner-brinco.jpg"
+                          alt="Brincos em Prata e Banhado"
+                          class="segmento-imagem"
+                          loading="lazy"
+                        />
+                        <div class="segmento-overlay"></div>
+                      </div>
+                      <div class="segmento-conteudo">
+                        <h3 class="segmento-titulo">Brincos</h3>
+                        <span class="segmento-link">Ver Coleção →</span>
+                      </div>
+                    </a>
+                  </li>
+
+                  <!-- Categoria: Correntes -->
+                  <li class="splide__slide">
+                    <a href="correntes.html" class="segmento-card">
+                      <div class="segmento-imagem-wrapper">
+                        <img
+                          src="assets/img/banner-corrente.jpg"
+                          alt="Correntes em Ouro, Prata e Banhado"
+                          class="segmento-imagem"
+                          loading="lazy"
+                        />
+                        <div class="segmento-overlay"></div>
+                      </div>
+                      <div class="segmento-conteudo">
+                        <h3 class="segmento-titulo">Correntes</h3>
+                        <span class="segmento-link">Ver Coleção →</span>
+                      </div>
+                    </a>
+                  </li>
+
+                  <!-- Categoria: Pulseiras -->
+                  <li class="splide__slide">
+                    <a href="pulseiras.html" class="segmento-card">
+                      <div class="segmento-imagem-wrapper">
+                        <img
+                          src="assets/img/banner-pulseira.jpg"
+                          alt="Pulseiras em Ouro, Prata e Banhado"
+                          class="segmento-imagem"
+                          loading="lazy"
+                        />
+                        <div class="segmento-overlay"></div>
+                      </div>
+                      <div class="segmento-conteudo">
+                        <h3 class="segmento-titulo">Pulseiras</h3>
+                        <span class="segmento-link">Ver Coleção →</span>
+                      </div>
+                    </a>
+                  </li>
+
+                  <!-- Categoria: Pingentes -->
+                  <li class="splide__slide">
+                    <a href="pingentes.html" class="segmento-card">
+                      <div class="segmento-imagem-wrapper">
+                        <img
+                          src="assets/img/banner-pingente.jpg"
+                          alt="Pingentes em Prata e Banhado"
+                          class="segmento-imagem"
+                          loading="lazy"
+                        />
+                        <div class="segmento-overlay"></div>
+                      </div>
+                      <div class="segmento-conteudo">
+                        <h3 class="segmento-titulo">Pingentes</h3>
+                        <span class="segmento-link">Ver Coleção →</span>
+                      </div>
+                    </a>
+                  </li>
+
+                  <!-- Categoria: Acessórios -->
+                  <li class="splide__slide">
+                    <a href="acessorios.html" class="segmento-card">
+                      <div class="segmento-imagem-wrapper">
+                        <img
+                          src="assets/img/banner-acessorios.jpg"
+                          alt="Acessórios Diversos"
+                          class="segmento-imagem"
+                          loading="lazy"
+                        />
+                        <div class="segmento-overlay"></div>
+                      </div>
+                      <div class="segmento-conteudo">
+                        <h3 class="segmento-titulo">Acessórios</h3>
+                        <span class="segmento-link">Ver Coleção →</span>
+                      </div>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controles de Navegação -->
+          <div class="segmento-controles">
+            <button
+              class="segmento-controle segmento-controle-prev"
+              aria-label="Categoria anterior"
+            >
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <button
+              class="segmento-controle segmento-controle-next"
+              aria-label="Próxima categoria"
+            >
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/carousel.js"></script>
+    <script src="js/categorias-carousel.js"></script>
+  </body>
+</html>

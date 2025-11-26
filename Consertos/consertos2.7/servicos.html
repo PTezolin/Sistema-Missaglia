@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Missaglia Presentes - Serviços</title>
+
+    <!-- Importação dos arquivos CSS -->
+    <link rel="stylesheet" href="css/variaveis.css" />
+    <link rel="stylesheet" href="css/barra-lateral.css" />
+    <link rel="stylesheet" href="css/servicos.css" />
+    <link
+      href="https://unpkg.com/boxicons@2.1.1/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="img/logo.png" />
+  </head>
+  <body>
+    <!-- Barra lateral será carregada dinamicamente -->
+
+    <section class="servicos-container">
+      <header class="servicos-header">
+        <div class="servicos-titulo-container">
+          <h1 id="titulo-pagina" class="servicos-titulo">
+            <span id="texto-titulo">Serviços em Aberto</span>
+            <span id="contador-itens" class="servicos-contador">0 itens</span>
+          </h1>
+        </div>
+
+        <div id="acoes-cabecalho" class="servicos-acoes">
+          <a href="servicos.html?modo=retirados" class="botao botao--primario">
+            <i class="bx bx-package"></i>
+            Ver Retirados
+          </a>
+        </div>
+      </header>
+
+      <div class="servicos-filtros">
+        <div class="servicos-busca">
+          <i class="bx bx-search servicos-busca-icone"></i>
+          <input
+            type="search"
+            id="campo-busca"
+            class="entrada-formulario servicos-busca-campo"
+            placeholder="Pesquisar por ordem, cliente ou telefone..."
+          />
+          <button id="limpar-busca" class="servicos-busca-limpar" hidden>
+            <i class="bx bx-x"></i>
+          </button>
+        </div>
+
+        <div class="servicos-filtros-opcoes">
+          <label class="servicos-filtro">
+            <input type="radio" name="filtro-servico" value="todos" checked />
+            <span>Todos</span>
+          </label>
+          <label class="servicos-filtro">
+            <input type="radio" name="filtro-servico" value="relogio" />
+            <span>Relógios</span>
+          </label>
+          <label class="servicos-filtro">
+            <input type="radio" name="filtro-servico" value="joia" />
+            <span>Jóias</span>
+          </label>
+        </div>
+      </div>
+
+      <main class="servicos-conteudo">
+        <div
+          id="mensagem-lista-vazia"
+          class="servicos-vazio"
+          style="display: none"
+        >
+          <i id="icone-vazio" class="bx bx-time-five servicos-vazio-icone"></i>
+          <p id="texto-vazio" class="servicos-vazio-mensagem">
+            Nenhum serviço encontrado
+          </p>
+        </div>
+
+        <div id="tabela-container" class="servicos-tabela-container"></div>
+      </main>
+    </section>
+
+    <div id="visualizarModal" class="modal-visualizacao">
+      <div class="modal-visualizacao-conteudo">
+        <div class="modal-visualizacao-header">
+          <h3>Detalhes do Serviço <span id="modal-ordem"></span></h3>
+          <span class="modal-visualizacao-fechar">&times;</span>
+        </div>
+        <div class="modal-visualizacao-body" id="modal-form-container">
+          <!-- O formulário será injetado aqui -->
+        </div>
+        <div class="modal-visualizacao-footer">
+          <button
+            id="modal-imprimir"
+            class="botao botao--secundario"
+            title="Imprimir"
+          >
+            <i class="bx bx-printer"></i>
+          </button>
+          <button
+            id="modal-editar"
+            class="botao botao--secundario"
+            title="Editar"
+          >
+            <i class="bx bx-edit"></i>
+          </button>
+          <button
+            id="modal-retirar"
+            class="botao botao--sucesso"
+            title="Retirar"
+          >
+            <i class="bx bx-check-circle"></i>
+          </button>
+          <button
+            id="modal-excluir"
+            class="botao botao--perigo"
+            title="Excluir"
+          >
+            <i class="bx bx-trash"></i>
+          </button>
+          <button
+            id="modal-whatsapp"
+            class="botao botao--whatsapp"
+            title="WhatsApp"
+          >
+            <i class="bx bxl-whatsapp"></i>
+          </button>
+          <button class="botao botao--secundario fechar">
+            <i class="bx bx-x"></i> Fechar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Scripts -->
+    <script src="js/barra-lateral.js"></script>
+    <script src="js/servicos.js"></script>
+  </body>
+</html>

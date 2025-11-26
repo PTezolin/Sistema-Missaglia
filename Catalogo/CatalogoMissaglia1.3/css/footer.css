@@ -1,0 +1,263 @@
+/* footer.css - Footer minimalista para Missaglia Presentes */
+/* Versão: 2.2.0 - Categorias em duas colunas */
+/* Autor: Missaglia Presentes */
+
+/* ===== FOOTER ===== */
+.footer-missaglia {
+  background-color: var(--preto-primario);
+  color: var(--branco-primario);
+  padding: var(--espacamento-lg) 0 var(--espacamento-sm);
+  margin-top: auto;
+}
+
+.footer-conteudo {
+  display: grid;
+  grid-template-columns: 1.2fr 1.2fr 1fr;
+  gap: var(--espacamento-lg);
+  margin-bottom: var(--espacamento-xs);
+  padding: 0 6rem;
+}
+
+.footer-coluna {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-logo h2 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.5rem;
+  font-weight: var(--peso-medio);
+  color: var(--branco-primario);
+  position: relative;
+  display: inline-block;
+}
+
+.footer-logo h2::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 35px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--destaque-ouro), var(--ouro-escuro));
+  border-radius: 1px;
+}
+
+.footer-descricao {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.8);
+  max-width: 280px;
+  margin-top: 0.8rem;
+}
+
+.footer-titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.15rem;
+  font-weight: var(--peso-medio);
+  margin-bottom: var(--espacamento-sm);
+  color: var(--branco-primario);
+  position: relative;
+  display: inline-block;
+}
+
+.footer-titulo::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 35px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--destaque-ouro), var(--ouro-escuro));
+  border-radius: 1px;
+}
+
+/* Categorias em duas colunas */
+.footer-links-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links-grid li {
+  margin-bottom: 0.5rem;
+}
+
+.footer-links-grid a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: var(--transicao);
+  display: block;
+  font-family: var(--fonte-secundaria);
+  font-weight: var(--peso-normal);
+  white-space: nowrap;
+}
+
+.contato-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 0.8rem;
+  gap: var(--espacamento-xs);
+}
+
+.contato-item i {
+  font-size: 0.9rem;
+  min-width: 18px;
+  margin-top: 2px;
+  color: #ffffff;
+}
+
+.contato-item p {
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+  line-height: 1.4;
+  font-size: 0.9rem;
+  font-family: var(--fonte-secundaria);
+  font-weight: 400;
+}
+
+.footer-rodape {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: var(--espacamento-sm);
+  text-align: center;
+}
+
+.footer-rodape p {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+  font-family: var(--fonte-secundaria);
+  font-weight: var(--peso-normal);
+}
+
+/* ===== TABLET (768px - 1023px) ===== */
+@media (max-width: 1023px) and (min-width: 768px) {
+  .footer-missaglia {
+    padding: var(--espacamento-md) 0 var(--espacamento-sm);
+  }
+
+  .footer-conteudo {
+    grid-template-columns: 1.2fr 1.2fr 1fr;
+    gap: var(--espacamento-md);
+    margin-bottom: var(--espacamento-xs);
+  }
+
+  .footer-descricao {
+    max-width: 250px;
+    font-size: 0.9rem;
+    margin-top: 0.7rem;
+  }
+
+  .footer-titulo {
+    font-size: 1.1rem;
+    margin-bottom: var(--espacamento-xs);
+  }
+
+  .footer-links-grid a {
+    font-size: 0.85rem;
+  }
+
+  .contato-item {
+    margin-bottom: 0.7rem;
+  }
+
+  .contato-item p {
+    font-size: 0.85rem;
+  }
+}
+
+/* ===== MOBILE (até 767px) ===== */
+@media (max-width: 767px) {
+  .footer-missaglia {
+    padding: var(--espacamento-md) 0 var(--espacamento-sm);
+  }
+
+  .footer-conteudo {
+    grid-template-columns: 1fr;
+    gap: var(--espacamento-md);
+    text-align: left;
+  }
+
+  /* Oculta a coluna de categorias no mobile */
+  .footer-navegacao {
+    display: none;
+  }
+
+  .footer-coluna:first-child {
+    margin-bottom: var(--espacamento-sm);
+  }
+
+  .footer-descricao {
+    max-width: 100%;
+    font-size: 0.9rem;
+    margin-top: 0.7rem;
+    text-align: left;
+  }
+
+  .footer-titulo {
+    font-size: 1.1rem;
+    margin-bottom: var(--espacamento-sm);
+    text-align: left;
+  }
+
+  .footer-titulo::after {
+    left: 0;
+    transform: none;
+  }
+
+  .contato-item {
+    justify-content: flex-start;
+    text-align: left;
+    margin-bottom: 0.8rem;
+  }
+
+  .contato-item p {
+    font-size: 0.9rem;
+    text-align: left;
+  }
+}
+
+/* ===== MOBILE PEQUENO (até 480px) ===== */
+@media (max-width: 480px) {
+  .footer-missaglia {
+    padding: var(--espacamento-md) 0 var(--espacamento-xs);
+  }
+
+  .footer-conteudo {
+    gap: var(--espacamento-sm);
+    padding: 0 1.5rem;
+  }
+
+  .footer-logo h2 {
+    font-size: 1.3rem;
+  }
+
+  .footer-descricao {
+    font-size: 0.85rem;
+  }
+
+  .footer-titulo {
+    font-size: 1rem;
+  }
+
+  .contato-item {
+    margin-bottom: 0.6rem;
+  }
+
+  .contato-item p {
+    font-size: 0.8rem;
+  }
+
+  .footer-rodape p {
+    font-size: 0.8rem;
+  }
+}
+
+/* Acessibilidade */
+@media (prefers-reduced-motion: reduce) {
+  .footer-missaglia * {
+    transition: none !important;
+  }
+}

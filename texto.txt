@@ -1,0 +1,55 @@
+Com base na análise dos arquivos que você forneceu, apresento a estrutura completa do projeto e a função resumida de cada componente:
+Estrutura do Projeto
+Plain Text
+HTML/
+  - index.html
+CSS/
+  - autocomplete-descricao.css
+  - barra-lateral.css
+  - calculator.css
+  - clientes-modal.css
+  - formulario.css
+  - foto-modal.css
+  - impressao.css
+  - variaveis.css
+JS/
+  - autocomplete-descricao.js
+  - barra-lateral.js
+  - calculator.js
+  - clientes-service.js
+  - form-handler.js
+  - form-templates.js
+  - form-utils.js
+  - foto-modal.js
+  - impressao-service.js
+  - manipulador-forms.js
+  - multiselect.js
+  - storage.js
+Função dos Arquivos
+
+HTML
+index.html: É o arquivo principal que define a estrutura da página de cadastro. Ele carrega todos os arquivos CSS e JavaScript e contém os elementos base, como o seletor de tipo de formulário (Joia/Relógio), a área de pesquisa e o modal de fotos.
+
+CSS
+variaveis.css: Define as variáveis de cor, tipografia, transições e sombras (:root), além de conter o reset CSS básico e o layout principal da página (body, .home).
+barra-lateral.css: Estiliza o componente de navegação lateral, incluindo a lógica de expansão/retração e o ajuste do layout da página principal (.home) em função do estado da barra.
+formulario.css: Contém a estilização principal do formulário de cadastro, incluindo a estrutura de colunas, inputs, botões, o seletor Joia/Relógio, o Date Picker e o componente MultiSelect. É o arquivo de estilo mais extenso e complexo.
+foto-modal.css: Estiliza o modal de upload de fotos, incluindo a área de drag and drop, o preview das imagens e as opções específicas para dispositivos móveis (Câmera/Galeria).
+autocomplete-descricao.css: Estiliza o dropdown de sugestões que aparece ao digitar no campo de descrição, garantindo o posicionamento e o highlight dos itens.
+calculator.css: Estiliza o modal da calculadora de preços, incluindo o botão de acionamento e o layout de entrada/resultado.
+clientes-modal.css: Estiliza o modal que exibe informações de um cliente encontrado ao digitar o telefone, permitindo a confirmação e o preenchimento automático do nome.
+
+JavaScript
+form-templates.js: Contém os templates HTML em formato de string para a estrutura base do formulário e para os campos e serviços específicos de "Joia" e "Relógio", permitindo a troca dinâmica de formulário.
+form-utils.js: Agrupa funções utilitárias como formatação de telefone, data e valor monetário, além da lógica para o componente Date Picker (mostrar, mudar mês, selecionar data) e a função de limpeza do formulário.
+multiselect.js: Implementa a lógica do componente MultiSelect (seleção de múltiplas opções com tags e filtro de busca), que é usado para campos como Marcas e Modelos.
+foto-modal.js: Controla a abertura/fechamento do modal de fotos, a seleção de arquivos (incluindo drag and drop e opções mobile), o preview das imagens e a emissão do evento fotosConfirmadas.
+calculator.js: Implementa a lógica da calculadora de preços, incluindo a injeção do botão no formulário, a exibição do modal, o cálculo simples de soma de valores digitados e a aplicação do resultado no campo "Valor".
+autocomplete-descricao.js: Gerencia o recurso de autocompletar para o campo "Descrição", filtrando sugestões com base no tipo de formulário ativo (Joia/Relógio) e na linha de texto atual.
+clientes-service.js: É responsável pela interação com a tabela de clientes no Supabase. Ele verifica se um cliente existe ao digitar o telefone e exibe o modal de confirmação para preenchimento automático do nome.
+storage.js: O núcleo da persistência de dados. Inicializa o cliente Supabase, gerencia o upload de fotos, coleta todos os dados do formulário, salva o conserto e o cliente (usando upsert) e calcula o próximo número de ordem.
+form-handler.js: Controla a troca entre os formulários "Joia" e "Relógio", salvando e restaurando o estado dos campos específicos de cada tipo antes de carregar o novo formulário. Ele também inicializa os componentes dinâmicos após a renderização.
+impressao-service.js: Gerencia a lógica de impressão do comprovante. Ele detecta o dispositivo (mobile ou desktop), envia o comprovante para uma fila de impressão (mobile) ou imprime diretamente (desktop), e contém a lógica para gerar o HTML formatado do comprovante (via cliente e via loja).
+barra-lateral.js: Injeta o HTML da barra lateral no DOM e gerencia a funcionalidade de alternar entre os estados aberto e fechado, ajustando o layout da página.
+manipulador-forms.js: Este arquivo parece ser uma versão alternativa ou anterior do form-handler.js e form-templates.js, pois contém lógica de carregamento de formulário e templates embutidos. No projeto atual, a lógica principal de troca de formulário está no form-handler.js e os templates no form-templates.js.
+A estrutura geral é de uma Single Page Application (SPA) de cadastro de consertos, com forte modularização em JavaScript (usando classes e funções globais) e um design responsivo bem detalhado em CSS. O sistema utiliza o Supabase para persistência de dados e armazenamento de arquivos.

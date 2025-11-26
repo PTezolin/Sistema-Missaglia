@@ -1,0 +1,142 @@
+/* Estilos base para a tabela minimalista */
+.tabela-minimalista-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Cabeçalho da tabela minimalista */
+.tabela-minimalista-header {
+  margin-bottom: 12px;
+}
+
+.tabela-minimalista-titulo-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tabela-minimalista-titulo {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--cor-texto);
+  margin: 0;
+}
+
+.tabela-minimalista-botao-ver-todos {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background-color: var(--cor-destaque);
+  color: white;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+  border: 1px solid var(--cor-borda);
+}
+
+.tabela-minimalista-botao-ver-todos:hover {
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  border-color: var(--cor-destaque);
+}
+
+.tabela-minimalista-botao-ver-todos i {
+  font-size: 1rem;
+}
+
+/* Container da tabela com scroll */
+.tabela-minimalista-wrapper {
+  flex: 1;
+  overflow: auto;
+  border-radius: 6px;
+  border: 1px solid var(--cor-borda);
+  background: white;
+}
+
+/* Estilos da tabela */
+.tabela-minimalista-consertos {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  table-layout: fixed;
+}
+
+/* Cabeçalho da tabela */
+.tabela-minimalista-consertos th {
+  text-align: left;
+  padding: 10px 12px;
+  background-color: var(--cor-fundo);
+  color: var(--cor-destaque);
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  border-bottom: 2px solid var(--cor-borda);
+}
+
+/* Células da tabela */
+.tabela-minimalista-consertos td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--cor-borda);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Estilo para linhas */
+.tabela-minimalista-consertos tr:hover {
+  background-color: rgba(4, 0, 45, 0.03);
+  cursor: pointer;
+}
+
+/* Estilo para o nome do cliente (com truncamento) */
+.tabela-minimalista-nome-cliente {
+  max-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Estilo para mensagem quando não há itens */
+.tabela-minimalista-sem-itens {
+  text-align: center;
+  color: var(--cor-texto-claro);
+  padding: 20px 0;
+  font-style: italic;
+}
+
+/* Tags de tipo (relógio/joia) */
+.tabela-minimalista-tipo {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.tabela-minimalista-tipo-relogio {
+  background-color: #e3f2fd;
+  color: #0d47a1;
+}
+
+.tabela-minimalista-tipo-joia {
+  background-color: #fff8e1;
+  color: #ff8f00;
+}
+
+/* Estilos para a scrollbar */
+.tabela-minimalista-wrapper::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.tabela-minimalista-wrapper::-webkit-scrollbar-thumb {
+  background-color: var(--cor-borda);
+  border-radius: 4px;
+}
+
+.tabela-minimalista-wrapper::-webkit-scrollbar-track {
+  background-color: var(--cor-fundo);
+}

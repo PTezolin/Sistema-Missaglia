@@ -1,0 +1,470 @@
+/* styles.css - Mantenha apenas isso e REMOVA o restante da navbar antiga */
+
+@import url("https://fonts.googleapis.com/css2?family=Parisienne&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@300;400;500&family=Poppins:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Parisienne&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@300;400;500&family=Poppins:wght@400;500&family=Roboto:wght@300;400;500&display=swap");
+
+/* ===== VARIÁVEIS DO SISTEMA DE DESIGN ===== */
+:root {
+  /* 
+   * PALETA DE CORES PRIMÁRIAS
+   * Cores principais da marca Missaglia
+   */
+  --branco-primario: #ffffff;
+  --preto-primario: #0a0a0a;
+  --destaque-ouro: #e6c77b;
+  --ouro-claro: #daa520;
+  --ouro-escuro: #9e7a20;
+  --prata-claro: #b0b0b0;
+  --prata-escuro: #7b7b7b;
+  --semi-joia-claro: #d4b780;
+  --semi-joia-escuro: #8a6d3b;
+
+  /* 
+   * EFEITOS VISUAIS
+   * Transições, sombras e bordas consistentes
+   */
+  --transicao: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --sombra: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.08);
+  --sombra-hover: 0 0.25rem 1rem rgba(0, 0, 0, 0.12);
+  --raio-borda: 0.125rem;
+
+  /* 
+   * SISTEMA DE ESPAÇAMENTOS RESPONSIVOS
+   * Utiliza clamp() para escalonamento fluido entre breakpoints
+   */
+  --espacamento-xs: clamp(0.25rem, 1vw, 0.5rem);
+  --espacamento-sm: clamp(0.5rem, 2vw, 1rem);
+  --espacamento-md: clamp(0.75rem, 3vw, 1.5rem);
+  --espacamento-lg: clamp(1rem, 4vw, 2rem);
+  --espacamento-xl: clamp(1.5rem, 5vw, 3rem);
+
+  /* 
+   * BREAKPOINTS PARA DESIGN RESPONSIVO
+   * Definidos como variáveis para consistência
+   */
+  --celular-pequeno: 320px;
+  --celular: 480px;
+  --tablet: 768px;
+  --desktop-pequeno: 1024px;
+  --desktop: 1200px;
+  --desktop-grande: 1440px;
+
+  /* 
+   * SISTEMA TIPOGRÁFICO
+   * Famílias de fontes organizadas
+   */
+  --fonte-display: "Parisienne", cursive;
+  --fonte-titulo: "Cinzel", Georgia, serif;
+  --fonte-corpo: "Cormorant Garamond", Georgia, serif;
+  --fonte-ui: "Poppins", sans-serif;
+  --fonte-secundaria: "Roboto", sans-serif;
+
+  /* 
+   * ESCALA TIPOGRÁFICA
+   * Tamanhos de fonte responsivos
+   */
+  --texto-xs: 0.75rem;
+  --texto-sm: 0.875rem;
+  --texto-base: 1rem;
+  --texto-lg: 1.125rem;
+  --texto-xl: 1.25rem;
+  --texto-2xl: 1.5rem;
+  --texto-3xl: 1.875rem;
+  --texto-4xl: 2.25rem;
+  --texto-5xl: 3rem;
+  --texto-hero: clamp(2rem, 6vw, 4rem);
+  --texto-titulo-secao: clamp(1rem, 5vw, 2.5rem);
+  --texto-titulo-secao-mobile: clamp(1.5rem, 5vw, 2rem);
+
+  /* 
+   * PESOS DE FONTE
+   * Consistentes em todo o sistema
+   */
+  --peso-leve: 300;
+  --peso-normal: 400;
+  --peso-medio: 500;
+  --peso-semi-negrito: 600;
+  --peso-negrito: 700;
+}
+
+/* ===== RESET E ESTILOS BASE ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--fonte-corpo);
+  line-height: 1.6;
+  color: var(--preto-primario);
+  background-color: var(--branco-primario);
+  font-size: var(--texto-base);
+  overflow-x: hidden;
+}
+
+/* ====================================== */
+/* ===== HERO SECTION - RESPONSIVIDADE ===== */
+/* ====================================== */
+
+/* ====================================== */
+/* ===== HERO SECTION - RESPONSIVIDADE ===== */
+/* ====================================== */
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: clamp(50vh, 65vh, 70vh);
+  min-height: 400px;
+  margin-top: var(--altura-total-navbar-desktop);
+  overflow: hidden;
+}
+
+/* Container do Splide com altura total */
+.splide {
+  height: 100%;
+}
+
+.splide__track {
+  height: 100%;
+}
+
+.splide__list {
+  height: 100%;
+}
+
+.splide__slide {
+  height: 100%;
+  position: relative;
+}
+
+/* Slide individual do hero */
+.hero-slide {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+/* Imagem de fundo com cover perfeito */
+.hero-banner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 1;
+}
+
+.hero-banner.desktop {
+  display: block;
+}
+
+.hero-banner.mobile {
+  display: none;
+  object-position: center;
+}
+
+/* Gradiente sobre a imagem */
+.hero-slide::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    85deg,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.6) 60%,
+    rgba(0, 0, 0, 0.2) 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Container do conteúdo - MANTIDO IGUAL DESKTOP */
+.hero-conteudo {
+  position: relative;
+  z-index: 3;
+  color: var(--branco-primario);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+/* ESTILO UNIFICADO PARA TODOS OS SLIDES - MANTIDO IGUAL DESKTOP */
+.hero-conteudo h2 {
+  font-family: var(--fonte-display);
+  font-size: var(--texto-hero);
+  font-weight: var(--peso-normal);
+  line-height: 1.1;
+  margin-bottom: var(--espacamento-sm);
+  letter-spacing: 1px;
+}
+
+.hero-conteudo p {
+  font-family: var(--fonte-corpo);
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  font-weight: var(--peso-leve);
+  line-height: 1.4;
+  margin-bottom: var(--espacamento-md);
+  opacity: 0.95;
+  max-width: 700px;
+}
+
+/* Conteúdo alinhado à esquerda - MANTIDO IGUAL DESKTOP */
+.hero-conteudo.slide-esquerda {
+  text-align: left;
+  margin-left: 6rem;
+}
+
+.hero-conteudo.slide-esquerda p {
+  max-width: 800px;
+}
+
+/* Conteúdo institucional centralizado - MANTIDO IGUAL DESKTOP */
+.hero-conteudo.slide-institucional {
+  text-align: center;
+  margin: 0 auto;
+}
+
+.hero-conteudo.slide-institucional p {
+  margin: 0 auto;
+}
+
+/* Quebra de linha específica para mobile */
+.quebra-linha {
+  display: inline-block;
+}
+
+/* BOTÃO - MANTIDO IGUAL DESKTOP */
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 2.2rem;
+  background: var(--preto-primario);
+  color: var(--branco-primario);
+  text-decoration: none;
+  border-radius: 36px;
+  font-family: var(--fonte-ui);
+  font-weight: var(--peso-semi-negrito);
+  font-size: 0.85rem;
+  border: 2px solid var(--branco-primario);
+  transition: var(--transicao);
+  margin-top: var(--espacamento-sm);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hero-btn:hover {
+  background: transparent;
+  color: var(--branco-primario);
+  transform: translateY(-2px);
+}
+
+/* ===== PAGINAÇÃO - MANTIDO IGUAL DESKTOP ===== */
+.custom-pagination {
+  bottom: var(--espacamento-lg);
+  gap: 8px;
+  padding: 0 var(--espacamento-lg);
+}
+
+.custom-pagination .splide__pagination__page {
+  width: 32px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 1px;
+  border: none;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0.7;
+  transform-origin: center;
+}
+
+.custom-pagination .splide__pagination__page:hover {
+  background: rgba(255, 255, 255, 0.8);
+  opacity: 1;
+  transform: scaleY(1.5);
+}
+
+.custom-pagination .splide__pagination__page.is-active {
+  background: #f5f5f5;
+  opacity: 1;
+  transform: scaleX(1.2);
+  box-shadow: 0 2px 8px rgba(219, 219, 219, 0.4);
+}
+
+/* ===== RESPONSIVIDADE - CONTEÚDO MAIS COMPACTO EM MOBILE ===== */
+
+/* Tablet (1024px - 768px) - Apenas ajustes de escala */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .hero-conteudo.slide-esquerda {
+    margin-left: 4rem; /* Redução sutil da margem */
+  }
+
+  .hero-conteudo h2 {
+    font-size: clamp(2.2rem, 4.5vw, 3.5rem); /* Escala suave */
+  }
+}
+
+/* Tablet (768px) - Transição para mobile */
+@media (max-width: 768px) {
+  .hero {
+    margin-top: var(--altura-total-navbar-mobile);
+    height: clamp(45vh, 55vh, 60vh);
+    min-height: 350px;
+  }
+
+  /* Troca de imagem para mobile */
+  .hero-banner.desktop {
+    display: none;
+  }
+
+  .hero-banner.mobile {
+    display: block;
+  }
+
+  /* CONTEÚDO MAIS COMPACTO HORIZONTALMENTE NO MOBILE */
+  .hero-conteudo {
+    text-align: center;
+    padding: 0 var(--espacamento-md);
+    width: 90%; /* Reduzido de 100% para 90% */
+    margin: 0 auto; /* Centralizado */
+    max-width: 400px; /* Largura máxima reduzida */
+  }
+
+  .hero-conteudo.slide-esquerda {
+    margin-left: 0;
+    text-align: center;
+    width: 90%; /* Mesma largura compacta */
+    max-width: 400px;
+  }
+
+  /* Tipografia mobile compacta */
+  .hero-conteudo h2 {
+    font-size: clamp(1.6rem, 3.8vw, 2.4rem); /* Tamanho reduzido */
+    margin-bottom: var(--espacamento-xs);
+    line-height: 1.2;
+  }
+
+  .hero-conteudo p {
+    font-size: clamp(0.9rem, 1.6vw, 1.1rem); /* Texto mais compacto */
+    margin: 0 auto var(--espacamento-sm);
+    max-width: 320px; /* Largura reduzida do texto */
+    line-height: 1.3;
+  }
+
+  /* Botão mobile mais compacto */
+  .hero-btn {
+    padding: 0.7rem 1.8rem;
+    font-size: 0.8rem;
+    margin-top: var(--espacamento-xs);
+  }
+
+  /* Paginação mobile */
+  .custom-pagination {
+    bottom: var(--espacamento-md);
+  }
+
+  .custom-pagination .splide__pagination__page {
+    width: 24px;
+    height: 3px;
+  }
+
+  .quebra-linha {
+    display: block;
+    margin-top: 0.5rem;
+  }
+}
+
+/* Mobile Pequeno (480px) - Conteúdo ainda mais compacto */
+@media (max-width: 480px) {
+  .hero {
+    height: clamp(40vh, 50vh, 55vh);
+    min-height: 300px;
+  }
+
+  /* CONTEÚDO AINDA MAIS COMPACTO */
+  .hero-conteudo {
+    padding: 0 var(--espacamento-sm);
+    width: 85%; /* Mais compacto ainda */
+    max-width: 350px;
+  }
+
+  .hero-conteudo.slide-esquerda {
+    width: 85%;
+    max-width: 350px;
+  }
+
+  .hero-conteudo h2 {
+    font-size: clamp(1.4rem, 3.2vw, 2rem);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-conteudo p {
+    font-size: clamp(0.85rem, 1.4vw, 1rem);
+    max-width: 280px; /* Texto mais estreito */
+    margin-bottom: var(--espacamento-xs);
+  }
+
+  .hero-btn {
+    padding: 0.6rem 1.5rem;
+    font-size: 0.75rem;
+  }
+
+  .custom-pagination {
+    bottom: var(--espacamento-sm);
+  }
+
+  .custom-pagination .splide__pagination__page {
+    width: 20px;
+    height: 2.5px;
+  }
+}
+
+/* Mobile Muito Pequeno (360px) - Ajuste máximo de compactação */
+@media (max-width: 360px) {
+  .hero-conteudo {
+    width: 82%;
+    max-width: 300px;
+  }
+
+  .hero-conteudo.slide-esquerda {
+    width: 82%;
+    max-width: 300px;
+  }
+
+  .hero-conteudo h2 {
+    font-size: clamp(1.3rem, 2.8vw, 1.8rem);
+  }
+
+  .hero-conteudo p {
+    font-size: clamp(0.8rem, 1.2vw, 0.9rem);
+    max-width: 250px;
+  }
+
+  .hero-btn {
+    padding: 0.5rem 1.2rem;
+    font-size: 0.7rem;
+  }
+}
+
+/* Acessibilidade - Redução de movimento */
+@media (prefers-reduced-motion: reduce) {
+  .hero-btn,
+  .custom-pagination .splide__pagination__page {
+    transition: none;
+  }
+
+  .hero-btn:hover {
+    transform: none;
+  }
+}

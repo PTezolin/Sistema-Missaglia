@@ -1,0 +1,104 @@
+/* autocomplete-descricao.css: Estiliza o dropdown de sugestões que aparece ao digitar no campo de descrição, garantindo o posicionamento e o highlight dos itens. */
+
+/* css/autocomplete-descricao.css - Estilos do Autocomplete de Descrição */
+.autocomplete-descricao-container {
+  position: absolute;
+  z-index: 1001;
+  background: white;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  max-height: 200px;
+  overflow-y: auto;
+  display: none;
+  font-family: "Poppins", sans-serif;
+  animation: autocompleteFadeIn 0.2s ease-out;
+}
+
+@keyframes autocompleteFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.autocomplete-descricao-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.autocomplete-descricao-container::-webkit-scrollbar-track {
+  background: var(--cor-fundo);
+  border-radius: 0 6px 6px 0;
+}
+
+.autocomplete-descricao-container::-webkit-scrollbar-thumb {
+  background-color: var(--cor-borda);
+  border-radius: 3px;
+}
+
+.autocomplete-descricao-container::-webkit-scrollbar-thumb:hover {
+  background-color: var(--cor-texto-claro);
+}
+
+.autocomplete-item {
+  padding: 12px 16px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--cor-fundo-auxiliar);
+  font-size: 0.9375rem;
+  color: var(--cor-texto);
+  transition: all 0.2s ease;
+  line-height: 1.4;
+}
+
+.autocomplete-item:last-child {
+  border-bottom: none;
+}
+
+.autocomplete-item:hover {
+  background-color: var(--cor-fundo-auxiliar);
+  color: var(--cor-destaque);
+}
+
+.autocomplete-item.highlighted {
+  background-color: var(--cor-destaque);
+  color: white;
+}
+
+.autocomplete-item.highlighted:hover {
+  background-color: var(--cor-destaque);
+  color: white;
+}
+
+/* Responsividade Mobile */
+@media (max-width: 768px) {
+  .autocomplete-descricao-container {
+    max-height: 180px;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    margin-top: 4px;
+  }
+
+  .autocomplete-item {
+    padding: 14px 18px;
+    font-size: 15px;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+  }
+}
+
+/* Tablet */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .autocomplete-descricao-container {
+    max-height: 180px;
+  }
+
+  .autocomplete-item {
+    padding: 10px 14px;
+    font-size: 0.9375rem;
+  }
+}

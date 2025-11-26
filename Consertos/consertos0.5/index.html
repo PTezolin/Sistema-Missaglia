@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Sistema de Cadastro e Gerenciamento de Consertos de Joias e Relógios da Missaglia Presentes"
+    />
+
+    <!-- Pré-conexão para performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Fontes -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Ícones Boxicons -->
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/variaveis.css" />
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/barra-lateral.css" />
+    <link rel="stylesheet" href="css/formulario.css" />
+
+    <title>Missaglia Presentes - Sistema de Consertos</title>
+  </head>
+  <body>
+    <!-- A barra lateral é injetada via JavaScript -->
+
+    <main class="home">
+      <div class="moldura-cadastro">
+        <!-- Botões de seleção Joia/Relógio -->
+        <div class="seletor-tipo-flutuante">
+          <button class="botao-seletor ativo" data-form="joia">Joia</button>
+          <button class="botao-seletor" data-form="relogio">Relógio</button>
+        </div>
+
+        <!-- Container para formulários dinâmicos -->
+        <div id="form-container"></div>
+      </div>
+
+      <div class="auxiliar mobile-hidden">
+        <div class="moldura-pesquisar">
+          <h3 class="titulo-pesquisa">Pesquisar</h3>
+          <div class="container-pesquisa">
+            <input
+              type="text"
+              class="entrada-pesquisa"
+              placeholder="Digite sua pesquisa..."
+              aria-label="Campo de pesquisa"
+            />
+            <button class="botao-pesquisar" aria-label="Pesquisar">
+              <i class="bx bx-search"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="moldura-tabela">
+          <!-- Tabela de cadastros recentes será injetada aqui -->
+        </div>
+      </div>
+    </main>
+
+    <!-- Modal de fotos -->
+    <div id="fotoModal" class="modal-conserto">
+      <div class="modal-conteudo">
+        <div class="modal-header">
+          <h3>Fotos do Conserto</h3>
+          <button class="modal-fechar">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="foto-preview-container" id="fotoPreviewContainer"></div>
+          <input
+            type="file"
+            id="fotoInput"
+            accept="image/*"
+            capture="environment"
+            multiple
+            style="display: none"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/barra-lateral.js"></script>
+    <script src="js/multiselect.js"></script>
+    <script src="js/form-templates.js"></script>
+    <script src="js/form-utils.js"></script>
+    <script src="js/form-handler.js"></script>
+    <script src="js/storage.js"></script>
+  </body>
+</html>

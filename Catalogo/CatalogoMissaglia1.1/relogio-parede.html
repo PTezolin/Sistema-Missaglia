@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Missaglia Presentes - Relógios de Parede e Despertador</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/catalogo.css" />
+  </head>
+  <body>
+    <!-- Header será inserido via navbar.js -->
+
+    <main class="conteudo-principal">
+      <!-- Banner Hero para Relógios de Parede/Despertador -->
+      <section class="hero">
+        <img
+          src="assets/img/banner-relogio-parede-despertador.jpg"
+          style="object-position: left; display: block"
+          alt="Coleção de Relógios de Parede e Despertador Missaglia"
+          class="hero-banner"
+          onerror="this.src='https://images.unsplash.com/photo-1567602901358-5ba17615aaeb?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80'"
+        />
+        <div class="hero-conteudo">
+          <h2>Relógios de Parede e Despertador</h2>
+          <p>Elegância e funcionalidade para decorar e organizar seu tempo</p>
+        </div>
+      </section>
+
+      <!-- Filtros específicos para Relógios de Parede/Despertador -->
+      <section class="filtros-categoria">
+        <div class="container">
+          <div class="filtros-linha">
+            <a href="#" class="filtro-link ativo" data-filtro="todos">Todos</a>
+            <a href="#" class="filtro-link" data-filtro="parede">Parede</a>
+            <a href="#" class="filtro-link" data-filtro="despertador"
+              >Despertador</a
+            >
+            <a href="#" class="filtro-link" data-filtro="silencioso"
+              >Silencioso</a
+            >
+            <a href="#" class="filtro-link" data-filtro="luz">Com Luz</a>
+            <a href="#" class="filtro-link" data-filtro="analogico"
+              >Analógico</a
+            >
+            <a href="#" class="filtro-link" data-filtro="digital">Digital</a>
+            <a href="#" class="filtro-link" data-filtro="corda">A Corda</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Grade de produtos de Relógios de Parede/Despertador -->
+      <section class="catalogo-categoria">
+        <div class="container">
+          <div class="grade-produtos" id="grade-produtos">
+            <!-- Os produtos serão inseridos dinamicamente via JavaScript -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção de Paginação -->
+      <div class="container">
+        <div id="paginacao" class="paginacao"></div>
+      </div>
+    </main>
+
+    <!-- Footer será inserido via footer.js -->
+
+    <script src="js/navbar.js"></script>
+    <script src="js/footer.js"></script>
+    <script src="js/ProductManager.js"></script>
+    <script src="js/FilterManager.js"></script>
+    <script src="js/PaginationManager.js"></script>
+    <script src="js/produtopagemanager.js"></script>
+    <script src="js/produtos-relogio-parede.js"></script>
+    <script>
+      // Inicialização quando o DOM estiver carregado
+      document.addEventListener("DOMContentLoaded", function () {
+        // Cria o gerenciador de produtos
+        const productManager = new ProductManager();
+        productManager.loadProducts(catalogoRelogioParede);
+
+        // Cria o gerenciador de paginação
+        const paginationManager = new PaginationManager(
+          productManager,
+          "grade-produtos",
+          18
+        );
+
+        // Renderiza todos os produtos inicialmente
+        paginationManager.init(catalogoRelogioParede);
+        paginationManager.renderProducts();
+
+        // Inicializa o sistema de filtros
+        const filterManager = new FilterManager(productManager);
+        filterManager.initFilters(".filtros-linha");
+
+        // Atualiza a paginação quando os filtros mudam
+        filterManager.onFilterChange = (filteredProducts) => {
+          paginationManager.updateFilteredProducts(filteredProducts);
+        };
+      });
+    </script>
+  </body>
+</html>

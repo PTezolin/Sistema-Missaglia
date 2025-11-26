@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Missaglia Presentes - Alianças de Ouro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/catalogo.css" />
+  </head>
+  <body>
+    <!-- Header será inserido via navbar.js -->
+
+    <main class="conteudo-principal">
+      <!-- Banner Hero para Ouro -->
+      <section class="hero">
+        <img
+          src="assets/img/banner-ouro.jpg"
+          alt="Coleção de Alianças de Ouro 18k"
+          class="hero-banner"
+          onerror="this.src='https://images.unsplash.com/photo-1599643478517-a313f0523f9d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80'"
+        />
+        <div class="hero-conteudo">
+          <h2>Alianças de Ouro 18k</h2>
+          <p>Tradição e elegância em ouro 18k para celebrar o amor eterno</p>
+        </div>
+      </section>
+
+      <!-- Filtros específicos para Ouro -->
+      <section class="filtros-categoria">
+        <div class="container">
+          <div class="filtros-linha">
+            <a href="#" class="filtro-link ativo" data-filtro="todos">Todos</a>
+            <a href="#" class="filtro-link" data-filtro="lisa">Lisa</a>
+            <a href="#" class="filtro-link" data-filtro="fosca">Fosca</a>
+            <a href="#" class="filtro-link" data-filtro="escovada">Escovada</a>
+            <a href="#" class="filtro-link" data-filtro="zircônia">Zircônia</a>
+            <a href="#" class="filtro-link" data-filtro="quinada">Quinada</a>
+            <a href="#" class="filtro-link" data-filtro="friso">Friso</a>
+            <a href="#" class="filtro-link" data-filtro="anatômica"
+              >Anatômica</a
+            >
+            <a href="#" class="filtro-link" data-filtro="abaulada">Abaulada</a>
+            <a href="#" class="filtro-link" data-filtro="reta">Reta</a>
+            <a href="#" class="filtro-link" data-filtro="ouro-rose"
+              >Ouro Rose</a
+            >
+            <a href="#" class="filtro-link" data-filtro="bodas"
+              >Bodas de Ouro ou Prata</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- Grade de produtos de Ouro -->
+      <section class="catalogo-categoria">
+        <div class="container">
+          <div class="grade-produtos" id="grade-produtos">
+            <!-- Os produtos serão inseridos dinamicamente via JavaScript -->
+          </div>
+        </div>
+      </section>
+      <!-- Seção de Paginação -->
+      <div class="container">
+        <div id="paginacao" class="paginacao"></div>
+      </div>
+    </main>
+
+    <!-- Footer será inserido via footer.js -->
+
+    <script src="js/navbar.js"></script>
+    <script src="js/footer.js"></script>
+    <script src="js/ProductManager.js"></script>
+    <script src="js/FilterManager.js"></script>
+    <script src="js/PaginationManager.js"></script>
+    <script src="js/produtopagemanager.js"></script>
+    <script src="js/produtos-ouro.js"></script>
+    <script>
+      // Inicialização quando o DOM estiver carregado
+      document.addEventListener("DOMContentLoaded", function () {
+        // Cria o gerenciador de produtos
+        const productManager = new ProductManager();
+        productManager.loadProducts(catalogoOuro);
+
+        // Cria o gerenciador de paginação
+        const paginationManager = new PaginationManager(
+          productManager,
+          "grade-produtos",
+          18
+        );
+
+        // Renderiza todos os produtos inicialmente
+        paginationManager.init(catalogoOuro);
+        paginationManager.renderProducts();
+
+        // Inicializa o sistema de filtros
+        const filterManager = new FilterManager(productManager);
+        filterManager.initFilters(".filtros-linha");
+
+        // Atualiza a paginação quando os filtros mudam
+        filterManager.onFilterChange = (filteredProducts) => {
+          paginationManager.updateFilteredProducts(filteredProducts);
+        };
+      });
+    </script>
+  </body>
+</html>

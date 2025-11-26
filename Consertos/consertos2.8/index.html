@@ -1,0 +1,129 @@
+<!-- index.html: É o arquivo principal que define a estrutura da página de cadastro. Ele carrega todos os arquivos CSS e JavaScript e contém os elementos base, como o seletor de tipo de formulário (Joia/Relógio), a área de pesquisa e o modal de fotos. -->
+
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Sistema de Cadastro e Gerenciamento de Consertos de Joias e Relógios da Missaglia Presentes"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/variaveis.css" />
+    <link rel="stylesheet" href="css/barra-lateral.css" />
+    <link rel="stylesheet" href="css/formulario.css" />
+    <link rel="stylesheet" href="css/foto-modal.css" />
+    <link rel="stylesheet" href="css/autocomplete-descricao.css" />
+    <link rel="stylesheet" href="css/calculator.css" />
+    <link rel="stylesheet" href="css/clientes-modal.css" />
+    <link rel="stylesheet" href="css/impressao.css" />
+
+    <title>Missaglia Presentes - Sistema de Consertos</title>
+  </head>
+  <body>
+    <main class="home">
+      <div class="moldura-cadastro">
+        <div class="seletor-tipo-flutuante">
+          <button class="botao-seletor ativo" data-form="joia">Joia</button>
+          <button class="botao-seletor" data-form="relogio">Relógio</button>
+        </div>
+
+        <div id="form-container"></div>
+      </div>
+
+      <div class="auxiliar mobile-hidden">
+        <div class="moldura-pesquisar">
+          <h3 class="titulo-pesquisa">Pesquisar</h3>
+          <div class="container-pesquisa">
+            <input
+              type="text"
+              class="entrada-pesquisa"
+              placeholder="Digite sua pesquisa..."
+              aria-label="Campo de pesquisa"
+            />
+            <button class="botao-pesquisar" aria-label="Pesquisar">
+              <i class="bx bx-search"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="moldura-tabela"></div>
+      </div>
+    </main>
+
+    <div id="fotoModal" class="modal-conserto">
+      <div class="modal-conteudo">
+        <div class="modal-header">
+          <h3>Fotos do Conserto <span class="contador-fotos">(0/3)</span></h3>
+          <button class="modal-fechar">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="upload-area" id="uploadArea">
+            <i class="bx bx-cloud-upload"></i>
+            <p>Clique ou arraste até 3 fotos</p>
+          </div>
+
+          <div class="mobile-options" id="mobileOptions">
+            <button class="btn-opcao-mobile" id="btnGaleria">
+              <i class="bx bx-image"></i>
+              <span>Galeria</span>
+            </button>
+            <button class="btn-opcao-mobile" id="btnCamera">
+              <i class="bx bx-camera"></i>
+              <span>Câmera</span>
+            </button>
+          </div>
+
+          <div class="foto-preview-container" id="fotoPreviewContainer"></div>
+
+          <input
+            type="file"
+            id="fotoInput"
+            accept="image/*"
+            capture="environment"
+            multiple
+            style="display: none"
+          />
+        </div>
+        <div class="modal-footer">
+          <button class="btn-limpar" id="limparFotos">
+            <i class="bx bx-trash"></i>
+            Limpar
+          </button>
+          <button class="btn-confirmar" id="confirmarFotos">
+            <i class="bx bx-check"></i>
+            Confirmar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== SCRIPTS ====== -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/impressao-service.js"></script>
+    <script src="js/barra-lateral.js"></script>
+    <script src="js/multiselect.js"></script>
+    <script src="js/form-templates.js"></script>
+    <script src="js/form-utils.js"></script>
+    <script src="js/form-handler.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/foto-modal.js"></script>
+    <script src="js/autocomplete-descricao.js"></script>
+    <script src="js/calculator.js"></script>
+    <script src="js/clientes-service.js"></script>
+  </body>
+</html>

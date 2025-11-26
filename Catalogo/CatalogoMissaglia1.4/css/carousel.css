@@ -1,0 +1,566 @@
+/* carousel-refatorado.css - Sistema Hero Carousel otimizado */
+/* Versão: 3.2.0 - Correção de dimensionamento e posicionamento */
+
+/* ===== VARIÁVEIS DO CARROSSEL ===== */
+:root {
+  --carousel-height-desktop: clamp(50vh, 65vh, 70vh);
+  --carousel-height-mobile: 40vh;
+  --carousel-min-height: 500px;
+  --carousel-content-padding: 4rem 0; /* 🔥 CORREÇÃO: Padding vertical */
+}
+
+/* ===== ESTRUTURA BASE DO HERO ===== */
+.hero-carousel {
+  position: relative;
+  width: 100%;
+  height: var(--carousel-height-desktop);
+  min-height: var(--carousel-min-height);
+  margin-top: calc(
+    var(--altura-primeira-navbar) + var(--altura-segunda-navbar)
+  );
+  overflow: hidden;
+}
+
+/* Container do Splide com altura total */
+.splide {
+  height: 100%;
+  width: 100%;
+}
+
+.splide__track {
+  height: 100%;
+  width: 100%;
+}
+
+.splide__list {
+  height: 100%;
+  width: 100%;
+}
+
+.splide__slide {
+  height: 100%;
+  width: 100%;
+  position: relative;
+}
+
+/* ===== SLIDES E IMAGENS - DIMENSIONAMENTO CORRETO ===== */
+.carousel-slide {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+/* Imagem ocupando 100% do container */
+.carousel-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 1;
+  transition: transform 1.2s ease;
+}
+
+.splide__slide.is-active .carousel-image {
+  transform: scale(1.05);
+}
+
+/* Gradiente sobre a imagem */
+.carousel-slide::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    85deg,
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(0, 0, 0, 0.7) 50%,
+    rgba(0, 0, 0, 0.3) 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ===== CONTEÚDO DOS SLIDES - POSICIONAMENTO CORRIGIDO ===== */
+.carousel-content {
+  position: relative;
+  z-index: 3;
+  color: var(--branco-primario);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+  padding: var(--carousel-content-padding); /* 🔥 CORREÇÃO: Padding vertical */
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100%; /* 🔥 CORREÇÃO: Garante altura mínima */
+}
+
+/* Conteúdo alinhado à esquerda */
+.carousel-left {
+  text-align: left;
+  align-items: flex-start;
+  padding-left: 6rem; /* 🔥 CORREÇÃO: Padding lateral consistente */
+  padding-right: 6rem;
+}
+
+.carousel-left .carousel-description {
+  max-width: 600px;
+}
+
+/* Conteúdo institucional centralizado */
+.carousel-center {
+  text-align: center;
+  align-items: center;
+  padding-left: 6rem; /* 🔥 CORREÇÃO: Padding lateral consistente */
+  padding-right: 6rem;
+}
+
+.carousel-center .carousel-description {
+  margin: 0 auto;
+  max-width: 700px;
+}
+
+/* ESTILO UNIFICADO PARA TODOS OS SLIDES */
+.carousel-title {
+  font-family: var(--fonte-display);
+  font-size: var(--texto-hero);
+  font-weight: var(--peso-normal);
+  line-height: 1.1;
+  margin-bottom: var(--espacamento-md);
+  letter-spacing: 1.5px;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1) 0.3s;
+  white-space: normal;
+  max-width: 800px;
+}
+
+.splide__slide.is-active .carousel-title {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.carousel-description {
+  font-family: var(--fonte-corpo);
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-weight: var(--peso-leve);
+  line-height: 1.5;
+  margin-bottom: var(--espacamento-lg);
+  max-width: 600px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1) 0.5s;
+}
+
+.splide__slide.is-active .carousel-description {
+  opacity: 0.95;
+  transform: translateY(0);
+}
+
+/* ===== BOTÕES ===== */
+.carousel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2.5rem;
+  background: var(--preto-primario);
+  color: var(--branco-primario);
+  text-decoration: none;
+  border-radius: 36px;
+  font-family: var(--fonte-ui);
+  font-weight: var(--peso-semi-negrito);
+  font-size: 0.9rem;
+  border: 2px solid var(--branco-primario);
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  opacity: 0;
+  transform: translateY(25px);
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1) 0.7s;
+  position: relative;
+  overflow: hidden;
+}
+
+.carousel-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.6s ease;
+}
+
+.carousel-btn:hover::before {
+  left: 100%;
+}
+
+.splide__slide.is-active .carousel-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.carousel-btn:hover {
+  background: transparent;
+  color: var(--branco-primario);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(230, 199, 123, 0.3);
+}
+
+/* ===== PAGINAÇÃO ===== */
+.splide__pagination {
+  bottom: var(--espacamento-lg);
+  gap: 10px;
+  padding: 0 6rem;
+  z-index: 4;
+}
+
+.splide__pagination__page {
+  width: 36px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 2px;
+  border: none;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0.7;
+  transform-origin: center;
+  cursor: pointer;
+}
+
+.splide__pagination__page:hover {
+  background: rgba(255, 255, 255, 0.8);
+  opacity: 1;
+  transform: scaleY(1.8);
+}
+
+.splide__pagination__page.is-active {
+  background: var(--destaque-ouro);
+  opacity: 1;
+  transform: scaleX(1.3);
+  box-shadow: 0 2px 12px rgba(230, 199, 123, 0.4);
+}
+
+/* ===== PROGRESS BAR - OCULTADO ===== */
+.splide__progress {
+  display: none !important;
+}
+
+.splide__progress__bar {
+  display: none !important;
+}
+
+/* Esconde setas de navegação padrão do Splide */
+.splide__arrows {
+  display: none;
+}
+
+/* ===== RESPONSIVIDADE OTIMIZADA ===== */
+
+/* Tablet Grande (1024px - 1200px) */
+@media (max-width: 1200px) {
+  .carousel-left,
+  .carousel-center {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+
+  .splide__pagination {
+    padding: 0 4rem;
+  }
+}
+
+/* Tablet (768px - 1023px) */
+@media (max-width: 1023px) {
+  .hero-carousel {
+    --carousel-content-padding: 3rem 0;
+  }
+
+  .carousel-left,
+  .carousel-center {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+
+  .carousel-title {
+    font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+  }
+
+  .splide__pagination {
+    padding: 0 3rem;
+  }
+}
+
+/* Tablet Pequeno (768px) */
+@media (max-width: 768px) {
+  .hero-carousel {
+    margin-top: var(--altura-navbar-mobile);
+    height: var(--carousel-height-mobile);
+    min-height: 350px;
+    --carousel-content-padding: 2rem 0;
+  }
+
+  .carousel-content {
+    text-align: center;
+    align-items: center;
+    padding: var(--carousel-content-padding);
+  }
+
+  .carousel-left,
+  .carousel-center {
+    padding-left: 2rem;
+    padding-right: 2rem;
+    text-align: center;
+    align-items: center;
+  }
+
+  .carousel-title {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .carousel-description {
+    font-size: clamp(1rem, 1.8vw, 1.3rem);
+    margin: 0 auto 1.5rem;
+    max-width: 500px;
+    line-height: 1.4;
+  }
+
+  .carousel-btn {
+    padding: 0.9rem 2.2rem;
+    font-size: 0.85rem;
+  }
+
+  .splide__pagination {
+    bottom: var(--espacamento-md);
+    padding: 0 2rem;
+  }
+
+  .splide__pagination__page {
+    width: 28px;
+    height: 3px;
+  }
+}
+
+/* Mobile Large (480px - 767px) */
+@media (max-width: 767px) {
+  .hero-carousel {
+    height: 45vh;
+    min-height: 300px;
+    --carousel-content-padding: 1.5rem 0;
+  }
+
+  .carousel-left,
+  .carousel-center {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .carousel-title {
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+    margin-bottom: 0.8rem;
+  }
+
+  .carousel-description {
+    font-size: clamp(0.95rem, 1.6vw, 1.2rem);
+    margin-bottom: 1.2rem;
+    max-width: 400px;
+  }
+
+  .carousel-btn {
+    padding: 0.8rem 2rem;
+    font-size: 0.8rem;
+  }
+
+  .splide__pagination {
+    bottom: 1.5rem;
+    padding: 0 1.5rem;
+  }
+
+  .splide__pagination__page {
+    width: 24px;
+    height: 2.5px;
+  }
+}
+
+/* Mobile Pequeno (480px) */
+@media (max-width: 480px) {
+  .hero-carousel {
+    height: 40vh;
+    min-height: 280px;
+    --carousel-content-padding: 1rem 0;
+  }
+
+  .carousel-left,
+  .carousel-center {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .carousel-title {
+    font-size: clamp(1.4rem, 3.2vw, 2rem);
+    margin-bottom: 0.7rem;
+  }
+
+  .carousel-description {
+    font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+    margin-bottom: 1rem;
+    max-width: 320px;
+  }
+
+  .carousel-btn {
+    padding: 0.7rem 1.8rem;
+    font-size: 0.75rem;
+  }
+
+  .splide__pagination {
+    bottom: 1.2rem;
+    padding: 0 1rem;
+  }
+
+  .splide__pagination__page {
+    width: 20px;
+    height: 2.5px;
+  }
+}
+
+/* Mobile Muito Pequeno (360px) */
+@media (max-width: 360px) {
+  .hero-carousel {
+    height: 45vh;
+    min-height: 250px;
+    --carousel-content-padding: 0.8rem 0;
+  }
+
+  .carousel-left,
+  .carousel-center {
+    padding-left: 0.8rem;
+    padding-right: 0.8rem;
+  }
+
+  .carousel-title {
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    margin-bottom: 0.6rem;
+  }
+
+  .carousel-description {
+    font-size: clamp(0.85rem, 1.4vw, 1rem);
+    margin-bottom: 0.8rem;
+    max-width: 280px;
+  }
+
+  .carousel-btn {
+    padding: 0.6rem 1.6rem;
+    font-size: 0.7rem;
+  }
+
+  .splide__pagination {
+    bottom: 1rem;
+    padding: 0 0.8rem;
+  }
+
+  .splide__pagination__page {
+    width: 18px;
+    height: 2.5px;
+  }
+}
+
+/* Orientação Paisagem em Mobile */
+@media (max-width: 768px) and (orientation: landscape) {
+  .hero-carousel {
+    height: 60vh;
+    min-height: 400px;
+    --carousel-content-padding: 1.5rem 0;
+  }
+
+  .carousel-left,
+  .carousel-center {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  .carousel-title {
+    font-size: clamp(1.6rem, 3vw, 2rem);
+    margin-bottom: 0.8rem;
+  }
+
+  .carousel-description {
+    font-size: clamp(0.9rem, 1.4vw, 1.1rem);
+    margin-bottom: 1rem;
+  }
+}
+
+/* ===== ACESSIBILIDADE ===== */
+@media (prefers-reduced-motion: reduce) {
+  .carousel-image,
+  .carousel-btn,
+  .splide__pagination__page,
+  .carousel-title,
+  .carousel-description {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .carousel-btn:hover {
+    transform: none !important;
+  }
+
+  .splide__slide.is-active .carousel-title,
+  .splide__slide.is-active .carousel-description,
+  .splide__slide.is-active .carousel-btn {
+    transform: none !important;
+  }
+
+  .carousel-btn::before {
+    display: none;
+  }
+
+  .carousel-image {
+    transform: none !important;
+  }
+}
+
+/* Alto Contraste */
+@media (prefers-contrast: high) {
+  .carousel-slide::before {
+    background: rgba(0, 0, 0, 0.9);
+  }
+
+  .carousel-btn {
+    border-width: 3px;
+  }
+}
+
+/* ===== GARANTIAS DE DIMENSIONAMENTO ===== */
+
+/* Remove qualquer interferência externa */
+.hero-carousel * {
+  box-sizing: border-box;
+}
+
+/* Garante que as imagens sempre cubram o container */
+.carousel-image {
+  min-width: 100%;
+  min-height: 100%;
+}
+
+/* Previne que elementos quebrem o layout */
+.carousel-slide {
+  isolation: isolate;
+}

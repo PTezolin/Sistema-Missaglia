@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Missaglia Presentes - Detalhes do Produto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/catalogo.css" />
+    <link rel="stylesheet" href="css/produto.css" />
+  </head>
+  <body>
+    <!-- Header será inserido via navbar.js -->
+
+    <main class="conteudo-principal">
+      <!-- Conteúdo do produto será carregado dinamicamente -->
+      <section id="produto-detalhes" class="produto-detalhes">
+        <div class="container">
+          <div class="produto-carregando">
+            <p>Carregando produto...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção de produtos similares -->
+      <section id="produtos-similares" class="produtos-similares">
+        <div class="container">
+          <h2 class="titulo-secao">
+            Produtos Similares<span class="ponto-elegante">.</span>
+          </h2>
+          <div class="grade-produtos" id="grade-similares">
+            <!-- Produtos similares serão inseridos dinamicamente -->
+          </div>
+          <!-- O link extra será inserido dinamicamente aqui -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer será inserido via footer.js -->
+
+    <script src="js/navbar.js"></script>
+    <script src="js/footer.js"></script>
+    <script src="js/ProductManager.js"></script>
+    <script src="js/produtos-ouro.js"></script>
+    <script src="js/produtos-prata.js"></script>
+    <script src="js/produtos-semi-joia.js"></script>
+    <script src="js/produtos-relogios.js"></script>
+    <script src="js/produtos-relogio-parede.js"></script>
+    <script src="js/ProdutoPageManager.js"></script>
+    <script>
+      // Inicialização quando o DOM estiver carregado
+      document.addEventListener("DOMContentLoaded", function () {
+        // Obtém parâmetros da URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get("id");
+        const categoria = urlParams.get("categoria");
+
+        // Inicializa o gerenciador de página de produto
+        const produtoManager = new ProdutoPageManager();
+        produtoManager.carregarProduto(productId, categoria);
+      });
+    </script>
+  </body>
+</html>

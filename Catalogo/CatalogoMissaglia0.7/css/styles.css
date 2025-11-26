@@ -1,0 +1,171 @@
+/* styles.css - Mantenha apenas isso e REMOVA o restante da navbar antiga */
+
+@import url("https://fonts.googleapis.com/css2?family=Parisienne&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@300;400;500&family=Poppins:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Parisienne&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@300;400;500&family=Poppins:wght@400;500&family=Roboto:wght@300;400;500&display=swap");
+
+/* ===== VARIÁVEIS DO SISTEMA DE DESIGN ===== */
+:root {
+  /* 
+   * PALETA DE CORES PRIMÁRIAS
+   * Cores principais da marca Missaglia
+   */
+  --branco-primario: #ffffff;
+  --preto-primario: #0a0a0a;
+  --destaque-ouro: #e6c77b;
+  --ouro-claro: #daa520;
+  --ouro-escuro: #9e7a20;
+  --prata-claro: #b0b0b0;
+  --prata-escuro: #7b7b7b;
+  --semi-joia-claro: #d4b780;
+  --semi-joia-escuro: #8a6d3b;
+
+  /* 
+   * EFEITOS VISUAIS
+   * Transições, sombras e bordas consistentes
+   */
+  --transicao: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --sombra: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.08);
+  --sombra-hover: 0 0.25rem 1rem rgba(0, 0, 0, 0.12);
+  --raio-borda: 0.125rem;
+
+  /* 
+   * SISTEMA DE ESPAÇAMENTOS RESPONSIVOS
+   * Utiliza clamp() para escalonamento fluido entre breakpoints
+   */
+  --espacamento-xs: clamp(0.25rem, 1vw, 0.5rem);
+  --espacamento-sm: clamp(0.5rem, 2vw, 1rem);
+  --espacamento-md: clamp(0.75rem, 3vw, 1.5rem);
+  --espacamento-lg: clamp(1rem, 4vw, 2rem);
+  --espacamento-xl: clamp(1.5rem, 5vw, 3rem);
+
+  /* 
+   * BREAKPOINTS PARA DESIGN RESPONSIVO
+   * Definidos como variáveis para consistência
+   */
+  --celular-pequeno: 320px;
+  --celular: 480px;
+  --tablet: 768px;
+  --desktop-pequeno: 1024px;
+  --desktop: 1200px;
+  --desktop-grande: 1440px;
+
+  /* 
+   * SISTEMA TIPOGRÁFICO
+   * Famílias de fontes organizadas
+   */
+  --fonte-display: "Parisienne", cursive;
+  --fonte-titulo: "Cinzel", Georgia, serif;
+  --fonte-corpo: "Cormorant Garamond", Georgia, serif;
+  --fonte-ui: "Poppins", sans-serif;
+  --fonte-secundaria: "Roboto", sans-serif;
+
+  /* 
+   * ESCALA TIPOGRÁFICA
+   * Tamanhos de fonte responsivos
+   */
+  --texto-xs: 0.75rem;
+  --texto-sm: 0.875rem;
+  --texto-base: 1rem;
+  --texto-lg: 1.125rem;
+  --texto-xl: 1.25rem;
+  --texto-2xl: 1.5rem;
+  --texto-3xl: 1.875rem;
+  --texto-4xl: 2.25rem;
+  --texto-5xl: 3rem;
+  --texto-hero: clamp(2rem, 6vw, 4rem);
+  --texto-titulo-secao: clamp(1rem, 5vw, 2.5rem);
+  --texto-titulo-secao-mobile: clamp(1.5rem, 5vw, 2rem);
+
+  /* 
+   * PESOS DE FONTE
+   * Consistentes em todo o sistema
+   */
+  --peso-leve: 300;
+  --peso-normal: 400;
+  --peso-medio: 500;
+  --peso-semi-negrito: 600;
+  --peso-negrito: 700;
+}
+
+/* ===== RESET E ESTILOS BASE ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  height: 10000px;
+  font-family: var(--fonte-corpo);
+  line-height: 1.6;
+  color: var(--preto-primario);
+  background-color: var(--branco-primario);
+  font-size: var(--texto-base);
+  overflow-x: hidden;
+}
+
+/* ===== TÍTULOS DE SEÇÃO ===== */
+.titulo-secao {
+  font-family: var(--fonte-ui);
+  font-size: clamp(24px, 6vw, 30px); /* Responsivo: 24px a 30px */
+  font-weight: 410;
+  color: var(--preto-primario);
+  text-align: left;
+  margin: 0 clamp(1rem, 4vw, 4rem) clamp(0.75rem, 2vw, 1rem)
+    clamp(1rem, 4vw, 4rem);
+  position: relative;
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+}
+
+.titulo-secao-ponto {
+  display: inline-block;
+  background: linear-gradient(
+    175deg,
+    var(--destaque-ouro),
+    var(--ouro-claro),
+    var(--ouro-escuro)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: var(--peso-negrito);
+  margin-left: 2px;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.1));
+}
+
+/* ===== RESPONSIVIDADE PARA MOBILE ===== */
+
+/* Tablet (768px para baixo) */
+@media (max-width: 768px) {
+  .titulo-secao {
+    font-size: clamp(22px, 5.5vw, 28px);
+    margin: 0 clamp(1.5rem, 5vw, 3rem) clamp(0.8rem, 2.5vw, 1.2rem)
+      clamp(1.5rem, 5vw, 3rem);
+    letter-spacing: 0.4px;
+  }
+}
+
+/* Mobile (480px para baixo) */
+@media (max-width: 480px) {
+  .titulo-secao {
+    font-size: clamp(18px, 4.5vw, 20px);
+    margin: 0 clamp(0.15rem, 4vw, 0.4rem) clamp(0.6rem, 2vw, 1rem)
+      clamp(0.15rem, 4vw, 0.4rem);
+    letter-spacing: 0.3px;
+    line-height: 1.15;
+  }
+}
+
+/* Orientação paisagem em mobile */
+@media (max-width: 768px) and (orientation: landscape) {
+  .titulo-secao {
+    font-size: clamp(20px, 4vw, 26px);
+    margin: 0 clamp(1rem, 3vw, 2rem) clamp(0.5rem, 1.5vw, 0.8rem)
+      clamp(1rem, 3vw, 2rem);
+  }
+}

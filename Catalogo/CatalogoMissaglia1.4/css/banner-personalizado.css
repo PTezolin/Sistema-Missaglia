@@ -1,0 +1,263 @@
+/* banner-personalizado.css */
+/* ===== SEÇÃO BANNER PERSONALIZADO ===== */
+.banner-personalizado {
+  background-color: var(--branco-primario);
+}
+
+.banner-personalizado .container {
+  max-width: 100%;
+  margin: 0 6rem; /* Margin lateral de 6rem */
+}
+
+.banner-conteudo {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  min-height: 380px;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.9) 0%,
+      rgba(0, 0, 0, 0.4) 100%
+    ),
+    url("/CatalogoMissaglia1.4/assets/img/banner-traga-modelo.jpg") center/cover
+      no-repeat;
+  padding: var(--espacamento-xl);
+}
+
+.banner-texto {
+  max-width: 55%;
+  color: var(--branco-primario);
+  position: relative;
+  z-index: 2;
+  margin: 0 var(--espacamento-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-md); /* Adicionado gap interno */
+}
+
+.titulo-banner {
+  font-family: var(--fonte-corpo);
+  font-size: var(
+    --texto-titulo-secao
+  ); /* Usando a mesma variável de outras seções */
+  font-weight: var(--peso-medio);
+  color: var(--branco-primario);
+  line-height: 1.2;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  margin-bottom: 0; /* Removido margin-bottom */
+}
+
+.ponto-elegante {
+  display: inline-block;
+  background: linear-gradient(
+    175deg,
+    var(--destaque-ouro),
+    var(--ouro-claro),
+    var(--ouro-escuro)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: var(--peso-semi-negrito);
+  margin-left: 2px;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.1));
+}
+
+.descricao-banner {
+  font-family: var(--fonte-corpo);
+  font-size: clamp(
+    1.05rem,
+    2vw,
+    1.3rem
+  ); /* Tamanho mínimo aumentado para 1.05rem */
+  line-height: 1.6;
+  font-weight: var(--peso-normal);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  text-align: justify;
+  margin: 0; /* Removido margin-bottom */
+}
+
+.botao-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(0.375rem, 1vw, 0.5rem);
+  background-color: var(--branco-primario);
+  color: var(--preto-primario);
+  text-decoration: none;
+  padding: clamp(0.6rem, 2vw, 0.9rem) clamp(1.2rem, 3vw, 1.8rem);
+  border-radius: 50px;
+  font-family: var(--fonte-ui);
+  font-weight: var(--peso-medio);
+  font-size: clamp(0.9rem, 1.8vw, 1.1rem);
+  letter-spacing: 0.063rem;
+  transition: var(--transicao);
+  box-shadow: var(--sombra);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid transparent;
+  align-self: flex-start; /* Botão alinhado à esquerda */
+  margin-top: var(--espacamento-sm); /* Espaço adicional acima do botão */
+}
+
+.botao-banner:hover {
+  background-color: transparent;
+  color: var(--branco-primario);
+  border-color: var(--branco-primario);
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-hover);
+}
+
+.icone-whatsapp {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+}
+
+.texto-mobile {
+  display: none;
+}
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 1023px) and (min-width: 768px) {
+  .banner-personalizado {
+    padding: var(--espacamento-lg) 0;
+  }
+
+  .banner-personalizado .container {
+    margin: 0 4rem; /* Reduz para 4rem em tablet */
+  }
+
+  .banner-conteudo {
+    min-height: 320px;
+    padding: var(--espacamento-lg);
+  }
+
+  .banner-texto {
+    max-width: 80%;
+    margin: 0 auto;
+    padding: 0 var(--espacamento-sm);
+    text-align: center; /* Centralizado para tablet */
+    align-items: center; /* Itens centralizados para tablet */
+  }
+
+  .titulo-banner {
+    font-size: clamp(1.8rem, 3.5vw, 2.2rem);
+    text-align: center; /* Centralizado para tablet */
+  }
+
+  .descricao-banner {
+    font-size: clamp(1rem, 1.8vw, 1.1rem); /* Tamanho mínimo aumentado */
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  .botao-banner {
+    padding: 0.7rem 1.5rem;
+    font-size: 0.95rem;
+    align-self: center; /* Centralizado para tablet */
+  }
+}
+
+@media (max-width: 767px) {
+  .banner-personalizado .container {
+    margin: 0 2rem; /* Reduz para 2rem em mobile */
+    padding: 0;
+    max-width: 100%;
+  }
+
+  .banner-conteudo {
+    border-radius: 12px; /* Mantém o border-radius em mobile */
+    min-height: 280px;
+    padding: var(--espacamento-md);
+  }
+
+  .banner-texto {
+    max-width: 100%;
+    margin: 0 var(--espacamento-xs);
+    text-align: left; /* Alinhado à esquerda no mobile */
+    align-items: flex-start; /* Itens alinhados à esquerda no mobile */
+  }
+
+  .titulo-banner {
+    font-size: clamp(1.6rem, 4vw, 1.8rem);
+    text-align: left; /* Alinhado à esquerda no mobile */
+  }
+
+  .descricao-banner {
+    font-size: clamp(
+      1.05rem,
+      1.6vw,
+      1rem
+    ); /* Tamanho mínimo aumentado para 1.05rem */
+    text-align: justify;
+  }
+
+  .texto-desktop {
+    display: none;
+  }
+
+  .texto-mobile {
+    display: inline;
+  }
+
+  .botao-banner {
+    width: auto; /* Largura automática no mobile */
+    align-self: flex-start; /* Alinhado à esquerda no mobile */
+  }
+}
+
+@media (max-width: 480px) {
+  .banner-personalizado .container {
+    margin: 0 1.5rem; /* Reduz para 1.5rem em mobile pequeno */
+  }
+
+  .banner-conteudo {
+    min-height: 250px;
+    padding: 1rem 1.75rem;
+  }
+
+  .banner-texto {
+    margin: 0;
+  }
+
+  .botao-banner {
+    width: auto; /* Largura automática no mobile pequeno */
+    justify-content: flex-start; /* Conteúdo alinhado à esquerda */
+  }
+
+  .descricao-banner {
+    text-align: justify;
+  }
+}
+
+@media (max-width: 360px) {
+  .banner-personalizado .container {
+    margin: 0 1rem; /* Reduz para 1rem em mobile muito pequeno */
+  }
+}
+
+/* Acessibilidade - contraste para modo alto contraste */
+@media (prefers-contrast: high) {
+  .banner-conteudo {
+    background: linear-gradient(90deg, #000 0%, #222 100%) !important;
+  }
+
+  .titulo-banner,
+  .descricao-banner {
+    text-shadow: 0 0 5px #000;
+  }
+}
+
+/* Acessibilidade - redução de movimento */
+@media (prefers-reduced-motion: reduce) {
+  .botao-banner {
+    transition: none;
+  }
+
+  .botao-banner:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,324 @@
+/* css/components/calendario.css */
+
+:root {
+  --cor-relogio: #1890ff;
+  --cor-fundo-relogio: #e6f7ff;
+  --cor-joia: #fa8c16;
+  --cor-fundo-joia: #fff7e6;
+  --cor-entregue: #28a745;
+  --cor-fundo-entregue: #e8f5e8;
+}
+
+.calendario-container {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 20px;
+  background: var(--cor-fundo);
+  height: calc(100vh - 40px);
+  display: flex;
+  flex-direction: column;
+}
+
+.calendario-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 15px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: var(--sombra);
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.navegacao-mes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-mes {
+  background: var(--cor-destaque);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 20px;
+  transition: all 0.2s ease;
+}
+
+.btn-mes:hover {
+  background: #03001a;
+  transform: translateY(-2px);
+}
+
+.mes-atual {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--cor-destaque);
+  min-width: 200px;
+  text-align: center;
+}
+
+.legenda {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.legenda-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+
+.legenda-cor {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+.legenda-relogio {
+  background-color: var(--cor-fundo-relogio);
+  border: 1px solid var(--cor-relogio);
+}
+.legenda-joia {
+  background-color: var(--cor-fundo-joia);
+  border: 1px solid var(--cor-joia);
+}
+.legenda-entregue {
+  background-color: var(--cor-fundo-entregue);
+  border: 1px solid var(--cor-entregue);
+}
+
+.layout-duas-colunas {
+  display: flex;
+  gap: 20px;
+  flex: 1;
+  overflow: hidden;
+}
+
+.coluna-calendario {
+  flex: 3;
+  display: flex;
+  flex-direction: column;
+}
+
+.coluna-resumo {
+  flex: 1;
+  max-width: 320px;
+}
+
+.dias-semana {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 0 5px;
+}
+
+.dias-semana div {
+  text-align: center;
+  padding: 10px 5px;
+  font-weight: 600;
+  color: var(--cor-texto-claro);
+  font-size: 0.9rem;
+}
+
+.calendario-grade {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  flex: 1;
+  overflow-y: auto;
+  padding: 5px;
+}
+
+.dia-calendario {
+  background: white;
+  border-radius: 8px;
+  min-height: 120px;
+  padding: 8px;
+  border-top: 4px solid var(--cor-borda);
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.dia-calendario:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.dia-calendario.vazio {
+  background: transparent;
+  border: 1px dashed #ddd;
+}
+
+.numero-dia {
+  font-weight: 600;
+  color: var(--cor-texto);
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+}
+
+.dia-calendario.hoje {
+  border-top-color: var(--cor-destaque);
+}
+
+.dia-calendario.hoje .numero-dia {
+  color: var(--cor-destaque);
+  font-weight: 700;
+}
+
+.consertos-dia {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex-grow: 1;
+}
+
+.card-conserto {
+  padding: 5px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  border-left: 3px solid;
+  background-color: #f9f9f9;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-conserto.relogio {
+  border-left-color: var(--cor-relogio);
+}
+.card-conserto.joia {
+  border-left-color: var(--cor-joia);
+}
+.card-conserto.entregue {
+  border-left-color: var(--cor-entregue) !important;
+  background-color: var(--cor-fundo-entregue) !important;
+  opacity: 0.8;
+}
+.card-conserto.entregue .nome-cliente,
+.card-conserto.entregue .numero-ordem {
+  text-decoration: line-through;
+  color: #555;
+}
+
+.numero-ordem {
+  font-weight: 600;
+}
+.nome-cliente {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--cor-texto-claro);
+}
+
+.contador-consertos {
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--cor-destaque);
+  margin-top: 5px;
+  cursor: pointer;
+}
+
+.resumo-mes {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--sombra);
+  position: sticky;
+  top: 20px;
+}
+
+.resumo-titulo {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--cor-destaque);
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 0.9rem;
+}
+.info-item:not(:last-child) {
+  border-bottom: 1px solid #f0f0f0;
+}
+.info-label {
+  color: var(--cor-texto-claro);
+}
+.info-value {
+  font-weight: 600;
+  color: var(--cor-texto);
+}
+.valor-total-item .info-value {
+  color: var(--cor-entregue);
+}
+
+.loading {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  font-size: 1.1rem;
+  color: var(--cor-texto-claro);
+  gap: 10px;
+}
+
+/* Modal */
+.modal-calendario .lista-consertos {
+  max-height: 60vh;
+}
+.item-conserto {
+  padding: 15px;
+  border-bottom: 1px solid var(--cor-borda);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.item-conserto:hover {
+  background-color: #f8f9fa;
+}
+.item-conserto.entregue {
+  background-color: var(--cor-fundo-entregue);
+}
+.badge-tipo {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-right: 8px;
+}
+.badge-relogio {
+  background-color: var(--cor-fundo-relogio);
+  color: var(--cor-relogio);
+}
+.badge-joia {
+  background-color: var(--cor-fundo-joia);
+  color: var(--cor-joia);
+}
+.badge-entregue {
+  background-color: var(--cor-entregue);
+  color: white;
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 12px;
+  margin-left: 8px;
+}

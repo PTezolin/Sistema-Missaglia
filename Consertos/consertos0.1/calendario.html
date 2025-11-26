@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calendário de Previsões - Missaglia Presentes</title>
+
+    <!-- Box Icons -->
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Fontes -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="img/logo.png" />
+
+    <!-- CSS Global -->
+    <link rel="stylesheet" href="./css/global/variaveis.css" />
+    <link rel="stylesheet" href="./css/global/reset.css" />
+    <link rel="stylesheet" href="./css/global/layout.css" />
+    <link rel="stylesheet" href="css/components/barra-lateral.css" />
+    <link rel="stylesheet" href="css/components/modal.css" />
+
+    <!-- CSS Específico do Calendário -->
+    <link rel="stylesheet" href="css/components/calendario.css" />
+  </head>
+  <body>
+    <!-- A barra lateral é carregada dinamicamente -->
+    <main class="home">
+      <div class="calendario-container">
+        <!-- Cabeçalho com navegação e legenda -->
+        <div class="calendario-header">
+          <div class="navegacao-mes">
+            <button class="btn-mes" id="btn-mes-anterior" title="Mês Anterior">
+              <i class="bx bx-chevron-left"></i>
+            </button>
+            <h2 class="mes-atual" id="mes-atual">Carregando...</h2>
+            <button class="btn-mes" id="btn-mes-proximo" title="Próximo Mês">
+              <i class="bx bx-chevron-right"></i>
+            </button>
+          </div>
+          <div class="legenda">
+            <div class="legenda-item">
+              <div class="legenda-cor legenda-relogio"></div>
+              <span>Relógios</span>
+            </div>
+            <div class="legenda-item">
+              <div class="legenda-cor legenda-joia"></div>
+              <span>Joias</span>
+            </div>
+            <div class="legenda-item">
+              <div class="legenda-cor legenda-entregue"></div>
+              <span>Concluído/Entregue</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Layout principal com calendário e resumo -->
+        <div class="layout-duas-colunas">
+          <div class="coluna-calendario">
+            <div class="dias-semana">
+              <div>Dom</div>
+              <div>Seg</div>
+              <div>Ter</div>
+              <div>Qua</div>
+              <div>Qui</div>
+              <div>Sex</div>
+              <div>Sáb</div>
+            </div>
+            <div class="calendario-grade" id="calendario-grade">
+              <div class="loading" id="loading-calendario">
+                <i class="bx bx-loader-circle bx-spin"></i>
+                <span>Carregando consertos...</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="coluna-resumo">
+            <div class="resumo-mes">
+              <h3 class="resumo-titulo">Resumo do Mês</h3>
+              <div class="resumo-conteudo">
+                <div class="info-item">
+                  <span class="info-label">Total de Consertos:</span>
+                  <span class="info-value" id="total-consertos">0</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Relógios:</span>
+                  <span class="info-value" id="total-relogios">0</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Joias:</span>
+                  <span class="info-value" id="total-joias">0</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Entregas Pendentes:</span>
+                  <span class="info-value" id="proximas-entregas">0</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">Concluídos no Mês:</span>
+                  <span class="info-value" id="entregues-mes">0</span>
+                </div>
+                <div class="info-item valor-total-item">
+                  <span class="info-label">Valor Total (Mês ):</span>
+                  <span class="info-value" id="valor-total">R$ 0,00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Modal para detalhes do dia -->
+    <div class="modal" id="modal-detalhes">
+      <div class="modal-conteudo modal-calendario">
+        <div class="modal-header">
+          <h3 id="modal-titulo">Detalhes do Dia</h3>
+          <span class="modal-fechar" id="modal-fechar">&times;</span>
+        </div>
+        <div class="modal-body">
+          <div class="lista-consertos" id="lista-consertos">
+            <!-- Consertos serão carregados aqui pelo JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/barra-lateral.js"></script>
+    <script src="js/calendario.js"></script>
+  </body>
+</html>

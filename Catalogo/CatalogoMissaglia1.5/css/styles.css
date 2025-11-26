@@ -1,0 +1,270 @@
+/* styles.css - Mantenha apenas isso e REMOVA o restante da navbar antiga */
+
+@import url("https://fonts.googleapis.com/css2?family=Parisienne&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@300;400;500&family=Poppins:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Parisienne&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@300;400;500&family=Poppins:wght@400;500&family=Roboto:wght@300;400;500&display=swap");
+
+/* ===== VARIÁVEIS DO SISTEMA DE DESIGN ===== */
+:root {
+  /* 
+   * PALETA DE CORES PRIMÁRIAS
+   * Cores principais da marca Missaglia
+   */
+  --branco-primario: #ffffff;
+  --preto-primario: #0a0a0a;
+  --destaque-ouro: #e6c77b;
+  --ouro-claro: #daa520;
+  --ouro-escuro: #9e7a20;
+  --prata-claro: #b0b0b0;
+  --prata-escuro: #7b7b7b;
+  --semi-joia-claro: #d4b780;
+  --semi-joia-escuro: #8a6d3b;
+
+  /* 
+   * EFEITOS VISUAIS
+   * Transições, sombras e bordas consistentes
+   */
+  --transicao: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --sombra: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.08);
+  --sombra-hover: 0 0.25rem 1rem rgba(0, 0, 0, 0.12);
+  --raio-borda: 0.125rem;
+
+  /* 
+   * SISTEMA DE ESPAÇAMENTOS RESPONSIVOS
+   * Utiliza clamp() para escalonamento fluido entre breakpoints
+   */
+  --espacamento-xs: clamp(0.25rem, 1vw, 0.5rem);
+  --espacamento-sm: clamp(0.5rem, 2vw, 1rem);
+  --espacamento-md: clamp(0.75rem, 3vw, 1.5rem);
+  --espacamento-lg: clamp(1rem, 4vw, 2rem);
+  --espacamento-xl: clamp(1.5rem, 5vw, 3rem);
+
+  /* 
+   * BREAKPOINTS PARA DESIGN RESPONSIVO
+   * Definidos como variáveis para consistência
+   */
+  --celular-pequeno: 320px;
+  --celular: 480px;
+  --tablet: 768px;
+  --desktop-pequeno: 1024px;
+  --desktop: 1200px;
+  --desktop-grande: 1440px;
+
+  /* 
+   * SISTEMA TIPOGRÁFICO
+   * Famílias de fontes organizadas
+   */
+  --fonte-display: "Parisienne", cursive;
+  --fonte-titulo: "Cinzel", Georgia, serif;
+  --fonte-corpo: "Cormorant Garamond", Georgia, serif;
+  --fonte-ui: "Poppins", sans-serif;
+  --fonte-secundaria: "Roboto", sans-serif;
+
+  /* 
+   * ESCALA TIPOGRÁFICA
+   * Tamanhos de fonte responsivos
+   */
+  --texto-xs: 0.75rem;
+  --texto-sm: 0.875rem;
+  --texto-base: 1rem;
+  --texto-lg: 1.125rem;
+  --texto-xl: 1.25rem;
+  --texto-2xl: 1.5rem;
+  --texto-3xl: 1.875rem;
+  --texto-4xl: 2.25rem;
+  --texto-5xl: 3rem;
+  --texto-hero: clamp(2rem, 6vw, 4rem);
+  --texto-titulo-secao: clamp(1rem, 5vw, 2.5rem);
+  --texto-titulo-secao-mobile: clamp(1.5rem, 5vw, 2rem);
+
+  /* 
+   * PESOS DE FONTE
+   * Consistentes em todo o sistema
+   */
+  --peso-leve: 300;
+  --peso-normal: 400;
+  --peso-medio: 500;
+  --peso-semi-negrito: 600;
+  --peso-negrito: 700;
+}
+
+/* ===== RESET E ESTILOS BASE ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  height: 10000px;
+  font-family: var(--fonte-corpo);
+  line-height: 1.6;
+  color: var(--preto-primario);
+  background-color: var(--branco-primario);
+  font-size: var(--texto-base);
+  overflow-x: hidden;
+}
+
+/* ===== SISTEMA DE TÍTULOS PRINCIPAIS ===== */
+.titulo-principal {
+  font-family: var(--fonte-ui);
+  font-size: 1.7rem;
+  font-weight: 405;
+  color: var(--preto-primario);
+  text-align: left;
+  margin: 0 6rem 0.75rem 6rem;
+  line-height: 1.2;
+  letter-spacing: 0.5px;
+}
+
+.titulo-principal-ponto {
+  display: inline-block;
+  background: linear-gradient(
+    175deg,
+    var(--destaque-ouro),
+    var(--ouro-claro),
+    var(--ouro-escuro)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: var(--peso-negrito);
+  margin-left: 2px;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.1));
+}
+
+/* ===== SISTEMA DE LAYOUT PRINCIPAL ===== */
+.conteudo-principal {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.conteudo-principal > *:first-child {
+  margin-top: 0;
+}
+
+/* ===== SISTEMA RESPONSIVO ===== */
+
+/* Desktop Médio (1200px - 1440px) */
+@media (max-width: 1440px) {
+  .titulo-principal {
+    margin: 0 6rem 0.75rem 6rem;
+  }
+}
+
+/* Desktop Pequeno (1024px - 1199px) */
+@media (max-width: 1199px) {
+  .titulo-principal {
+    margin: 0 6rem 0.75rem 6rem;
+    font-size: 1.6rem;
+  }
+}
+
+/* Tablet Grande (992px - 1023px) */
+@media (max-width: 1023px) {
+  .titulo-principal {
+    margin: 0 2rem 0.7rem 2rem;
+    font-size: 1.55rem;
+  }
+
+  .conteudo-principal {
+    gap: 28px;
+  }
+}
+
+/* Tablet (768px - 991px) */
+@media (max-width: 991px) {
+  .titulo-principal {
+    margin: 0 2rem 0.65rem 2rem;
+    font-size: 1.5rem;
+    letter-spacing: 0.4px;
+  }
+
+  .conteudo-principal {
+    gap: 26px;
+  }
+}
+
+/* Tablet Pequeno (600px - 767px) */
+@media (max-width: 767px) {
+  .titulo-principal {
+    margin: 0 2.5rem 0.6rem 2.5rem;
+    font-size: 1.45rem;
+  }
+
+  .conteudo-principal {
+    gap: 24px;
+  }
+}
+
+/* Mobile Large (480px - 599px) */
+@media (max-width: 599px) {
+  .titulo-principal {
+    margin: 0 2rem 0.55rem 2rem;
+    font-size: 1.4rem;
+    letter-spacing: 0.3px;
+  }
+
+  .conteudo-principal {
+    gap: 22px;
+  }
+}
+
+/* Mobile (375px - 479px) */
+@media (max-width: 479px) {
+  .titulo-principal {
+    margin: 0 1.5rem 0.5rem 1.5rem;
+    font-size: 1.35rem;
+    line-height: 1.15;
+  }
+
+  .conteudo-principal {
+    gap: 20px;
+  }
+}
+
+/* Mobile Pequeno (até 374px) */
+@media (max-width: 374px) {
+  .titulo-principal {
+    margin: 0 1.25rem 0.45rem 1.25rem;
+    font-size: 1.3rem;
+  }
+
+  .conteudo-principal {
+    gap: 18px;
+  }
+}
+
+/* Orientação Paisagem em Mobile */
+@media (max-width: 767px) and (orientation: landscape) {
+  .titulo-principal {
+    margin: 0 2rem 0.5rem 2rem;
+    font-size: 1.4rem;
+  }
+
+  .conteudo-principal {
+    gap: 20px;
+  }
+}
+
+/* ===== OTIMIZAÇÕES DE PERFORMANCE ===== */
+@media (prefers-reduced-motion: reduce) {
+  .titulo-principal-ponto {
+    filter: none;
+  }
+}
+
+/* Alto Contraste */
+@media (prefers-contrast: high) {
+  .titulo-principal-ponto {
+    background: var(--preto-primario);
+    -webkit-background-clip: initial;
+    background-clip: initial;
+    color: var(--preto-primario);
+    filter: none;
+  }
+}

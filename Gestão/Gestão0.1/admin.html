@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Painel Administrativo - Missaglia</title>
+    <meta name="description" content="Painel de gestão de produtos Missaglia" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Parisienne&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@300;400;500&family=Poppins:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+
+  <body>
+    <!-- Navbar Admin -->
+    <nav class="admin-navbar">
+      <div class="navbar-container">
+        <div class="navbar-brand">
+          <h1>Missaglia</h1>
+          <span class="navbar-subtitle">Painel Administrativo</span>
+        </div>
+        <div class="navbar-actions">
+          <button class="btn-icon" id="btnNotificacoes">
+            <i class="fas fa-bell"></i>
+            <span class="badge">3</span>
+          </button>
+          <button class="btn-icon" id="btnPerfil">
+            <i class="fas fa-user-circle"></i>
+          </button>
+          <a href="index.html" class="btn-secondary">
+            <i class="fas fa-external-link-alt"></i>
+            Ver Site
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="admin-container">
+      <!-- Sidebar -->
+      <aside class="admin-sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <h3>Menu</h3>
+          <button class="btn-toggle-sidebar" id="btnToggleSidebar">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="#" class="nav-item active" data-section="dashboard">
+            <i class="fas fa-chart-line"></i>
+            <span>Dashboard</span>
+          </a>
+          <a href="#" class="nav-item" data-section="produtos">
+            <i class="fas fa-gem"></i>
+            <span>Produtos</span>
+          </a>
+          <a href="#" class="nav-item" data-section="categorias">
+            <i class="fas fa-tags"></i>
+            <span>Categorias</span>
+          </a>
+          <a href="#" class="nav-item" data-section="pedidos">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Pedidos</span>
+          </a>
+          <a href="#" class="nav-item" data-section="clientes">
+            <i class="fas fa-users"></i>
+            <span>Clientes</span>
+          </a>
+          <a href="#" class="nav-item" data-section="configuracoes">
+            <i class="fas fa-cog"></i>
+            <span>Configurações</span>
+          </a>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="admin-main">
+        <!-- Dashboard Section -->
+        <section class="admin-section active" id="dashboard">
+          <div class="section-header">
+            <h2 class="section-title">
+              Dashboard<span class="titulo-ponto">.</span>
+            </h2>
+            <p class="section-subtitle">Visão geral do sistema</p>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon ouro">
+                <i class="fas fa-gem"></i>
+              </div>
+              <div class="stat-content">
+                <h3>156</h3>
+                <p>Produtos Ativos</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon verde">
+                <i class="fas fa-shopping-cart"></i>
+              </div>
+              <div class="stat-content">
+                <h3>43</h3>
+                <p>Pedidos Hoje</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon azul">
+                <i class="fas fa-users"></i>
+              </div>
+              <div class="stat-content">
+                <h3>892</h3>
+                <p>Clientes</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon roxo">
+                <i class="fas fa-chart-line"></i>
+              </div>
+              <div class="stat-content">
+                <h3>R$ 45.230</h3>
+                <p>Vendas do Mês</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3>Últimos Pedidos</h3>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Cliente</th>
+                        <th>Produto</th>
+                        <th>Valor</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>#1234</td>
+                        <td>João Silva</td>
+                        <td>Aliança Ouro 18k</td>
+                        <td>R$ 2.450,00</td>
+                        <td>
+                          <span class="badge-status pendente">Pendente</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>#1235</td>
+                        <td>Maria Santos</td>
+                        <td>Relógio Champion</td>
+                        <td>R$ 890,00</td>
+                        <td>
+                          <span class="badge-status concluido">Concluído</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>#1236</td>
+                        <td>Pedro Costa</td>
+                        <td>Brinco Prata</td>
+                        <td>R$ 340,00</td>
+                        <td>
+                          <span class="badge-status processando"
+                            >Processando</span
+                          >
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Produtos em Destaque</h3>
+              </div>
+              <div class="card-body">
+                <div class="product-list">
+                  <div class="product-item">
+                    <div class="product-image">
+                      <img src="https://via.placeholder.com/60" alt="Produto" />
+                    </div>
+                    <div class="product-info">
+                      <h4>Aliança Ouro 18k Classic</h4>
+                      <p>R$ 2.450,00</p>
+                    </div>
+                    <div class="product-stats">
+                      <span>32 vendas</span>
+                    </div>
+                  </div>
+                  <div class="product-item">
+                    <div class="product-image">
+                      <img src="https://via.placeholder.com/60" alt="Produto" />
+                    </div>
+                    <div class="product-info">
+                      <h4>Relógio Champion Elegance</h4>
+                      <p>R$ 890,00</p>
+                    </div>
+                    <div class="product-stats">
+                      <span>28 vendas</span>
+                    </div>
+                  </div>
+                  <div class="product-item">
+                    <div class="product-image">
+                      <img src="https://via.placeholder.com/60" alt="Produto" />
+                    </div>
+                    <div class="product-info">
+                      <h4>Brinco Prata Premium</h4>
+                      <p>R$ 340,00</p>
+                    </div>
+                    <div class="product-stats">
+                      <span>24 vendas</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Produtos Section -->
+        <section class="admin-section" id="produtos">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">
+                Produtos<span class="titulo-ponto">.</span>
+              </h2>
+              <p class="section-subtitle">Gerenciar catálogo de produtos</p>
+            </div>
+            <button class="btn-primary" id="btnNovoProduto">
+              <i class="fas fa-plus"></i>
+              Novo Produto
+            </button>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input
+                  type="text"
+                  placeholder="Buscar produtos..."
+                  id="searchProdutos"
+                />
+              </div>
+              <div class="filter-group">
+                <select class="form-select" id="filterCategoria">
+                  <option value="">Todas as Categorias</option>
+                  <option value="aliancas">Alianças</option>
+                  <option value="aneis">Anéis</option>
+                  <option value="brincos">Brincos</option>
+                  <option value="relogios">Relógios</option>
+                </select>
+                <select class="form-select" id="filterStatus">
+                  <option value="">Todos os Status</option>
+                  <option value="ativo">Ativo</option>
+                  <option value="inativo">Inativo</option>
+                </select>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Imagem</th>
+                      <th>Nome</th>
+                      <th>Categoria</th>
+                      <th>Preço</th>
+                      <th>Estoque</th>
+                      <th>Status</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody id="produtosTableBody">
+                    <tr>
+                      <td>
+                        <img
+                          src="https://via.placeholder.com/50"
+                          alt="Produto"
+                          class="table-image"
+                        />
+                      </td>
+                      <td>Aliança Ouro 18k Classic</td>
+                      <td>Alianças</td>
+                      <td>R$ 2.450,00</td>
+                      <td>15</td>
+                      <td><span class="badge-status ativo">Ativo</span></td>
+                      <td>
+                        <div class="action-buttons">
+                          <button class="btn-action edit" title="Editar">
+                            <i class="fas fa-edit"></i>
+                          </button>
+                          <button class="btn-action delete" title="Excluir">
+                            <i class="fas fa-trash"></i>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <img
+                          src="https://via.placeholder.com/50"
+                          alt="Produto"
+                          class="table-image"
+                        />
+                      </td>
+                      <td>Relógio Champion Sport</td>
+                      <td>Relógios</td>
+                      <td>R$ 890,00</td>
+                      <td>23</td>
+                      <td><span class="badge-status ativo">Ativo</span></td>
+                      <td>
+                        <div class="action-buttons">
+                          <button class="btn-action edit" title="Editar">
+                            <i class="fas fa-edit"></i>
+                          </button>
+                          <button class="btn-action delete" title="Excluir">
+                            <i class="fas fa-trash"></i>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <img
+                          src="https://via.placeholder.com/50"
+                          alt="Produto"
+                          class="table-image"
+                        />
+                      </td>
+                      <td>Brinco Prata Premium</td>
+                      <td>Brincos</td>
+                      <td>R$ 340,00</td>
+                      <td>8</td>
+                      <td><span class="badge-status inativo">Inativo</span></td>
+                      <td>
+                        <div class="action-buttons">
+                          <button class="btn-action edit" title="Editar">
+                            <i class="fas fa-edit"></i>
+                          </button>
+                          <button class="btn-action delete" title="Excluir">
+                            <i class="fas fa-trash"></i>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Outras seções ocultas por padrão -->
+        <section class="admin-section" id="categorias">
+          <div class="section-header">
+            <h2 class="section-title">
+              Categorias<span class="titulo-ponto">.</span>
+            </h2>
+            <p class="section-subtitle">Gerenciar categorias de produtos</p>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <p class="placeholder-text">
+                Seção de categorias em desenvolvimento...
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-section" id="pedidos">
+          <div class="section-header">
+            <h2 class="section-title">
+              Pedidos<span class="titulo-ponto">.</span>
+            </h2>
+            <p class="section-subtitle">Gerenciar pedidos de clientes</p>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <p class="placeholder-text">
+                Seção de pedidos em desenvolvimento...
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-section" id="clientes">
+          <div class="section-header">
+            <h2 class="section-title">
+              Clientes<span class="titulo-ponto">.</span>
+            </h2>
+            <p class="section-subtitle">Gerenciar base de clientes</p>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <p class="placeholder-text">
+                Seção de clientes em desenvolvimento...
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-section" id="configuracoes">
+          <div class="section-header">
+            <h2 class="section-title">
+              Configurações<span class="titulo-ponto">.</span>
+            </h2>
+            <p class="section-subtitle">Configurações do sistema</p>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <p class="placeholder-text">
+                Seção de configurações em desenvolvimento...
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Modal Novo/Editar Produto -->
+    <div class="modal" id="modalProduto">
+      <div class="modal-overlay"></div>
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Novo Produto</h3>
+          <button class="btn-close" id="btnFecharModal">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form id="formProduto">
+            <div class="form-grid">
+              <div class="form-group col-12">
+                <label for="nomeProduto">Nome do Produto</label>
+                <input
+                  type="text"
+                  id="nomeProduto"
+                  class="form-input"
+                  placeholder="Ex: Aliança Ouro 18k"
+                  required
+                />
+              </div>
+
+              <div class="form-group col-6">
+                <label for="categoriaProduto">Categoria</label>
+                <select id="categoriaProduto" class="form-select" required>
+                  <option value="">Selecione...</option>
+                  <option value="aliancas">Alianças</option>
+                  <option value="aneis">Anéis</option>
+                  <option value="brincos">Brincos</option>
+                  <option value="relogios">Relógios</option>
+                </select>
+              </div>
+
+              <div class="form-group col-6">
+                <label for="precoProduto">Preço</label>
+                <input
+                  type="text"
+                  id="precoProduto"
+                  class="form-input"
+                  placeholder="R$ 0,00"
+                  required
+                />
+              </div>
+
+              <div class="form-group col-6">
+                <label for="estoqueProduto">Estoque</label>
+                <input
+                  type="number"
+                  id="estoqueProduto"
+                  class="form-input"
+                  placeholder="0"
+                  required
+                />
+              </div>
+
+              <div class="form-group col-6">
+                <label for="statusProduto">Status</label>
+                <select id="statusProduto" class="form-select" required>
+                  <option value="ativo">Ativo</option>
+                  <option value="inativo">Inativo</option>
+                </select>
+              </div>
+
+              <div class="form-group col-12">
+                <label for="descricaoProduto">Descrição</label>
+                <textarea
+                  id="descricaoProduto"
+                  class="form-textarea"
+                  rows="4"
+                  placeholder="Descrição detalhada do produto..."
+                ></textarea>
+              </div>
+
+              <div class="form-group col-12">
+                <label for="imagemProduto">Imagem do Produto</label>
+                <div class="file-upload">
+                  <input type="file" id="imagemProduto" accept="image/*" />
+                  <label for="imagemProduto" class="file-upload-label">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <span>Clique para fazer upload ou arraste a imagem</span>
+                  </label>
+                  <div class="file-preview" id="filePreview"></div>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary" id="btnCancelar">Cancelar</button>
+          <button class="btn-primary" id="btnSalvarProduto">
+            <i class="fas fa-save"></i>
+            Salvar Produto
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+  </body>
+</html>

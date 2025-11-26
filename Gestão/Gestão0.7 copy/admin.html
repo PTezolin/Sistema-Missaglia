@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Painel Administrativo - Missaglia</title>
+    <meta name="description" content="Painel de gestão de produtos Missaglia" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Parisienne&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@300;400;500&family=Poppins:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="icon" href="assets/img/logo.jpg" />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+
+  <body>
+    <!-- Navbar Admin -->
+    <nav class="admin-navbar">
+      <div class="navbar-container">
+        <div class="navbar-brand">
+          <h1>Missaglia</h1>
+          <span class="navbar-subtitle">Painel Administrativo</span>
+        </div>
+        <div class="navbar-actions">
+          <a href="index.html" class="btn-secondary">
+            <i class="fas fa-external-link-alt"></i>
+            Ver Site
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="admin-container">
+      <!-- Sidebar -->
+      <aside class="admin-sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <h3>Menu</h3>
+          <button
+            class="btn-toggle-sidebar"
+            id="btnToggleSidebar"
+            aria-label="Toggle Menu"
+          >
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="#" class="nav-item active" data-section="dashboard">
+            <i class="fas fa-chart-line"></i>
+            <span>Dashboard</span>
+          </a>
+          <a href="#" class="nav-item" data-section="produtos">
+            <i class="fas fa-gem"></i>
+            <span>Produtos</span>
+          </a>
+          <a href="#" class="nav-item" data-section="categorias">
+            <i class="fas fa-tags"></i>
+            <span>Categorias</span>
+          </a>
+          <a href="#" class="nav-item" data-section="configuracoes">
+            <i class="fas fa-cog"></i>
+            <span>Configurações</span>
+          </a>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="admin-main">
+        <!-- Dashboard Section -->
+        <section class="admin-section active" id="dashboard">
+          <div class="section-header">
+            <h2 class="section-title">
+              Dashboard<span class="titulo-ponto">.</span>
+            </h2>
+            <p class="section-subtitle">Visão geral do catálogo</p>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon ouro">
+                <i class="fas fa-gem"></i>
+              </div>
+              <div class="stat-content">
+                <h3 id="totalProdutos">0</h3>
+                <p>Produtos Ativos</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon verde">
+                <i class="fas fa-tags"></i>
+              </div>
+              <div class="stat-content">
+                <h3 id="totalCategorias">0</h3>
+                <p>Categorias</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon azul">
+                <i class="fas fa-images"></i>
+              </div>
+              <div class="stat-content">
+                <h3 id="totalImagens">0</h3>
+                <p>Imagens Cadastradas</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon roxo">
+                <i class="fas fa-sync"></i>
+              </div>
+              <div class="stat-content">
+                <h3 id="atualizacoes">0</h3>
+                <p>Atualizações Hoje</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3>Produtos Recentes</h3>
+                <a
+                  href="#"
+                  class="btn-secondary btn-sm"
+                  data-section="produtos"
+                >
+                  Ver Todos
+                </a>
+              </div>
+              <div class="card-body">
+                <div class="product-list" id="produtosRecentes">
+                  <div class="empty-state-sm">Nenhum produto cadastrado</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Estatísticas por Categoria</h3>
+              </div>
+              <div class="card-body">
+                <div id="estatisticasCategorias" class="categorias-stats">
+                  <div class="empty-state-sm">
+                    Nenhuma categoria com produtos
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Produtos Section -->
+        <section class="admin-section" id="produtos">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">
+                Produtos<span class="titulo-ponto">.</span>
+              </h2>
+              <p class="section-subtitle">Gerenciar catálogo de produtos</p>
+            </div>
+            <div class="action-buttons">
+              <button class="btn-secondary" id="btnImportarProdutos">
+                <i class="fas fa-file-import"></i>
+                Importar em Lote
+              </button>
+              <button class="btn-primary" id="btnNovoProduto">
+                <i class="fas fa-plus"></i>
+                Novo Produto
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input
+                  type="text"
+                  placeholder="Buscar produtos..."
+                  id="searchProdutos"
+                  aria-label="Buscar produtos"
+                />
+              </div>
+              <div class="filter-group">
+                <select
+                  class="form-select"
+                  id="filterCategoria"
+                  aria-label="Filtrar por categoria"
+                >
+                  <option value="">Todas as Categorias</option>
+                </select>
+                <select
+                  class="form-select"
+                  id="filterSubcategoria"
+                  aria-label="Filtrar por subcategoria"
+                >
+                  <option value="">Todas as Subcategorias</option>
+                </select>
+                <select
+                  class="form-select"
+                  id="filterStatus"
+                  aria-label="Filtrar por status"
+                >
+                  <option value="">Todos os Status</option>
+                  <option value="ativo">Ativo</option>
+                  <option value="inativo">Inativo</option>
+                </select>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Imagem</th>
+                      <th>Nome</th>
+                      <th>Categoria</th>
+                      <th>Subcategoria</th>
+                      <th>Preço</th>
+                      <th>Estoque</th>
+                      <th>Status</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tabelaProdutos">
+                    <tr>
+                      <td colspan="8" class="empty-state-sm">
+                        Nenhum produto cadastrado
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Categorias Section -->
+        <section class="admin-section" id="categorias">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">
+                Categorias<span class="titulo-ponto">.</span>
+              </h2>
+              <p class="section-subtitle">
+                Gerenciar categorias e subcategorias
+              </p>
+            </div>
+            <button class="btn-primary" id="btnNovaCategoria">
+              <i class="fas fa-plus"></i>
+              Nova Categoria
+            </button>
+          </div>
+
+          <div class="categories-grid" id="categoriesGrid">
+            <!-- Categorias serão carregadas dinamicamente -->
+          </div>
+        </section>
+
+        <!-- Configurações Section -->
+        <section class="admin-section" id="configuracoes">
+          <div class="section-header">
+            <h2 class="section-title">
+              Configurações<span class="titulo-ponto">.</span>
+            </h2>
+            <p class="section-subtitle">Configurações do sistema</p>
+          </div>
+
+          <div class="settings-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3>Integração com Supabase</h3>
+              </div>
+              <div class="card-body">
+                <form id="formConfigSupabase">
+                  <div class="form-grid">
+                    <div class="form-group col-12">
+                      <label for="supabaseUrl">URL do Supabase</label>
+                      <input
+                        type="url"
+                        class="form-input"
+                        id="supabaseUrl"
+                        placeholder="https://seu-projeto.supabase.co"
+                        maxlength="255"
+                      />
+                    </div>
+                    <div class="form-group col-12">
+                      <label for="supabaseKey">Chave da API</label>
+                      <input
+                        type="password"
+                        class="form-input"
+                        id="supabaseKey"
+                        placeholder="sua-chave-api-supabase"
+                        maxlength="255"
+                      />
+                    </div>
+                    <div class="form-group col-12">
+                      <button type="submit" class="btn-primary">
+                        <i class="fas fa-save"></i>
+                        Salvar Configurações
+                      </button>
+                      <button
+                        type="button"
+                        class="btn-secondary"
+                        id="btnTestarConexao"
+                      >
+                        <i class="fas fa-plug"></i>
+                        Testar Conexão
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Informações da Loja</h3>
+              </div>
+              <div class="card-body">
+                <div class="info-grid">
+                  <div class="info-item">
+                    <label>Total de Produtos:</label>
+                    <span id="infoTotalProdutos">0</span>
+                  </div>
+                  <div class="info-item">
+                    <label>Produtos Ativos:</label>
+                    <span id="infoProdutosAtivos">0</span>
+                  </div>
+                  <div class="info-item">
+                    <label>Categorias:</label>
+                    <span id="infoTotalCategorias">0</span>
+                  </div>
+                  <div class="info-item">
+                    <label>Subcategorias:</label>
+                    <span id="infoTotalSubcategorias">0</span>
+                  </div>
+                  <div class="info-item">
+                    <label>Última Atualização:</label>
+                    <span id="infoUltimaAtualizacao">-</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Modal Novo/Editar Produto -->
+    <div class="modal" id="modalProduto">
+      <div class="modal-overlay"></div>
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="modalProdutoTitulo">Novo Produto</h3>
+          <button
+            class="btn-close"
+            data-modal="modalProduto"
+            aria-label="Fechar"
+          >
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form id="formProduto">
+            <div class="form-grid">
+              <div class="form-group col-12">
+                <label for="produtoNome">Nome do Produto *</label>
+                <input
+                  type="text"
+                  class="form-input"
+                  id="produtoNome"
+                  placeholder="Ex: Aliança de Ouro 18k"
+                  maxlength="150"
+                  required
+                />
+              </div>
+
+              <div class="form-group col-6">
+                <label for="produtoCategoria">Categoria *</label>
+                <select class="form-select" id="produtoCategoria" required>
+                  <option value="">Selecione uma categoria</option>
+                </select>
+              </div>
+
+              <div class="form-group col-6">
+                <label for="produtoSubcategoria">Subcategoria *</label>
+                <select class="form-select" id="produtoSubcategoria" required>
+                  <option value="">Selecione uma subcategoria</option>
+                </select>
+              </div>
+
+              <div class="form-group col-6">
+                <label for="produtoPreco">Preço (R$)</label>
+                <input
+                  type="number"
+                  class="form-input"
+                  id="produtoPreco"
+                  step="0.01"
+                  min="0"
+                  max="999999.99"
+                  placeholder="0,00 ou deixe vazio para 'Sob Consulta'"
+                />
+                <small class="form-help"
+                  >Deixe vazio para produtos sob consulta (ex: alianças)</small
+                >
+              </div>
+
+              <div class="form-group col-6">
+                <label for="produtoEstoque">Estoque *</label>
+                <input
+                  type="number"
+                  class="form-input"
+                  id="produtoEstoque"
+                  min="0"
+                  max="9999"
+                  placeholder="0"
+                  required
+                />
+              </div>
+
+              <div class="form-group col-12">
+                <label for="produtoDescricao">Descrição</label>
+                <textarea
+                  class="form-textarea"
+                  id="produtoDescricao"
+                  placeholder="Descrição detalhada do produto..."
+                  rows="4"
+                  maxlength="1000"
+                ></textarea>
+                <small class="form-help">Máximo 1000 caracteres</small>
+              </div>
+
+              <div class="form-group col-12">
+                <label>Imagens do Produto (até 5 imagens)</label>
+                <div class="file-upload">
+                  <input
+                    type="file"
+                    id="produtoImagens"
+                    multiple
+                    accept="image/jpeg,image/png,image/webp"
+                  />
+                  <label for="produtoImagens" class="file-upload-label">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <span>Clique para adicionar imagens ou arraste aqui</span>
+                    <small
+                      >Formatos: JPG, PNG, WEBP (Máx. 5MB por imagem)</small
+                    >
+                  </label>
+                </div>
+                <div class="multiple-images-container">
+                  <div class="images-preview" id="imagesPreview"></div>
+                </div>
+              </div>
+
+              <div class="form-group col-12">
+                <label for="produtoTags">Tags</label>
+                <input
+                  type="text"
+                  class="form-input"
+                  id="produtoTags"
+                  placeholder="Ex: ouro, 18k, aliança, casamento"
+                  maxlength="200"
+                />
+                <small class="form-help">Separe as tags por vírgula</small>
+              </div>
+
+              <div class="form-group col-6">
+                <label for="produtoStatus">Status *</label>
+                <select class="form-select" id="produtoStatus" required>
+                  <option value="ativo">Ativo</option>
+                  <option value="inativo">Inativo</option>
+                </select>
+              </div>
+
+              <div class="form-group col-6">
+                <label for="produtoDestaque">Destaque</label>
+                <select class="form-select" id="produtoDestaque">
+                  <option value="normal">Normal</option>
+                  <option value="destaque">Em Destaque</option>
+                </select>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary" data-modal-cancel="modalProduto">
+            Cancelar
+          </button>
+          <button class="btn-primary" id="btnSalvarProduto">
+            <i class="fas fa-save"></i>
+            Salvar Produto
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Importar Produtos -->
+    <div class="modal" id="modalImportar">
+      <div class="modal-overlay"></div>
+      <div class="modal-content modal-lg">
+        <div class="modal-header">
+          <h3>Importar Produtos em Lote</h3>
+          <button
+            class="btn-close"
+            data-modal="modalImportar"
+            aria-label="Fechar"
+          >
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="import-steps">
+            <div class="step active" data-step="1">
+              <div class="step-header">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                  <h4>Selecionar Arquivo</h4>
+                  <p>Escolha o arquivo JSON com os dados dos produtos</p>
+                </div>
+              </div>
+
+              <div class="file-upload-area">
+                <input type="file" id="arquivoImportacao" accept=".json" />
+                <div class="file-upload-label large">
+                  <i class="fas fa-file-code"></i>
+                  <span
+                    >Arraste o arquivo JSON aqui ou clique para selecionar</span
+                  >
+                  <small>Formato suportado: JSON (Máx. 10MB)</small>
+                </div>
+                <div class="file-preview" id="arquivoPreview">
+                  <div class="file-info">
+                    <i class="fas fa-file"></i>
+                    <div class="file-details">
+                      <span id="nomeArquivo">Nenhum arquivo selecionado</span>
+                      <small id="tamanhoArquivo">-</small>
+                    </div>
+                    <button
+                      type="button"
+                      class="btn-remove-file"
+                      id="btnRemoverArquivo"
+                      aria-label="Remover arquivo"
+                    >
+                      <i class="fas fa-times"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step" data-step="2">
+              <div class="step-header">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                  <h4>Mapear Colunas</h4>
+                  <p>
+                    Relacione as colunas do arquivo com os campos do sistema
+                  </p>
+                </div>
+              </div>
+              <div id="mapeamentoColunas" class="mapeamento-container">
+                <!-- Mapeamento será gerado dinamicamente -->
+              </div>
+            </div>
+
+            <div class="step" data-step="3">
+              <div class="step-header">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                  <h4>Revisar e Confirmar</h4>
+                  <p>Verifique os dados antes de importar</p>
+                </div>
+              </div>
+              <div id="previewImportacao" class="preview-container">
+                <!-- Preview será gerado dinamicamente -->
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary" id="btnVoltarImportar" disabled>
+            <i class="fas fa-arrow-left"></i>
+            Voltar
+          </button>
+          <button class="btn-secondary" data-modal-cancel="modalImportar">
+            Cancelar
+          </button>
+          <button class="btn-primary" id="btnAvancarImportar">
+            Avançar
+            <i class="fas fa-arrow-right"></i>
+          </button>
+          <button
+            class="btn-primary"
+            id="btnProcessarImportar"
+            style="display: none"
+          >
+            <i class="fas fa-upload"></i>
+            Processar Importação
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Nova Categoria -->
+    <div class="modal" id="modalCategoria">
+      <div class="modal-overlay"></div>
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="modalCategoriaTitulo">Nova Categoria</h3>
+          <button
+            class="btn-close"
+            data-modal="modalCategoria"
+            aria-label="Fechar"
+          >
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form id="formCategoria">
+            <div class="form-grid">
+              <div class="form-group col-12">
+                <label for="categoriaNome">Nome da Categoria *</label>
+                <input
+                  type="text"
+                  class="form-input"
+                  id="categoriaNome"
+                  placeholder="Ex: Alianças"
+                  maxlength="50"
+                  required
+                />
+              </div>
+              <div class="form-group col-12">
+                <label for="categoriaDescricao">Descrição</label>
+                <textarea
+                  class="form-textarea"
+                  id="categoriaDescricao"
+                  placeholder="Descrição da categoria..."
+                  rows="3"
+                  maxlength="200"
+                ></textarea>
+              </div>
+              <div class="form-group col-12">
+                <label for="categoriaStatus">Status</label>
+                <select class="form-select" id="categoriaStatus">
+                  <option value="ativo">Ativo</option>
+                  <option value="inativo">Inativo</option>
+                </select>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary" data-modal-cancel="modalCategoria">
+            Cancelar
+          </button>
+          <button class="btn-primary" id="btnSalvarCategoria">
+            <i class="fas fa-save"></i>
+            Salvar Categoria
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notificações Toast -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="js/admin.js"></script>
+  </body>
+</html>

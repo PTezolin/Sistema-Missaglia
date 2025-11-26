@@ -1,0 +1,273 @@
+[
+  {
+    "id": "ouro-12202",
+    "nome": "Aliança de Ouro Anatômica Abaulada 2.9mm",
+    "categoria": "aliancas",
+    "subcategoria": "ouro",
+    "descricao": "Aliança em ouro 18k com design anatômico e acabamento abaulado, proporcionando conforto e elegância.",
+    "tags": [
+      "lisa",
+      "anatômica",
+      "abaulada",
+      "clássica",
+      "2.9mm",
+      "ouro",
+      "18k"
+    ],
+    "preco": null,
+    "estoque": 12,
+    "imagens": {
+      "principal": "assets/img/ouro/alianca-ouro-12202.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/FFD700?text=Aliança+Ouro",
+      "adicionais": [
+        "assets/img/ouro/alianca-ouro-12202-lateral.jpg",
+        "assets/img/ouro/alianca-ouro-12202-detalhe.jpg"
+      ]
+    },
+    "badges": ["destaque"],
+    "status": "ativo",
+    "destaque": "destaque",
+    "data_criacao": "2024-01-15T10:30:00Z",
+    "data_atualizacao": "2024-01-20T14:45:00Z"
+  },
+  {
+    "id": "6871_preto",
+    "nome": "Relógio de Parede Herweg Preto com Números Romanos",
+    "categoria": "relogios",
+    "subcategoria": "parede",
+    "descricao": "Relógio de parede com design clássico, números romanos e estrutura leve, ideal para ambientes sofisticados.",
+    "tags": [
+      "parede",
+      "herweg",
+      "analógico",
+      "preto",
+      "números-romanos",
+      "clássico"
+    ],
+    "preco": 212.0,
+    "estoque": 8,
+    "imagens": {
+      "principal": "assets/img/relogios/parede/6871_preto.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/000000?text=Relógio+Herweg",
+      "adicionais": [
+        "assets/img/relogios/parede/6871_preto_fundo.jpg",
+        "assets/img/relogios/parede/6871_preto_lateral.jpg"
+      ]
+    },
+    "badges": [],
+    "status": "ativo",
+    "destaque": "normal",
+    "data_criacao": "2024-01-18T09:15:00Z",
+    "data_atualizacao": "2024-01-22T11:30:00Z"
+  },
+  {
+    "id": "alianca-prata-anatomica",
+    "nome": "Aliança de Prata 925 Anatômica 3mm",
+    "categoria": "aliancas",
+    "subcategoria": "prata",
+    "descricao": "Aliança em prata 925 com design anatômico, confortável para uso diário e acabamento polido.",
+    "tags": ["prata", "925", "anatômica", "3mm", "polida", "conforto"],
+    "preco": null,
+    "estoque": 18,
+    "imagens": {
+      "principal": "assets/img/prata/alianca-prata-anatomica.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/C0C0C0?text=Aliança+Prata",
+      "adicionais": ["assets/img/prata/alianca-prata-anatomica-detalhe.jpg"]
+    },
+    "badges": ["novo"],
+    "status": "ativo",
+    "destaque": "normal",
+    "data_criacao": "2024-01-20T14:00:00Z",
+    "data_atualizacao": "2024-01-20T14:00:00Z"
+  },
+  {
+    "id": "anel-solitario-zirconia",
+    "nome": "Anel Solitário com Zircônia 6mm",
+    "categoria": "aneis",
+    "subcategoria": "solitarios",
+    "descricao": "Anel solitário elegante com zircônia de 6mm, cravação em garra e acabamento rhodium.",
+    "tags": ["anel", "solitário", "zircônia", "6mm", "rhodium", "noivado"],
+    "preco": 450.0,
+    "estoque": 6,
+    "imagens": {
+      "principal": "assets/img/aneis/anel-solitario-zirconia.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/4169E1?text=Anel+Solitário",
+      "adicionais": [
+        "assets/img/aneis/anel-solitario-zirconia-lateral.jpg",
+        "assets/img/aneis/anel-solitario-zirconia-topo.jpg",
+        "assets/img/aneis/anel-solitario-zirconia-detalhe.jpg"
+      ]
+    },
+    "badges": ["destaque", "promocao"],
+    "status": "ativo",
+    "destaque": "destaque",
+    "data_criacao": "2024-01-10T08:00:00Z",
+    "data_atualizacao": "2024-01-23T16:20:00Z"
+  },
+  {
+    "id": "brinco-argola-cravejada",
+    "nome": "Brinco Argola Cravejada com Zircônias",
+    "categoria": "brincos",
+    "subcategoria": "argola-cravejada",
+    "descricao": "Brinco argola totalmente cravejada com zircônias, acabamento em rhodium e fecho de segurança.",
+    "tags": [
+      "brinco",
+      "argola",
+      "cravejada",
+      "zircônia",
+      "rhodium",
+      "segurança"
+    ],
+    "preco": 320.0,
+    "estoque": 14,
+    "imagens": {
+      "principal": "assets/img/brincos/brinco-argola-cravejada.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/87CEEB?text=Brinco+Argola",
+      "adicionais": [
+        "assets/img/brincos/brinco-argola-cravejada-uso.jpg",
+        "assets/img/brincos/brinco-argola-cravejada-detalhe.jpg"
+      ]
+    },
+    "badges": ["novo"],
+    "status": "ativo",
+    "destaque": "normal",
+    "data_criacao": "2024-01-22T10:45:00Z",
+    "data_atualizacao": "2024-01-22T10:45:00Z"
+  },
+  {
+    "id": "corrente-cartier-60cm",
+    "nome": "Corrente Cartier Masculina 60cm",
+    "categoria": "correntes",
+    "subcategoria": "masculina",
+    "descricao": "Corrente masculina modelo Cartier em aço inoxidável, 60cm de comprimento, resistente e moderna.",
+    "tags": ["corrente", "cartier", "masculina", "60cm", "aço", "inoxidável"],
+    "preco": 180.0,
+    "estoque": 22,
+    "imagens": {
+      "principal": "assets/img/correntes/corrente-cartier-60cm.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/708090?text=Corrente+Cartier",
+      "adicionais": ["assets/img/correntes/corrente-cartier-60cm-detalhe.jpg"]
+    },
+    "badges": [],
+    "status": "ativo",
+    "destaque": "normal",
+    "data_criacao": "2024-01-12T13:20:00Z",
+    "data_atualizacao": "2024-01-19T15:30:00Z"
+  },
+  {
+    "id": "pingente-coracao-zirconia",
+    "nome": "Pingente Coração com Zircônias",
+    "categoria": "pingentes",
+    "subcategoria": "zirconia",
+    "descricao": "Pingente em formato de coração totalmente cravejado com zircônias, delicado e romântico.",
+    "tags": [
+      "pingente",
+      "coração",
+      "zircônia",
+      "romântico",
+      "delicado",
+      "rhodium"
+    ],
+    "preco": 95.0,
+    "estoque": 30,
+    "imagens": {
+      "principal": "assets/img/pingentes/pingente-coracao-zirconia.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/FF69B4?text=Pingente+Coração",
+      "adicionais": [
+        "assets/img/pingentes/pingente-coracao-zirconia-frente.jpg",
+        "assets/img/pingentes/pingente-coracao-zirconia-verso.jpg"
+      ]
+    },
+    "badges": ["promocao"],
+    "status": "ativo",
+    "destaque": "normal",
+    "data_criacao": "2024-01-08T11:00:00Z",
+    "data_atualizacao": "2024-01-21T09:15:00Z"
+  },
+  {
+    "id": "relogio-champion-couro",
+    "nome": "Relógio Champion Masculino Pulseira de Couro",
+    "categoria": "relogios",
+    "subcategoria": "champion",
+    "descricao": "Relógio masculino Champion com pulseira de couro legítimo, mostrador analógico e resistência à água 3ATM.",
+    "tags": [
+      "relógio",
+      "champion",
+      "masculino",
+      "couro",
+      "analógico",
+      "resistente"
+    ],
+    "preco": 890.0,
+    "estoque": 5,
+    "imagens": {
+      "principal": "assets/img/relogios/champion/relogio-champion-couro.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/8B4513?text=Champion+Couro",
+      "adicionais": [
+        "assets/img/relogios/champion/relogio-champion-couro-lateral.jpg",
+        "assets/img/relogios/champion/relogio-champion-couro-mostrador.jpg",
+        "assets/img/relogios/champion/relogio-champion-couro-uso.jpg"
+      ]
+    },
+    "badges": ["destaque"],
+    "status": "ativo",
+    "destaque": "destaque",
+    "data_criacao": "2024-01-05T09:30:00Z",
+    "data_atualizacao": "2024-01-24T10:00:00Z"
+  },
+  {
+    "id": "pulseira-pandora-prata",
+    "nome": "Pulseira Estilo Pandora Prata 925",
+    "categoria": "acessorios",
+    "subcategoria": "pulseiras",
+    "descricao": "Pulseira em prata 925 estilo Pandora, compatível com berloques, fecho de segurança duplo.",
+    "tags": ["pulseira", "pandora", "prata", "925", "berloques", "segurança"],
+    "preco": 280.0,
+    "estoque": 11,
+    "imagens": {
+      "principal": "assets/img/acessorios/pulseira-pandora-prata.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/C0C0C0?text=Pulseira+Pandora",
+      "adicionais": [
+        "assets/img/acessorios/pulseira-pandora-prata-uso.jpg",
+        "assets/img/acessorios/pulseira-pandora-prata-fecho.jpg"
+      ]
+    },
+    "badges": [],
+    "status": "ativo",
+    "destaque": "normal",
+    "data_criacao": "2024-01-16T15:00:00Z",
+    "data_atualizacao": "2024-01-16T15:00:00Z"
+  },
+  {
+    "id": "alianca-bodas-ouro",
+    "nome": "Aliança de Bodas Ouro 18k Trabalhada",
+    "categoria": "aliancas",
+    "subcategoria": "bodas",
+    "descricao": "Aliança especial para bodas em ouro 18k com trabalho artesanal e acabamento diamantado, símbolo de amor eterno.",
+    "tags": [
+      "aliança",
+      "bodas",
+      "ouro",
+      "18k",
+      "trabalhada",
+      "diamantado",
+      "artesanal"
+    ],
+    "preco": null,
+    "estoque": 4,
+    "imagens": {
+      "principal": "assets/img/ouro/alianca-bodas-ouro.jpg",
+      "fallback": "https://via.placeholder.com/600x600/f5f5f5/FFD700?text=Aliança+Bodas",
+      "adicionais": [
+        "assets/img/ouro/alianca-bodas-ouro-detalhe.jpg",
+        "assets/img/ouro/alianca-bodas-ouro-lateral.jpg",
+        "assets/img/ouro/alianca-bodas-ouro-par.jpg"
+      ]
+    },
+    "badges": ["exclusivo", "destaque"],
+    "status": "ativo",
+    "destaque": "destaque",
+    "data_criacao": "2024-01-03T14:30:00Z",
+    "data_atualizacao": "2024-01-23T12:00:00Z"
+  }
+]

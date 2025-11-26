@@ -1,0 +1,1468 @@
+/* ===== VARIÁVEIS E IMPORTS ===== */
+/* Assumindo que as variáveis estão em variaveis.css e importadas */
+
+/* ==================================================================== */
+/* ======================== ESTILOS GERAIS ============================ */
+/* ==================================================================== */
+
+/* LAYOUT PRINCIPAL */
+.moldura-cadastro {
+  flex: 1 1 69%;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 40px 30px;
+  box-shadow: var(--sombra);
+  border: 1px solid var(--cor-borda);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.auxiliar {
+  flex: 0 0 30%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+}
+
+/* ESTRUTURA DO FORMULÁRIO */
+.formulario-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  /* Adicionado padding-bottom para compensar o botão fixo no desktop, se necessário */
+  padding-bottom: 0;
+}
+
+.linha-formulario {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.grupo-formulario {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  position: relative;
+}
+
+/* Proporções específicas */
+.linha-nome-ordem .grupo-nome {
+  flex: 2;
+}
+.linha-nome-ordem .grupo-ordem {
+  flex: 1;
+}
+.grupo-telefone {
+  flex: 4;
+}
+.grupo-data {
+  flex: 2;
+}
+.grupo-sexo {
+  flex: 1;
+  min-width: 120px;
+}
+
+/* LABELS */
+.grupo-formulario label {
+  padding-left: 3px;
+  font-size: 0.9375rem;
+  color: var(--cor-texto);
+  font-weight: 500;
+  letter-spacing: 0.02rem;
+  min-height: 20px;
+  display: flex;
+  align-items: center;
+}
+
+/* ==================================================================== */
+/* ======================== ESTILOS DE INPUTS ========================= */
+/* ==================================================================== */
+
+/* ESTILO BASE PARA INPUTS DE TEXTO, SELECTS E TEXTAREAS */
+.entrada-formulario,
+.textarea-fixo,
+.tag-input {
+  padding: 11px 14px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+  font-size: 0.9375rem;
+  background: var(--cor-fundo-input); /* Cor de fundo padrão */
+  color: var(--cor-texto);
+  transition: all 0.3s ease;
+  font-family: "Poppins", sans-serif;
+  width: 100%;
+  line-height: 1.4;
+}
+
+/* Altura padrão para inputs */
+.entrada-formulario {
+  height: 42px;
+}
+
+/* Foco */
+.entrada-formulario:focus,
+.textarea-fixo:focus,
+.tag-input:focus {
+  border-color: var(--cor-destaque);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(4, 0, 45, 0.1);
+  outline: none;
+}
+
+/* Placeholder */
+.entrada-formulario::placeholder,
+.textarea-fixo::placeholder,
+.tag-input::placeholder {
+  color: var(--cor-texto-claro);
+  font-weight: 300;
+  font-size: 0.9375rem;
+}
+
+/* TEXTAREA */
+.textarea-fixo {
+  height: 8rem; /* Aumentado para 8rem conforme o final do arquivo original */
+  resize: vertical; /* Permite redimensionamento vertical */
+  overflow-y: auto;
+  line-height: 1.5;
+}
+
+/* Scrollbar para Textarea */
+.textarea-fixo::-webkit-scrollbar {
+  width: 6px;
+}
+.textarea-fixo::-webkit-scrollbar-track {
+  background: var(--cor-fundo);
+}
+.textarea-fixo::-webkit-scrollbar-thumb {
+  background-color: var(--cor-borda);
+  border-radius: 3px;
+}
+
+/* ==================================================================== */
+/* ======================= BOTÃO DE CONFIRMAÇÃO ======================= */
+/* ==================================================================== */
+
+/* Estilo do botão de confirmação no DESKTOP (mantido como estava) */
+.botao-confirmar {
+  background-color: #0cb854;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-weight: 520;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--sombra);
+  font-size: 1rem;
+  letter-spacing: 0.02rem;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 120px;
+  flex-shrink: 0;
+  margin-top: 0;
+}
+
+.botao-confirmar:hover {
+  background-color: #0aa048;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(12, 184, 84, 0.3);
+}
+
+.botao-confirmar:active {
+  transform: translateY(0);
+}
+
+/* ==================================================================== */
+/* ======================== OUTROS COMPONENTES ======================== */
+/* ==================================================================== */
+
+/* SELETOR DE TIPO (Joia/Relógio) */
+.seletor-tipo-flutuante {
+  position: absolute;
+  top: 5px;
+  left: 45px;
+  display: flex;
+  gap: 4px;
+  z-index: 1000;
+}
+
+.botao-seletor {
+  padding: 8px 24px;
+  background: white;
+  border: 2px solid var(--cor-borda);
+  color: var(--cor-texto-claro);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 10px;
+  box-shadow: rgba(0, 0, 0, 0.06) 1.95px 1.95px 2.6px;
+}
+
+.botao-seletor.ativo {
+  background: var(--cor-destaque);
+  color: white;
+  border: 2.5px solid white;
+}
+
+.botao-seletor:not(.ativo):hover {
+  color: var(--cor-texto);
+  background: #f3f3f3;
+}
+
+.botao-seletor i {
+  font-size: 1.2rem;
+  transition: transform 0.2s ease;
+}
+
+.botao-seletor.ativo i {
+  transform: scale(1.1);
+}
+
+/* BOTÃO DE FOTO */
+.container-icone-foto {
+  position: absolute;
+  top: -5px;
+  right: 0;
+  z-index: 1;
+}
+
+.botao-foto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cor-destaque);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 28px;
+  background: transparent;
+  border: none;
+  padding-top: 8px;
+}
+
+.botao-foto .bxs-camera-plus {
+  font-size: 22px;
+}
+
+.botao-foto:hover {
+  transform: translateY(-2px);
+  color: #03001a;
+}
+
+.botao-foto:hover .bxs-camera-plus {
+  transform: scale(1.05);
+}
+
+/* DATA PICKER */
+.container-data {
+  position: relative;
+  display: flex;
+}
+.entrada-data {
+  padding-right: 40px;
+}
+
+.botao-calendario {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--cor-texto-claro);
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.botao-calendario:hover {
+  color: var(--cor-destaque);
+  background-color: var(--cor-fundo-auxiliar);
+}
+
+.botao-calendario i {
+  font-size: 20px;
+}
+
+.date-picker {
+  display: none;
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  width: 280px;
+  background: white;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  padding: 15px;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.date-picker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 0 5px;
+}
+
+.date-picker-header button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--cor-texto);
+  padding: 5px 8px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  font-size: 16px;
+}
+
+.date-picker-header button:hover {
+  background-color: var(--cor-fundo-auxiliar);
+  color: var(--cor-destaque);
+}
+
+.date-picker-header h4 {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--cor-texto);
+  margin: 0;
+  text-align: center;
+  min-width: 120px;
+}
+
+.date-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.date-picker-grid div {
+  text-align: center;
+  padding: 8px 4px;
+  font-size: 13px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.15s ease;
+}
+
+.date-picker-grid .dia-semana {
+  font-weight: 500;
+  color: var(--cor-destaque);
+  font-size: 12px;
+  padding: 5px 0;
+  text-transform: uppercase;
+  cursor: default;
+}
+
+.date-picker-grid .dia {
+  color: var(--cor-texto);
+}
+
+.date-picker-grid .dia:hover {
+  background-color: var(--cor-fundo-auxiliar);
+  color: var(--cor-destaque);
+}
+
+.date-picker-grid .dia-atual,
+.date-picker-grid .dia-selecionado {
+  background-color: var(--cor-destaque);
+  color: white;
+  font-weight: 500;
+}
+
+.date-picker-grid .dia-outro-mes {
+  color: var(--cor-texto-claro);
+  pointer-events: none;
+}
+
+/* RADIO BUTTONS (SEXO) */
+.grupo-radio {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  height: 100%;
+}
+
+.opcao-radio {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 0.9375rem;
+  color: var(--cor-texto);
+  transition: all 0.2s ease;
+  padding: 8px 0;
+  gap: 0.8rem;
+}
+
+.opcao-radio:hover {
+  color: var(--cor-destaque);
+}
+
+.entrada-radio {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--cor-borda);
+  border-radius: 50%;
+  appearance: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.entrada-radio:checked {
+  border-color: var(--cor-destaque);
+  background-color: var(--cor-destaque);
+  box-shadow: 0 0 0 2px rgba(4, 0, 45, 0.1);
+}
+
+.entrada-radio:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(4, 0, 45, 0.2);
+}
+
+/* MULTISELECT */
+.container-multiselect {
+  position: relative;
+  width: 100%;
+}
+
+.input-tags-wrapper {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+  background: var(--cor-fundo-input);
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  min-height: 44px;
+}
+
+.container-multiselect.active .input-tags-wrapper {
+  border-color: var(--cor-destaque);
+  box-shadow: 0 0 0 3px rgba(4, 0, 45, 0.1);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.container-multiselect.active .dropdown-multiselect {
+  display: block;
+}
+
+.container-multiselect.active .dropdown-icon {
+  background-color: #03001a;
+}
+
+.container-multiselect.active .dropdown-icon i {
+  transform: rotate(180deg);
+}
+
+.tag-input {
+  flex: 1;
+  min-width: 120px;
+  border: none; /* Removido o estilo de borda duplicado, usa o estilo base */
+  outline: none;
+  background: transparent;
+  order: 1;
+}
+
+.tags-container {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  align-items: center;
+  order: 2;
+  overflow-x: auto;
+  max-width: 60%;
+  padding: 6px 0;
+  scrollbar-width: thin;
+}
+
+.tags-container:not(:empty) {
+  padding-left: 8px;
+  border-left: 1px solid var(--cor-borda);
+  margin-left: 4px;
+}
+
+.tags-container::-webkit-scrollbar {
+  height: 4px;
+}
+.tags-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+.tags-container::-webkit-scrollbar-thumb {
+  background-color: var(--cor-texto-claro);
+  border-radius: 2px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--cor-fundo-auxiliar);
+  color: var(--cor-destaque);
+  padding: 4px 8px;
+  border-radius: 16px;
+  font-size: 11px;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tag-remove {
+  background: none;
+  border: none;
+  color: var(--cor-texto-claro);
+  cursor: pointer;
+  display: flex;
+  padding: 0;
+  font-size: 12px;
+  transition: color 0.2s ease;
+}
+
+.tag-remove:hover {
+  color: var(--cor-destaque);
+}
+
+.dropdown-icon {
+  padding: 0 14px;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  background-color: var(--cor-destaque);
+  order: 3;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.dropdown-icon:hover {
+  background-color: #03001a;
+}
+
+.dropdown-icon i {
+  font-size: 20px;
+  transition: transform 0.2s ease;
+}
+
+.dropdown-multiselect {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  max-height: 250px;
+  overflow-y: auto;
+  background: white;
+  border: 1px solid var(--cor-borda);
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+}
+
+.dropdown-multiselect::-webkit-scrollbar {
+  width: 6px;
+}
+.dropdown-multiselect::-webkit-scrollbar-track {
+  background: var(--cor-fundo);
+  border-radius: 0 0 6px 0;
+}
+.dropdown-multiselect::-webkit-scrollbar-thumb {
+  background-color: var(--cor-borda);
+  border-radius: 3px;
+}
+
+.dropdown-content {
+  padding: 8px 0;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dropdown-item:hover {
+  background-color: var(--cor-fundo-auxiliar);
+}
+
+.dropdown-item.highlighted {
+  background-color: rgba(4, 0, 45, 0.1);
+}
+
+.dropdown-item input[type="checkbox"] {
+  margin-right: 12px;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--cor-destaque);
+  flex-shrink: 0;
+}
+
+.dropdown-item label {
+  cursor: pointer;
+  font-size: 0.9375rem;
+  color: var(--cor-texto);
+  font-weight: normal;
+  margin-bottom: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* CHECKBOXES (SERVIÇOS) */
+.grupo-checkbox {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 0.55rem;
+}
+
+.opcao-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.9375rem;
+  color: var(--cor-texto);
+  transition: all 0.2s ease;
+}
+
+.opcao-checkbox:hover {
+  color: var(--cor-destaque);
+}
+
+.entrada-checkbox {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--cor-destaque);
+}
+
+/* SEÇÃO FINAL DO FORMULÁRIO */
+.ultima-linha {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  width: 100%;
+}
+
+/* Container para Valor + Pagamento */
+.linha-valor-pagamento {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 0 0 auto;
+  min-width: 200px;
+}
+
+/* Container Valor + Checkbox Pago */
+.container-valor-pago {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+}
+
+.grupo-valor {
+  flex: 1;
+  min-width: 120px;
+}
+.entrada-valor {
+  width: 100%;
+}
+
+/* Checkbox Pago */
+.grupo-pagamento {
+  display: flex;
+  align-items: center;
+  margin-top: 0;
+  height: 42px;
+  flex-shrink: 0;
+}
+
+.label-checkbox-pago {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  font-size: 0.9375rem;
+  color: var(--cor-texto);
+  white-space: nowrap;
+  height: 100%;
+  justify-content: center;
+}
+
+.label-checkbox-pago:hover {
+  background-color: var(--cor-fundo-auxiliar);
+}
+
+.entrada-checkbox-pago {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--cor-destaque);
+  flex-shrink: 0;
+}
+
+.label-checkbox-pago i {
+  font-size: 20px;
+  color: var(--cor-texto-claro);
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.label-checkbox-pago:has(.entrada-checkbox-pago:checked) i {
+  color: var(--cor-sucesso);
+}
+
+.label-checkbox-pago:has(.entrada-checkbox-pago:checked) span {
+  color: var(--cor-sucesso);
+  font-weight: 500;
+}
+
+/* Checkboxes Serviços */
+#checkboxes-especificos {
+  flex: 1;
+  min-width: 250px;
+  max-width: 400px;
+  margin-top: 0;
+}
+
+.grupo-materiais {
+  width: 100%;
+}
+
+.grupo-materiais .grupo-checkbox {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 0;
+  align-items: center;
+  min-height: 42px;
+  justify-content: flex-start;
+}
+
+/* ==================================================================== */
+/* ======================== RESPONSIVIDADE MOBILE ===================== */
+/* ==================================================================== */
+
+@media (max-width: 768px) {
+  .mobile-hidden {
+    display: none !important;
+  }
+
+  /* Layout principal e scroll */
+  .moldura-cadastro {
+    padding: 0;
+    margin: 0;
+    border-radius: 0;
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border: none;
+    box-shadow: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Adiciona espaço no final do formulário para o botão fixo */
+  .formulario-conteudo {
+    padding: 16px 20px 80px 20px; /* 80px para o botão fixo de 60px + margem */
+    gap: 18px;
+  }
+
+  /* Seletor de tipo - fixo no topo */
+  .seletor-tipo-flutuante {
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    justify-content: center;
+    margin: 0;
+    padding: 16px 20px 12px;
+    background: white;
+    border-bottom: 1px solid var(--cor-borda);
+    z-index: 100;
+    gap: 12px;
+  }
+
+  .botao-seletor {
+    padding: 14px 32px;
+    font-size: 15px;
+    font-weight: 600;
+    flex: 1;
+    max-width: 160px;
+    border-radius: 8px;
+    box-shadow: rgba(0, 0, 0, 0.08) 0px 2px 4px;
+  }
+
+  .botao-seletor.ativo {
+    border: 2px solid var(--cor-destaque); /* Ajuste para melhor contraste */
+    box-shadow: rgba(4, 0, 45, 0.2) 0px 3px 8px;
+  }
+
+  /* Linhas do formulário - stack vertical */
+  .linha-formulario {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* Grupos de formulário com hierarquia visual */
+  .grupo-formulario {
+    min-width: 100%;
+    gap: 6px; /* Reduzido o gap para melhor aproveitamento de espaço */
+  }
+
+  /* Labels com destaque */
+  .grupo-formulario label {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--cor-texto);
+    padding-left: 0;
+    letter-spacing: 0.01em;
+  }
+
+  /* Inputs com touch targets adequados */
+  .entrada-formulario,
+  .textarea-fixo {
+    height: 50px;
+    padding: 14px 16px;
+    font-size: 16px; /* Evita zoom no iOS */
+    border-radius: 8px;
+    background: var(
+      --cor-fundo-input
+    ); /* CORREÇÃO: Garante o background padrão */
+  }
+
+  .textarea-fixo {
+    min-height: 120px;
+    height: 120px;
+    resize: vertical;
+  }
+
+  .entrada-formulario:focus,
+  .textarea-fixo:focus {
+    box-shadow: 0 0 0 4px rgba(4, 0, 45, 0.08);
+    transform: none;
+  }
+
+  /* Botão de foto - ajuste mobile */
+  .container-icone-foto {
+    top: -8px;
+    right: -4px;
+  }
+
+  /* Radio buttons com touch targets */
+  .grupo-radio {
+    gap: 24px;
+  }
+  .opcao-radio {
+    padding: 12px 0;
+    font-size: 15px;
+  }
+  .entrada-radio {
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--cor-borda);
+  }
+  .entrada-radio:checked {
+    border-width: 6px;
+  }
+
+  /* Multiselect otimizado para mobile */
+  .input-tags-wrapper {
+    min-height: 50px;
+    padding: 8px;
+    gap: 8px;
+    flex-wrap: wrap;
+    border-radius: 8px;
+  }
+
+  .tags-container {
+    max-width: 100%;
+    flex-wrap: wrap;
+    order: 1;
+    gap: 6px;
+    padding: 0;
+    border: none;
+    margin: 0;
+  }
+
+  .tag-input {
+    min-width: 140px;
+    order: 2;
+    font-size: 16px;
+    padding: 8px 0;
+  }
+
+  .dropdown-icon {
+    order: 3;
+    height: auto;
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-left: auto;
+  }
+
+  .dropdown-multiselect {
+    max-height: 300px;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  }
+
+  .dropdown-item {
+    padding: 14px 20px;
+    min-height: 50px;
+  }
+  .dropdown-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-right: 14px;
+  }
+  .dropdown-item label {
+    font-size: 15px;
+  }
+
+  /* Checkboxes com touch targets adequados */
+  .grupo-checkbox {
+    gap: 18px;
+    margin-top: 10px;
+  }
+  .opcao-checkbox {
+    padding: 10px 0;
+    font-size: 15px;
+  }
+  .entrada-checkbox {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Seção final - redesenhada para mobile */
+  .ultima-linha {
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 0;
+  }
+
+  /* CORREÇÃO: Largura total para Valor + Pagamento */
+  .linha-valor-pagamento {
+    width: 100%;
+    min-width: 100%;
+    order: 1;
+  }
+
+  /* CORREÇÃO: Garante que o grupo de valor ocupe o espaço restante */
+  .container-valor-pago {
+    gap: 12px;
+    width: 100%;
+  }
+
+  .grupo-valor {
+    flex: 1;
+    min-width: 0; /* Permite que o flex funcione corretamente */
+  }
+
+  .grupo-valor label {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .entrada-valor {
+    height: 50px;
+    font-size: 18px;
+    font-weight: 600;
+    text-align: left;
+    border-radius: 8px;
+  }
+
+  /* Checkbox Pago com visual destacado */
+  .grupo-pagamento {
+    height: 50px;
+    min-width: 90px;
+  }
+
+  .label-checkbox-pago {
+    padding: 12px 16px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    background: white;
+    gap: 8px;
+    font-size: 15px;
+    height: 100%;
+  }
+
+  .label-checkbox-pago:has(.entrada-checkbox-pago:checked) {
+    background-color: rgba(46, 204, 113, 0.1);
+    border-color: var(--cor-sucesso);
+  }
+
+  .entrada-checkbox-pago {
+    width: 20px;
+    height: 20px;
+  }
+  .label-checkbox-pago i {
+    font-size: 22px;
+  }
+
+  /* Checkboxes de serviços */
+  #checkboxes-especificos {
+    width: 100%;
+    min-width: 100%;
+    max-width: 100%;
+    order: 2;
+  }
+
+  .grupo-materiais label {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  /* BOTÃO DE CONFIRMAÇÃO FIXO NO RODAPÉ */
+  .botao-confirmar {
+    position: fixed; /* CORREÇÃO: Garante que está fixo */
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 60px;
+    padding: 0 20px;
+    border-radius: 0;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+    z-index: 200;
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  .botao-confirmar:hover {
+    transform: none;
+  }
+  .botao-confirmar:active {
+    background-color: #0aa048;
+    transform: scale(0.98);
+  }
+
+  /* Date picker responsivo */
+  .date-picker {
+    width: calc(100vw - 40px);
+    max-width: 320px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .date-picker-grid div {
+    padding: 12px 4px;
+    font-size: 14px;
+  }
+}
+
+/* ==================================================================== */
+/* ======================== RESPONSIVIDADE TABLET ===================== */
+/* ==================================================================== */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .moldura-cadastro {
+    padding: 30px 20px;
+  }
+  .linha-formulario {
+    gap: 15px;
+  }
+  .ultima-linha {
+    gap: 15px;
+  }
+  .linha-valor-pagamento {
+    min-width: 180px;
+  }
+  #checkboxes-especificos {
+    min-width: 200px;
+    max-width: 350px;
+  }
+  .container-valor-pago {
+    gap: 8px;
+  }
+  .label-checkbox-pago {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+}
+
+/* ==================================================================== */
+/* ======================== ESTILOS DESKTOP (1025px+) ================= */
+/* ==================================================================== */
+
+@media (min-width: 1025px) {
+  /* Garante que o botão de confirmação não seja fixo no desktop */
+  .formulario-conteudo {
+    padding-bottom: 0;
+  }
+
+  .botao-confirmar {
+    position: static;
+    width: auto;
+    height: 42px;
+    box-shadow: var(--sombra);
+    z-index: auto;
+    margin-top: 0;
+    /* Reverte estilos mobile */
+    border-radius: 6px;
+    text-transform: none;
+  }
+
+  .botao-confirmar:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Estilos de elementos que foram removidos ou simplificados */
+.formulario-tipo {
+  display: none;
+  opacity: 0;
+  height: 0;
+  overflow: hidden;
+  transition: opacity 0.3s ease;
+}
+
+.formulario-tipo.ativo {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  opacity: 1;
+  height: auto;
+  overflow: visible;
+}
+
+#campos-meio-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Estilos de pesquisa (mantidos, mas não otimizados para mobile, pois o foco é o formulário) */
+.moldura-pesquisar {
+  flex: 0.8;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: var(--sombra);
+  padding: 20px;
+  border: 1px solid var(--cor-borda);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.titulo-pesquisa {
+  color: var(--cor-texto);
+  font-size: 1.125rem;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--cor-borda);
+  padding-bottom: 8px;
+  font-weight: 600;
+}
+
+.container-pesquisa {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.entrada-pesquisa {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+  background-color: var(--cor-fundo-input);
+  color: var(--cor-texto);
+}
+
+.entrada-pesquisa:focus {
+  border-color: var(--cor-destaque);
+  box-shadow: 0 0 0 3px rgba(4, 0, 45, 0.1);
+  outline: none;
+  background-color: white;
+}
+
+.entrada-pesquisa::placeholder {
+  color: var(--cor-texto-claro);
+}
+
+.botao-pesquisar {
+  background-color: var(--cor-destaque);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.botao-pesquisar:hover {
+  background-color: #03001a;
+  transform: translateY(-1px);
+}
+
+.botao-pesquisar:active {
+  transform: translateY(0);
+}
+
+.botao-pesquisar i {
+  font-size: 1.25rem;
+  transition: transform 0.2s ease;
+}
+
+.botao-pesquisar:hover i {
+  transform: scale(1.05);
+}
+
+/* TABELA */
+.moldura-tabela {
+  flex: 3;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: var(--sombra);
+  padding: 15px;
+  border: 1px solid var(--cor-borda);
+  overflow: auto;
+}
+
+/* Estilos de visibilidade de ícones (mantidos para consistência com o original) */
+.grupo-nome .container-icone-foto {
+  display: none;
+}
+.container-icone-foto {
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .grupo-nome .container-icone-foto {
+    display: block;
+  }
+  .grupo-ordem .container-icone-foto {
+    display: none;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .grupo-nome .container-icone-foto {
+    display: none;
+  }
+  .container-icone-foto {
+    display: block;
+  }
+}
+
+@media (min-width: 1025px) {
+  .grupo-nome .container-icone-foto {
+    display: none;
+  }
+  .container-icone-foto {
+    display: block;
+  }
+}
+
+/* ==================================================================== */
+/* ======================== SEÇÃO FINAL DO FORMULÁRIO ================= */
+/* ==================================================================== */
+
+.ultima-linha {
+  display: flex;
+  gap: 20px;
+  align-items: center; /* MUDANÇA: centraliza verticalmente */
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  width: 100%;
+  min-height: 60px; /* MUDANÇA: altura mínima para melhor alinhamento */
+}
+
+/* Container para Valor + Pagamento */
+.linha-valor-pagamento {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 0 0 auto;
+  min-width: 200px;
+  justify-content: center; /* MUDANÇA: centraliza conteúdo */
+}
+
+/* Container Valor + Checkbox Pago */
+.container-valor-pago {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  height: 42px; /* MUDANÇA: altura fixa para alinhamento */
+}
+
+.grupo-valor {
+  flex: 1;
+  min-width: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* MUDANÇA: centraliza verticalmente */
+}
+
+/* Checkbox Pago */
+.grupo-pagamento {
+  display: flex;
+  align-items: center;
+  margin-top: 0;
+  height: 42px;
+  flex-shrink: 0;
+  justify-content: center; /* MUDANÇA: centraliza conteúdo */
+}
+
+.label-checkbox-pago {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  font-size: 0.9375rem;
+  color: var(--cor-texto);
+  white-space: nowrap;
+  height: 100%;
+  justify-content: center;
+}
+
+/* Checkboxes Serviços */
+#checkboxes-especificos {
+  flex: 1;
+  min-width: 250px;
+  max-width: 400px;
+  margin-top: 0;
+  display: flex;
+  align-items: center; /* MUDANÇA: centraliza verticalmente */
+}
+
+.grupo-materiais {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* MUDANÇA: centraliza verticalmente */
+}
+
+.grupo-materiais .grupo-checkbox {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 0;
+  align-items: center;
+  min-height: 42px;
+  justify-content: flex-start;
+}
+
+/* ==================================================================== */
+/* ======================== RESPONSIVIDADE TABLET ===================== */
+/* ==================================================================== */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .moldura-cadastro {
+    padding: 30px 20px;
+  }
+  .linha-formulario {
+    gap: 15px;
+  }
+  .ultima-linha {
+    gap: 15px;
+    align-items: center; /* MUDANÇA: mantém centralizado no tablet */
+  }
+  .linha-valor-pagamento {
+    min-width: 180px;
+  }
+  #checkboxes-especificos {
+    min-width: 200px;
+    max-width: 350px;
+  }
+  .container-valor-pago {
+    gap: 8px;
+  }
+  .label-checkbox-pago {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+}
+
+/* ==================================================================== */
+/* ======================== ESTILOS DESKTOP (1025px+) ================= */
+/* ==================================================================== */
+
+@media (min-width: 1025px) {
+  /* Garante que o botão de confirmação não seja fixo no desktop */
+  .formulario-conteudo {
+    padding-bottom: 0;
+  }
+
+  .botao-confirmar {
+    position: static;
+    width: auto;
+    height: 42px;
+    box-shadow: var(--sombra);
+    z-index: auto;
+    margin-top: 0;
+    /* Reverte estilos mobile */
+    border-radius: 6px;
+    text-transform: none;
+    align-self: center; /* MUDANÇA: centraliza o botão verticalmente */
+  }
+
+  .botao-confirmar:hover {
+    transform: translateY(-2px);
+  }
+
+  /* MUDANÇA: Ajusta o alinhamento vertical de todos os elementos da última linha */
+  .ultima-linha {
+    align-items: center;
+    min-height: 60px;
+  }
+
+  .linha-valor-pagamento,
+  #checkboxes-especificos {
+    align-self: center;
+  }
+}

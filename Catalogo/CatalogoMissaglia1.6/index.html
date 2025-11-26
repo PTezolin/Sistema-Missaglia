@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Missaglia Presentes - Alianças em Ouro, Prata e Banhado</title>
+    <meta
+      name="description"
+      content="Missaglia Presentes - Coleção completa de alianças em ouro, prata, banhado a ouro, rosé e bodas. Encontre o modelo perfeito para celebrar seu amor."
+    />
+
+    <!-- Otimização de carregamento -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="icon" href="assets/img/logo.jpg" />
+
+    <!-- Splide Carousel -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css"
+    />
+
+    <!-- CSS otimizado -->
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/navbar.css" />
+    <link rel="stylesheet" href="css/carousel.css" />
+  </head>
+
+  <body>
+    <!-- Navbar será injetada pelo navbar.js -->
+
+    <main class="conteudo-principal">
+      <!-- Hero Section com sistema de banners modular -->
+      <!-- CORREÇÃO: Removido o container extra e usado a estrutura correta -->
+      <section
+        class="hero-carousel"
+        id="heroBanners"
+        data-banners="institucional,aliancas,relogios,relogiosParede,despertadores"
+        aria-label="Banner principal"
+        role="region"
+        aria-live="polite"
+      >
+        <!-- O banner será carregado dinamicamente pelo JavaScript -->
+      </section>
+
+      <!-- Seção de Categorias -->
+      <section class="secao-categorias secao-padrao">
+        <h2 class="titulo-principal">
+          Escolha por Segmento<span class="titulo-principal-ponto">.</span>
+        </h2>
+        <!-- Conteúdo das categorias -->
+      </section>
+
+      <!-- Seção de Produtos em Destaque -->
+      <section class="secao-produtos secao-padrao">
+        <h2 class="titulo-principal">
+          Destaques da Semana<span class="titulo-principal-ponto">.</span>
+        </h2>
+        <!-- Conteúdo dos produtos -->
+      </section>
+
+      <!-- Seção Sobre -->
+      <section class="secao-sobre secao-padrao">
+        <h2 class="titulo-principal">
+          Nossa História<span class="titulo-principal-ponto">.</span>
+        </h2>
+        <!-- Conteúdo sobre -->
+      </section>
+
+      <!-- Seção de Banner Secundario -->
+      <section class="banner-personalizado">
+        <div class="container">
+          <div class="banner-conteudo">
+            <div class="banner-texto">
+              <h2 class="titulo-banner">
+                Traga seu modelo<span class="ponto-elegante">.</span>
+              </h2>
+              <p class="descricao-banner">
+                Envie uma foto do modelo de aliança que deseja e nossa equipe de
+                especialistas avaliará a possibilidade de criar uma peça
+                exclusiva e personalizada para você.
+              </p>
+              <a
+                href="https://wa.me/5519993338368"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="botao-banner"
+              >
+                <i class="fab fa-whatsapp icone-whatsapp"></i>
+                <span class="texto-desktop">Enviar foto pelo WhatsApp</span>
+                <span class="texto-mobile">Enviar foto</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/banners.js"></script>
+  </body>
+</html>

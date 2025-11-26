@@ -1,0 +1,80 @@
+# Missaglia Presentes - Catálogo de Alianças
+
+## Descrição do Projeto
+
+Este projeto é um catálogo online para a Missaglia Presentes, apresentando uma coleção de alianças e semi-joias. O site é responsivo, garantindo uma experiência de usuário otimizada em diferentes dispositivos, desde desktops até celulares. Ele inclui seções para produtos de ouro, prata e semi-joias, além de destaques do dia e uma seção sobre a história da empresa.
+
+## Descrição do Projeto
+
+Este projeto é um catálogo online para a Missaglia Presentes, apresentando uma coleção de alianças e semi-joias. O site é responsivo, garantindo uma experiência de usuário otimizada em diferentes dispositivos, desde desktops até celulares. Ele inclui seções para produtos de ouro, prata e semi-joias, além de destaques do dia e uma seção sobre a história da empresa.
+
+<div align="center">
+  <h4>Versão Web</h4>
+  <img src="https://github.com/user-attachments/assets/c38141cf-906f-42c1-ba09-1fbeb07172cd" width="600px" alt="Versão Web" />
+</div>
+
+<div align="center">
+  <h4>Versão Mobile</h4>
+  <img src="https://github.com/user-attachments/assets/7c2d8143-06cc-4c8e-82cb-39c267754d28" width="200px" alt="Versão Mobile" />
+</div>
+
+## Funcionalidades
+
+- **Catálogo de Produtos**: Navegação por categorias (Ouro, Prata, Semi-joia)
+- **Destaques do Dia**: Seção dinâmica com produtos em destaque
+- **Responsividade**: Layout adaptável para dispositivos móveis e desktops
+- **Menu Mobile**: Menu de navegação otimizado para dispositivos móveis com overlay escuro
+- **Integração WhatsApp**: Botão de contato direto via WhatsApp
+- **Seção "Nossa História"**: Informações sobre a trajetória da Missaglia Presentes
+- **Páginas de Detalhes do Produto**: Visualização individual de cada produto
+
+## Tecnologias Utilizadas
+
+- **HTML5**
+- **CSS3** (com variáveis CSS para sistema de design)
+- **JavaScript** (Vanilla JS para manipulação do DOM e lógica de negócio)
+- **Font Awesome** (para ícones)
+- **Bootstrap Icons** (para ícones)
+
+## Estrutura de Arquivos
+
+<div align="center">
+  <img src="https://github.com/user-attachments/assets/6745f888-65da-433b-88d7-a93176e74fa0" width="400px" />
+</div>
+
+## Descrição do Projeto
+
+Este projeto é um catálogo online para a Missaglia Presentes, apresentando uma coleção de alianças e semi-joias. O site é responsivo, garantindo uma experiência de usuário otimizada em diferentes dispositivos, desde desktops até celulares. Ele inclui seções para produtos de ouro, prata e semi-joias, além de destaques do dia e uma seção sobre a história da empresa.
+
+## Funcionalidades
+
+- **Catálogo de Produtos**: Navegação por categorias (Ouro, Prata, Semi-joia)
+- **Destaques do Dia**: Seção dinâmica com produtos em destaque
+- **Responsividade**: Layout adaptável para dispositivos móveis e desktops
+- **Menu Mobile**: Menu de navegação otimizado para dispositivos móveis com overlay escuro
+- **Integração WhatsApp**: Botão de contato direto via WhatsApp
+- **Seção "Nossa História"**: Informações sobre a trajetória da Missaglia Presentes
+- **Páginas de Detalhes do Produto**: Visualização individual de cada produto
+
+## Tecnologias Utilizadas
+
+- **HTML5**
+- **CSS3** (com variáveis CSS para sistema de design)
+- **JavaScript** (Vanilla JS para manipulação do DOM e lógica de negócio)
+- **Font Awesome** (para ícones)
+- **Bootstrap Icons** (para ícones)
+
+## Como Usar
+
+- **Navegação**: Utilize o menu superior para navegar entre as páginas de Início, Ouro, Prata e Semi-joia.
+- **Menu Mobile**: Em dispositivos móveis, clique no ícone de hambúrguer para abrir o menu de navegação. Um overlay escuro aparecerá atrás do menu para melhorar a usabilidade.
+- **Destaques**: A seção "Destaques do Dia" exibe produtos selecionados.
+- **Contato**: Use o botão "WhatsApp" para entrar em contato direto com a Missaglia Presentes.
+
+## Contribuição
+
+Contribuições são bem-vindas! Se você tiver sugestões ou melhorias, sinta-se à vontade para abrir uma issue ou enviar um pull request.
+
+---
+
+Desenvolvido por **Pedro Tezolin** e a equipe **Missaglia Presentes** ❤️

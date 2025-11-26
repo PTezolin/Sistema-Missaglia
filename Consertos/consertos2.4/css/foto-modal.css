@@ -1,0 +1,434 @@
+/* =================================================================
+   MODAL DE FOTOS - ESTILIZAÇÃO COMPLETA
+   ================================================================= */
+
+/* ================ Modal Base ================ */
+.modal-conserto {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(3px);
+  animation: fadeIn 0.3s ease-out;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-conserto.aberto {
+  display: flex;
+}
+
+.modal-conteudo {
+  background-color: #fff;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 540px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  transform: translateY(-20px);
+  animation: slideUp 0.3s ease-out forwards;
+  overflow: hidden;
+  padding: 25px;
+  margin: 5% auto;
+}
+
+/* ================ Header ================ */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: var(--cor-destaque);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modal-fechar {
+  color: var(--cor-texto-claro);
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  line-height: 1;
+  transition: var(--transicao-rapida);
+}
+
+.modal-fechar:hover {
+  color: var(--cor-perigo);
+}
+
+/* ================ Área de Upload (Desktop) ================ */
+.upload-area {
+  border: 2px dashed var(--cor-destaque);
+  border-radius: 10px;
+  padding: 30px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transicao-media);
+  margin: 0 0 20px 0;
+  background-color: rgba(4, 0, 45, 0.03);
+}
+
+.upload-area:hover {
+  background-color: rgba(4, 0, 45, 0.05);
+  border-color: var(--cor-primaria);
+}
+
+.upload-area i {
+  font-size: 42px;
+  color: var(--cor-destaque);
+  margin-bottom: 12px;
+  transition: transform 0.3s ease;
+}
+
+.upload-area:hover i {
+  transform: scale(1.05);
+}
+
+.upload-area p {
+  margin: 8px 0 0;
+  color: var(--cor-texto);
+  font-size: 15px;
+}
+
+.upload-area.limite-alcancado {
+  border-color: var(--cor-texto-claro);
+  background-color: rgba(0, 0, 0, 0.02);
+  pointer-events: none;
+}
+
+.upload-area.limite-alcancado i,
+.upload-area.limite-alcancado p {
+  opacity: 0.5;
+}
+
+.limite-alcancado::after {
+  content: "Limite de 3 fotos atingido";
+  display: block;
+  color: var(--cor-aviso);
+  font-size: 13px;
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+/* ================ Opções Mobile ================ */
+.mobile-options {
+  display: none;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.btn-opcao-mobile {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 12px;
+  background-color: rgba(4, 0, 45, 0.05);
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--transicao-media);
+  font-family: "Poppins", sans-serif;
+}
+
+.btn-opcao-mobile:active {
+  background-color: rgba(4, 0, 45, 0.15);
+  transform: scale(0.98);
+}
+
+.btn-opcao-mobile i {
+  font-size: 24px;
+  color: var(--cor-destaque);
+  margin-bottom: 5px;
+}
+
+.btn-opcao-mobile span {
+  font-size: 14px;
+  color: var(--cor-texto);
+}
+
+.btn-opcao-mobile:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ================ Preview Container ================ */
+.foto-preview-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 12px;
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 5px;
+  margin-top: 15px;
+}
+
+.foto-item {
+  position: relative;
+  height: 100px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--cor-borda);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+}
+
+.foto-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.1);
+}
+
+.foto-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.remover-preview {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: rgba(231, 76, 60, 0.9);
+  color: white;
+  border: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  transition: all 0.2s ease;
+}
+
+.remover-preview:hover {
+  background: var(--cor-perigo);
+  transform: scale(1.1);
+}
+
+/* ================ Estados Vazios ================ */
+.foto-preview-container:empty::before {
+  content: "Nenhuma foto selecionada";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100px;
+  color: var(--cor-texto-claro);
+  font-style: italic;
+  text-align: center;
+  grid-column: 1 / -1;
+}
+
+/* ================ Modal Body ================ */
+.modal-body {
+  margin-bottom: 20px;
+}
+
+/* ================ Modal Footer ================ */
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--cor-borda);
+}
+
+.btn-limpar {
+  background-color: white;
+  color: var(--cor-perigo);
+  border: 1px solid var(--cor-perigo);
+  border-radius: 6px;
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: var(--transicao-media);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "Poppins", sans-serif;
+  min-height: 44px;
+}
+
+.btn-limpar:hover {
+  background-color: var(--cor-perigo);
+  color: white;
+}
+
+.btn-confirmar {
+  background: linear-gradient(135deg, var(--cor-sucesso) 0%, #27ae60 100%);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: var(--transicao-media);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 6px rgba(46, 204, 113, 0.3);
+  font-family: "Poppins", sans-serif;
+  min-height: 44px;
+}
+
+.btn-confirmar:hover {
+  background: linear-gradient(135deg, #27ae60 0%, #219955 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(46, 204, 113, 0.4);
+}
+
+.btn-confirmar:disabled {
+  background: var(--cor-texto-claro);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  opacity: 0.6;
+}
+
+/* ================ Contador ================ */
+.contador-fotos {
+  font-weight: normal;
+  font-size: 0.9em;
+  opacity: 0.8;
+  margin-left: 5px;
+}
+
+/* ================ Scrollbar ================ */
+.foto-preview-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.foto-preview-container::-webkit-scrollbar-track {
+  background: var(--cor-fundo-input);
+  border-radius: 3px;
+}
+
+.foto-preview-container::-webkit-scrollbar-thumb {
+  background: var(--cor-destaque);
+  border-radius: 3px;
+}
+
+.foto-preview-container::-webkit-scrollbar-thumb:hover {
+  background: #03001a;
+}
+
+/* ================ Animações ================ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes fotoAparecer {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.foto-item {
+  animation: fotoAparecer 0.3s ease-out;
+}
+
+/* ================ Media Queries ================ */
+@media (max-width: 768px) {
+  .modal-conteudo {
+    width: 95%;
+    padding: 20px;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .upload-area {
+    display: none;
+  }
+
+  .mobile-options {
+    display: flex;
+  }
+
+  .foto-preview-container {
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 10px;
+    max-height: 250px;
+  }
+
+  .foto-item {
+    height: 90px;
+  }
+
+  .modal-footer {
+    position: sticky;
+    bottom: 0;
+    background: white;
+    margin: 0 -20px;
+    padding: 15px 20px;
+    border-top: 2px solid var(--cor-borda);
+  }
+
+  .btn-limpar,
+  .btn-confirmar {
+    min-height: 50px;
+    font-size: 15px;
+    flex: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-header h3 {
+    font-size: 1.2rem;
+  }
+
+  .foto-preview-container {
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 8px;
+  }
+
+  .foto-item {
+    height: 80px;
+  }
+
+  .remover-preview {
+    width: 20px;
+    height: 20px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .foto-preview-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .modal-conteudo {
+    padding: 15px;
+  }
+}

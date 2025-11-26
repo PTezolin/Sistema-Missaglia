@@ -1,0 +1,266 @@
+/* ===== CARROSSEL DE CATEGORIAS COM SPLIDE (VERSÃO FINAL) ===== */
+
+/* O contêiner principal agora só precisa garantir que nada vaze. */
+.carrossel-categorias {
+  position: relative;
+  overflow: hidden;
+  padding: 0.25rem 0; /* Um respiro vertical */
+}
+
+/* Container do Splide */
+.splide-container {
+  position: relative;
+  width: 100vw; /* Ocupa 100% da largura da viewport */
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+}
+
+/* 
+  CORREÇÃO ANTERIOR MANTIDA:
+  Garante que o Splide controle o overflow interno.
+*/
+.splide__track {
+  overflow: hidden;
+}
+
+.splide__list {
+  display: flex;
+  align-items: stretch;
+}
+
+.splide__slide {
+  display: flex;
+  height: auto;
+  flex-shrink: 0;
+}
+
+/* Item do carrossel */
+.filtro-item {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  text-decoration: none;
+  transition: var(--transicao);
+  height: 200px;
+  width: 100%;
+  margin: 0; /* A margem é controlada pelo 'gap' do Splide */
+}
+
+.filtro-imagem {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Overlay do item */
+.filtro-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+  padding: var(--espacamento-md);
+  color: var(--branco-primario);
+  text-align: center;
+  border-radius: 0 0 8px 8px;
+}
+
+.filtro-nome {
+  font-family: var(--fonte-ui);
+  font-size: 1.1rem;
+  font-weight: var(--peso-normal);
+  color: var(--branco-primario);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* --- ESTILOS DE SETAS E PAGINAÇÃO (sem alterações) --- */
+.splide__arrow {
+  position: absolute;
+  top: 40%;
+  transform: translateY(-50%);
+  background: var(--preto-primario) !important;
+  border: 2px solid var(--branco-primario) !important;
+  border-radius: 50%;
+  width: 44px !important;
+  height: 44px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transicao);
+  opacity: 0.9;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+}
+
+.splide__arrow svg {
+  fill: var(--branco-primario) !important;
+  width: 1.2rem !important;
+  height: 1.2rem !important;
+}
+
+.splide__arrow--prev {
+  left: 15px;
+}
+
+.splide__arrow--next {
+  right: 15px;
+}
+
+.splide__pagination {
+  position: relative !important;
+  bottom: auto !important;
+  margin-top: var(--espacamento-sm);
+  padding: 0;
+}
+
+.splide__pagination__page {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.2);
+  transition: var(--transicao);
+  margin: 0 4px;
+}
+
+.splide__pagination__page.is-active {
+  background: var(--preto-primario);
+  transform: scale(1.2);
+}
+
+/* ===== RESPONSIVIDADE (Simplificada) ===== */
+
+/* Tablets */
+@media (max-width: 1023px) and (min-width: 768px) {
+  .filtro-item {
+    height: 180px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .filtro-item {
+    height: 100px;
+    border-radius: 6px;
+  }
+
+  .filtro-overlay {
+    padding: 0.5rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+  }
+
+  .filtro-nome {
+    font-size: 0.8rem;
+    font-weight: var(--peso-medio);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  }
+
+  .splide__arrows,
+  .splide__pagination {
+    display: none;
+  }
+}
+
+/* Mobile pequeno */
+@media (max-width: 480px) {
+  .filtro-item {
+    height: 90px;
+  }
+  .filtro-overlay {
+    padding: 0.4rem;
+  }
+  .filtro-nome {
+    font-size: 0.75rem;
+  }
+}
+
+/* Mobile muito pequeno */
+@media (max-width: 360px) {
+  .filtro-item {
+    height: 85px;
+  }
+  .filtro-nome {
+    font-size: 0.7rem;
+  }
+}
+
+/* Acessibilidade */
+@media (prefers-reduced-motion: reduce) {
+  .filtro-item,
+  .splide__arrow {
+    transition: none;
+  }
+}
+
+/* ===== AJUSTES PARA CARROSSEL DE BORDA A BORDA ===== */
+
+/* Container principal - mantém o padding apenas para o título */
+.filtros-imagens .container {
+  padding: 0 var(--espacamento-md);
+  position: relative;
+}
+
+/* Remove qualquer restrição de largura do carrossel */
+#carrossel-categorias {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+}
+
+/* Ajusta o container do Splide para ocupar toda a largura */
+.splide-container {
+  width: 100%;
+}
+
+/* Garante que o track ocupe toda a largura disponível */
+.splide__track {
+  width: 100%;
+}
+
+/* Ajusta os slides para terem espaçamento adequado */
+.splide__slide {
+  padding: 0 0.25rem; /* Pequeno espaçamento entre os slides */
+}
+
+/* Ajustes específicos para mobile */
+@media (max-width: 767px) {
+  .filtros-imagens .container {
+    padding: 0 var(--espacamento-sm);
+  }
+
+  #carrossel-categorias {
+    width: 100vw;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+  }
+
+  .splide__slide {
+    padding: 0 0.2rem;
+  }
+}
+
+/* Ajustes para mobile pequeno */
+@media (max-width: 480px) {
+  .filtros-imagens .container {
+    padding: 0 var(--espacamento-xs);
+  }
+
+  #carrossel-categorias {
+    width: 100vw;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+  }
+
+  .splide__slide {
+    padding: 0 0.15rem;
+  }
+}

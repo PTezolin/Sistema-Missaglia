@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Configurações do Sistema - Missaglia Presentes"
+    />
+
+    <!-- Box Icons -->
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Fontes -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="img/logo.png" />
+
+    <!-- CSS Global -->
+    <link rel="stylesheet" href="./css/global/variaveis.css" />
+    <link rel="stylesheet" href="./css/global/reset.css" />
+    <link rel="stylesheet" href="./css/global/layout.css" />
+    <link rel="stylesheet" href="css/components/barra-lateral.css" />
+    <link rel="stylesheet" href="css/components/formulario.css" />
+
+    <title>Configurações - Missaglia Presentes</title>
+
+    <style>
+      /* Layout principal */
+      .configuracoes-layout {
+        display: flex;
+        gap: 30px;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      /* Coluna esquerda - Menu de configurações */
+      .configuracoes-menu {
+        flex: 0 0 280px;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .bloco-configuracao {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: var(--sombra);
+        border: 1px solid var(--cor-borda);
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .bloco-configuracao:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(4, 0, 45, 0.15);
+        border-color: var(--cor-destaque);
+      }
+
+      .bloco-configuracao.ativo {
+        border-color: var(--cor-destaque);
+        background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+      }
+
+      .bloco-titulo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 10px;
+        color: var(--cor-destaque);
+        font-weight: 600;
+        font-size: 1.1rem;
+      }
+
+      .bloco-titulo i {
+        font-size: 1.3rem;
+      }
+
+      .bloco-descricao {
+        color: var(--cor-texto-claro);
+        font-size: 0.9rem;
+        line-height: 1.4;
+      }
+
+      /* Coluna direita - Conteúdo das configurações */
+      .configuracoes-conteudo {
+        flex: 1;
+        min-height: 400px;
+      }
+
+      .painel-configuracao {
+        background: white;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: var(--sombra);
+        border: 1px solid var(--cor-borda);
+        height: 100%;
+      }
+
+      .painel-header {
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid var(--cor-destaque);
+      }
+
+      .painel-header h2 {
+        color: var(--cor-destaque);
+        font-size: 1.5rem;
+        margin-bottom: 5px;
+        font-weight: 600;
+      }
+
+      .painel-header p {
+        color: var(--cor-texto-claro);
+        font-size: 0.95rem;
+      }
+
+      /* Formulário de previsão */
+      .campo-configuracao {
+        margin-bottom: 20px;
+      }
+
+      .campo-configuracao label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: var(--cor-texto);
+        font-size: 1rem;
+      }
+
+      .campo-configuracao input {
+        width: 100%;
+        max-width: 200px;
+        padding: 12px 15px;
+        border: 2px solid var(--cor-borda);
+        border-radius: 6px;
+        font-size: 1rem;
+        font-family: "Montserrat", sans-serif;
+        background: var(--cor-fundo-input);
+        color: var(--cor-texto);
+        transition: all 0.3s ease;
+      }
+
+      .campo-configuracao input:focus {
+        border-color: var(--cor-destaque);
+        box-shadow: 0 0 0 3px rgba(4, 0, 45, 0.1);
+        outline: none;
+        background: white;
+      }
+
+      .campo-descricao {
+        margin-top: 5px;
+        font-size: 0.85rem;
+        color: var(--cor-texto-claro);
+        line-height: 1.4;
+      }
+
+      .btn-salvar {
+        background-color: var(--cor-destaque);
+        color: white;
+        padding: 12px 24px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn-salvar:hover {
+        background-color: #03001a;
+        transform: translateY(-1px);
+      }
+
+      .mensagem-status {
+        margin-top: 15px;
+        padding: 12px;
+        border-radius: 6px;
+        display: none;
+        font-weight: 500;
+      }
+
+      .mensagem-sucesso {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+      }
+
+      .mensagem-erro {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+      }
+
+      /* Dashboard futuro (espaço reservado) */
+      .dashboard-placeholder {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        color: var(--cor-texto-claro);
+        font-style: italic;
+        text-align: center;
+        padding: 40px;
+      }
+
+      /* Responsividade */
+      @media only screen and (max-width: 968px) {
+        .configuracoes-layout {
+          flex-direction: column;
+          gap: 20px;
+          padding: 15px;
+        }
+
+        .configuracoes-menu {
+          flex: none;
+          width: 100%;
+        }
+
+        .bloco-configuracao {
+          padding: 15px;
+        }
+      }
+
+      @media only screen and (max-width: 480px) {
+        .configuracoes-layout {
+          padding: 10px;
+        }
+
+        .painel-configuracao {
+          padding: 20px;
+        }
+
+        .painel-header h2 {
+          font-size: 1.3rem;
+        }
+
+        .campo-configuracao input {
+          max-width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- A barra lateral é carregada dinamicamente via JavaScript -->
+
+    <main class="home">
+      <div class="configuracoes-layout">
+        <!-- Coluna esquerda - Menu de configurações -->
+        <div class="configuracoes-menu">
+          <div class="bloco-configuracao ativo" data-painel="previsao">
+            <div class="bloco-titulo">
+              <i class="bx bx-calendar"></i>
+              Previsão de Entrega
+            </div>
+            <div class="bloco-descricao">
+              Configure os prazos padrão para entrega de consertos
+            </div>
+          </div>
+
+          <div class="bloco-configuracao" data-painel="notificacoes">
+            <div class="bloco-titulo">
+              <i class="bx bx-bell"></i>
+              Notificações
+            </div>
+            <div class="bloco-descricao">
+              Gerencie alertas e comunicações com clientes
+            </div>
+          </div>
+
+          <div class="bloco-configuracao" data-painel="visualizacao">
+            <div class="bloco-titulo">
+              <i class="bx bx-palette"></i>
+              Visualização
+            </div>
+            <div class="bloco-descricao">
+              Personalize a aparência do sistema
+            </div>
+          </div>
+
+          <div class="bloco-configuracao" data-painel="servicos">
+            <div class="bloco-titulo">
+              <i class="bx bx-cog"></i>
+              Serviços
+            </div>
+            <div class="bloco-descricao">
+              Configure tipos de serviço e preferências
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna direita - Conteúdo das configurações -->
+        <div class="configuracoes-conteudo">
+          <!-- Painel de Previsão de Entrega (ativo por padrão) -->
+          <div class="painel-configuracao" id="painel-previsao">
+            <div class="painel-header">
+              <h2>Previsão de Entrega</h2>
+              <p>Configure os prazos padrão para entrega dos consertos</p>
+            </div>
+
+            <div class="campo-configuracao">
+              <label for="dias-previsao">Dias para Previsão:</label>
+              <input
+                type="number"
+                id="dias-previsao"
+                min="1"
+                max="30"
+                step="1"
+                placeholder="10"
+              />
+              <div class="campo-descricao">
+                Número de dias úteis para previsão de entrega. O sistema ajusta
+                automaticamente para fins de semana e feriados.
+              </div>
+            </div>
+
+            <button class="btn-salvar" onclick="salvarConfiguracoes()">
+              <i class="bx bx-save"></i>
+              Salvar Configurações
+            </button>
+
+            <div id="mensagem-status" class="mensagem-status"></div>
+          </div>
+
+          <!-- Placeholder para outros painéis (serão implementados no futuro) -->
+          <div
+            class="painel-configuracao"
+            id="painel-notificacoes"
+            style="display: none"
+          >
+            <div class="dashboard-placeholder">
+              <div>
+                <i
+                  class="bx bx-bell"
+                  style="font-size: 3rem; margin-bottom: 15px"
+                ></i>
+                <p>Configurações de Notificações</p>
+                <small>Em desenvolvimento</small>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="painel-configuracao"
+            id="painel-visualizacao"
+            style="display: none"
+          >
+            <div class="dashboard-placeholder">
+              <div>
+                <i
+                  class="bx bx-palette"
+                  style="font-size: 3rem; margin-bottom: 15px"
+                ></i>
+                <p>Configurações de Visualização</p>
+                <small>Em desenvolvimento</small>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="painel-configuracao"
+            id="painel-servicos"
+            style="display: none"
+          >
+            <div class="dashboard-placeholder">
+              <div>
+                <i
+                  class="bx bx-cog"
+                  style="font-size: 3rem; margin-bottom: 15px"
+                ></i>
+                <p>Configurações de Serviços</p>
+                <small>Em desenvolvimento</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/barra-lateral.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+      // Configuração do Supabase - SEGUINDO O MESMO PADRÃO DO impressao.js
+      document.addEventListener("DOMContentLoaded", async function () {
+        try {
+          // Inicializar Supabase exatamente como no impressao.js
+          const supabaseUrl = "https://zsrdebfmmulvxojfvhuw.supabase.co";
+          const supabaseKey =
+            "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpzcmRlYmZtbXVsdnhvamZ2aHV3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTMyNzg3OTYsImV4cCI6MjA2ODg1NDc5Nn0.8__EDLbvtTJgbI1tp6CCC_A_4fvkv19MlNB9jgRH6_0";
+
+          // Cria o cliente Supabase globalmente (igual ao impressao.js)
+          window.supabaseClient = supabase.createClient(
+            supabaseUrl,
+            supabaseKey
+          );
+          console.log("Supabase inicializado com sucesso");
+
+          // Carregar configurações ao iniciar
+          await carregarConfiguracoes();
+
+          // Configurar navegação entre os painéis
+          const blocos = document.querySelectorAll(".bloco-configuracao");
+          const paineis = document.querySelectorAll(".painel-configuracao");
+
+          blocos.forEach((bloco) => {
+            bloco.addEventListener("click", function () {
+              const painelId = this.getAttribute("data-painel");
+
+              // Atualizar estado ativo
+              blocos.forEach((b) => b.classList.remove("ativo"));
+              this.classList.add("ativo");
+
+              // Mostrar painel correspondente
+              paineis.forEach((painel) => {
+                painel.style.display = "none";
+              });
+              document.getElementById(`painel-${painelId}`).style.display =
+                "block";
+            });
+          });
+        } catch (error) {
+          console.error("Erro na inicialização:", error);
+          mostrarMensagem("Erro ao conectar com o banco de dados", "erro");
+        }
+      });
+
+      async function carregarConfiguracoes() {
+        try {
+          // Verifica se o Supabase está disponível
+          if (!window.supabaseClient) {
+            throw new Error("Supabase não inicializado");
+          }
+
+          // Tenta carregar do Supabase primeiro
+          const { data, error } = await window.supabaseClient
+            .from("configuracoes")
+            .select("dias_previsao")
+            .eq("id", 1)
+            .single();
+
+          if (error) {
+            console.warn(
+              "Erro ao carregar do Supabase, usando localStorage:",
+              error
+            );
+
+            // Verifica se há uma cópia local como fallback
+            const configLocal = localStorage.getItem("configuracoes_previsao");
+            if (configLocal) {
+              const config = JSON.parse(configLocal);
+              document.getElementById("dias-previsao").value =
+                config.dias_previsao || 10;
+              console.log(
+                "Configuração carregada do localStorage:",
+                config.dias_previsao
+              );
+
+              // Tenta sincronizar com o Supabase em background
+              setTimeout(() => sincronizarComSupabase(config), 1000);
+            } else {
+              // Usa valor padrão e tenta criar no Supabase
+              document.getElementById("dias-previsao").value = 10;
+              console.log("Usando valor padrão: 10");
+
+              // Tenta criar registro padrão no Supabase
+              setTimeout(() => criarConfiguracaoPadrao(), 1000);
+            }
+          } else {
+            // Dados carregados com sucesso do Supabase
+            document.getElementById("dias-previsao").value =
+              data.dias_previsao || 10;
+            console.log(
+              "Configuração carregada do Supabase:",
+              data.dias_previsao
+            );
+
+            // Atualiza o localStorage também para cache offline
+            localStorage.setItem(
+              "configuracoes_previsao",
+              JSON.stringify({
+                dias_previsao: data.dias_previsao,
+                ultima_atualizacao: new Date().toISOString(),
+              })
+            );
+          }
+        } catch (error) {
+          console.error("Erro ao carregar configurações:", error);
+
+          // Fallback para localStorage em caso de erro
+          const configLocal = localStorage.getItem("configuracoes_previsao");
+          if (configLocal) {
+            const config = JSON.parse(configLocal);
+            document.getElementById("dias-previsao").value =
+              config.dias_previsao || 10;
+            mostrarMensagem(
+              "Configurações carregadas do cache local",
+              "sucesso"
+            );
+          } else {
+            document.getElementById("dias-previsao").value = 10;
+            mostrarMensagem("Usando configuração padrão", "info");
+          }
+        }
+      }
+
+      async function criarConfiguracaoPadrao() {
+        try {
+          if (!window.supabaseClient) return;
+
+          const { error } = await window.supabaseClient
+            .from("configuracoes")
+            .insert([
+              {
+                id: 1,
+                dias_previsao: 10,
+                created_at: new Date().toISOString(),
+                updated_at: new Date().toISOString(),
+              },
+            ])
+            .select();
+
+          if (!error) {
+            console.log("Configuração padrão criada no Supabase");
+          }
+        } catch (error) {
+          console.warn("Não foi possível criar configuração padrão:", error);
+        }
+      }
+
+      async function sincronizarComSupabase(config) {
+        try {
+          if (!window.supabaseClient) return;
+
+          const { error } = await window.supabaseClient
+            .from("configuracoes")
+            .update({
+              dias_previsao: config.dias_previsao,
+              updated_at: new Date().toISOString(),
+            })
+            .eq("id", 1);
+
+          if (!error) {
+            console.log("Configurações sincronizadas com o Supabase");
+          }
+        } catch (syncError) {
+          console.warn("Não foi possível sincronizar com Supabase:", syncError);
+        }
+      }
+
+      async function salvarConfiguracoes() {
+        // Verifica se o Supabase está inicializado
+        if (!window.supabaseClient) {
+          mostrarMensagem("Erro de conexão. Verifique sua internet.", "erro");
+          return;
+        }
+
+        const diasPrevisao = parseInt(
+          document.getElementById("dias-previsao").value
+        );
+
+        if (isNaN(diasPrevisao) || diasPrevisao < 1 || diasPrevisao > 30) {
+          mostrarMensagem(
+            "Por favor, insira um número válido entre 1 e 30.",
+            "erro"
+          );
+          return;
+        }
+
+        const config = {
+          dias_previsao: diasPrevisao,
+          updated_at: new Date().toISOString(),
+        };
+
+        try {
+          // Tenta salvar no Supabase primeiro
+          const { error } = await window.supabaseClient
+            .from("configuracoes")
+            .update(config)
+            .eq("id", 1);
+
+          if (error) {
+            // Se der erro de "registro não encontrado", tenta inserir
+            if (error.code === "PGRST116") {
+              const { error: insertError } = await window.supabaseClient
+                .from("configuracoes")
+                .insert([
+                  {
+                    id: 1,
+                    ...config,
+                    created_at: new Date().toISOString(),
+                  },
+                ]);
+
+              if (insertError) throw insertError;
+            } else {
+              throw error;
+            }
+          }
+
+          // Salva também no localStorage para cache offline
+          localStorage.setItem(
+            "configuracoes_previsao",
+            JSON.stringify({
+              ...config,
+              ultima_atualizacao: new Date().toISOString(),
+            })
+          );
+
+          mostrarMensagem("Configurações salvas com sucesso!", "sucesso");
+          console.log("Configuração salva no Supabase:", config);
+        } catch (error) {
+          console.error("Erro ao salvar no Supabase:", error);
+
+          // Fallback: salva apenas no localStorage
+          localStorage.setItem(
+            "configuracoes_previsao",
+            JSON.stringify({
+              ...config,
+              ultima_atualizacao: new Date().toISOString(),
+            })
+          );
+
+          mostrarMensagem(
+            "Configurações salvas localmente (modo offline).",
+            "sucesso"
+          );
+          console.log("Configuração salva no localStorage:", config);
+        }
+      }
+
+      function mostrarMensagem(mensagem, tipo) {
+        const divMensagem = document.getElementById("mensagem-status");
+        divMensagem.textContent = mensagem;
+        divMensagem.className = `mensagem-status mensagem-${tipo}`;
+        divMensagem.style.display = "block";
+
+        setTimeout(() => {
+          divMensagem.style.display = "none";
+        }, 3000);
+      }
+    </script>
+  </body>
+</html>

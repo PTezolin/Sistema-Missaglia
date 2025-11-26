@@ -1,0 +1,59 @@
+Preciso de um prompt falando que acredito que a navbar, seção hero (banner) e seção de cartegoria estão bom e que nese momento acredito q n preciso mexer mais nela
+
+minha ideia é que o index hmtl tenha no futuro
+navbar (Alianças, Anéis, Brincos, Correntes, Pingentes , Relógios e Acessórios) 
+seção hero (banner)
+seção de cartegoria
+seção de destaque ( Aparecera 4 produto por linha de categoria {ou seja como existe 4 sub-categoria para aliança aparecera da seguinte forma: 
+Ouro | Prata | Semi-joia | Bodas ou Rose
+Anéis | Brincos | Correntes | Pingentes
+Pulseira | Letras | Tornozeleiras | Piercings 
+Acessórios | Condor | Champion | Mormaii
+Parede | Despertador | Carteira | Pulseira de Relogios
+}
+Seção Nossa historia
+Seção contato
+Footer
+
+Porem acredito q isso tenho que devo fazer isso depois de ter todas as paginas dos produtos estuturadas
+
+sobre a pagina especifica para a categoria dos produtos
+
+ex ao clicar no link (da navbar) ou no bloco de categoria de aliança o usuario sera direcionado a aliancas.html
+
+na minha versão antiga utilizava uma pagina para cada (ouro, semi-joia e prata) porem vou precisar modificar
+
+em aliança.html sera exibidas dessa forma
+
+Mesmo banner do hero falando sobre aliança porem centralizado sem o botão 
+
+Menu de categoria com as 4 opções que existe (parecido com a do index principal)
+
+Seção destaque de alianças
+aliança ouro | aliança ouro | aliança prata | aliança prata
+aliança banhada | aliança banhada | aliança bodas | alinça rose 
+
+banner dizendo que confecionamos aliança (Traga seu modelo.
+Envie uma foto do modelo de aliança que deseja e nossa equipe de especialistas avaliará a possibilidade de criar uma peça exclusiva e personalizada para você.
+
+Enviar foto pelo WhatsApp)
+
+Quando o usuario clicar em alguma categoria de aliança ele sera direcionado outras paginas
+
+Caso ouro (A seção exibira o banner com aquele material
+os seguintes filtros{Todos, Lisa, Fosca, Escovada, Zircônia, Quinada, Friso, Anatômica, Abaulada, Reta, Ouro Rose, Bodas de Ouro ou Prata}
+e 4 produtos por linhas em disositivos mobiles e 
+paginação
+)
+
+Mesmo sera aplicado nas outras paginas
+Caso Prata (Todos, Lisa/Polida, Fosca/Escovada, Acab. Misto, Zircônia, Filete Dourado, Friso, Cantos, Anatômica, Abaulada, Reta, Quinada, Linha Leve, Meia Aliança), 
+Caso Banhado (Todos, Lisa, Com Zircônia, Fosca, Acab. Misto, Com Friso, Com Cantos, Anatômica, Reta
+)
+Caso Bodas/Rose ()
+
+Nesse primeiro momento acredito que seja melhor criar apenas a pagina para caso ouro
+
+saiba que osprodutos estarao em uma lista que sera carregada via js
+
+tenho uma versão anterior porem quero que voce deixe mais proficional e parecida com o restante do meu site

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Missaglia Presentes - Alianças de Bodas</title>
+    <meta
+      name="description"
+      content="Missaglia Presentes - Alianças de bodas para celebrar anos de união. Modelos especiais em ouro amarelo, rosé e branco para suas bodas."
+    />
+
+    <!-- Otimização de carregamento -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="icon" href="assets/img/logo.jpg" />
+
+    <!-- Splide Carousel -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css"
+    />
+
+    <!-- CSS otimizado -->
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/navbar.css" />
+    <link rel="stylesheet" href="css/carousel.css" />
+    <link rel="stylesheet" href="css/categorias-styles.css" />
+    <link rel="stylesheet" href="css/catalogo.css" />
+  </head>
+
+  <body>
+    <!-- Navbar será injetada pelo navbar.js -->
+
+    <!-- Banner único de Alianças de Bodas -->
+    <section
+      class="hero-carousel"
+      id="heroBanners"
+      data-banners="aliancasbodas"
+      aria-label="Banner de Alianças de Bodas - Missaglia"
+    >
+      <!-- O banner será carregado dinamicamente pelo JavaScript -->
+    </section>
+
+    <!-- Barra de Controle de Produtos -->
+    <section class="controle-produtos">
+      <div class="controle-container">
+        <div class="controle-linha">
+          <!-- Seletor Ordenar -->
+          <div class="controle-grupo">
+            <label for="ordenar" class="controle-label">Ordenar</label>
+            <select id="ordenar" class="controle-select">
+              <option value="recentes">Mais recentes</option>
+              <option value="a-z">A-Z</option>
+              <option value="z-a">Z-A</option>
+              <option value="populares">Mais populares</option>
+            </select>
+          </div>
+
+          <!-- Espaço em branco central -->
+          <div class="controle-espaco"></div>
+
+          <!-- Barra de Pesquisa -->
+          <div class="controle-grupo">
+            <div class="busca-catalogo">
+              <input
+                type="text"
+                class="busca-catalogo-input"
+                placeholder="Buscar por modelo, acabamento ou estilo..."
+              />
+              <i class="fas fa-search busca-catalogo-icone"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção de Filtros -->
+    <section class="filtros-catalogo">
+      <div class="filtros-container">
+        <div class="filtros-lista">
+          <button class="filtro-btn ativo" data-filtro="todos">Todos</button>
+          <button class="filtro-btn" data-filtro="bicolor">Bicolor</button>
+          <button class="filtro-btn" data-filtro="zirconia">
+            Com Zircônia
+          </button>
+          <button class="filtro-btn" data-filtro="friso">Com Friso</button>
+          <button class="filtro-btn" data-filtro="anatomica">Anatômica</button>
+          <button class="filtro-btn" data-filtro="clasica">Clássica</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exibição dos Produtos -->
+    <section class="catalogo-produtos">
+      <div class="catalogo-container">
+        <div class="produtos-grid" id="produtosGrid">
+          <!-- Produtos serão carregados dinamicamente pelo JavaScript -->
+        </div>
+
+        <!-- Loading State -->
+        <div class="produtos-loading" id="produtosLoading">
+          <div class="loading-spinner"></div>
+          <p>Carregando alianças de bodas...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sistema de Paginação -->
+    <section class="paginacao-catalogo">
+      <div class="paginacao-container">
+        <nav class="paginacao-nav" id="paginacaoNav">
+          <!-- Paginação será gerada dinamicamente pelo JavaScript -->
+        </nav>
+      </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/banners.js"></script>
+    <script src="js/carousel.js"></script>
+    <script src="js/categorias-carousel.js"></script>
+    <script src="js/catalogo.js"></script>
+    <script src="js/alianca-bodas.js"></script>
+  </body>
+</html>

@@ -1,0 +1,707 @@
+/* navbar.css - Sistema de navegação dupla para Missaglia Presentes */
+/* Versão: 2.3.1 - UX Mobile melhorada com espaçamento na busca */
+/* Autor: Missaglia Presentes */
+
+/* ===== VARIÁVEIS ESPECÍFICAS DA NAVBAR ===== */
+:root {
+  /* Alturas específicas para a nova navbar */
+  --altura-primeira-navbar: 5rem;
+  --altura-segunda-navbar: 3.5rem;
+  --altura-terceira-navbar: 3.5rem;
+  --altura-navbar-mobile: 4rem;
+  --altura-total-navbar-desktop: calc(
+    var(--altura-primeira-navbar) + var(--altura-segunda-navbar)
+  );
+  --altura-total-navbar-mobile: var(--altura-navbar-mobile);
+
+  /* Cores específicas */
+  --cor-badge: #e74c3c;
+  --cor-borda-dropdown: rgba(0, 0, 0, 0.1);
+  --cor-fundo-dropdown: #ffffff;
+}
+
+/* ===== ESTILOS BASE DA NAVBAR ===== */
+.navbar-missaglia {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: var(--branco-primario);
+  box-shadow: var(--sombra);
+}
+
+/* ===== PRIMEIRA NAVBAR ===== */
+.primeira-navbar {
+  height: var(--altura-primeira-navbar);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 6rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  background: var(--branco-primario);
+}
+
+/* Logo - Sem hover */
+.navbar-logo a {
+  text-decoration: none;
+  display: block;
+}
+
+.navbar-logo h1 {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: var(--peso-medio);
+  color: var(--preto-primario);
+  letter-spacing: 0.15rem;
+  margin: 0;
+  line-height: 1;
+}
+
+/* Container de Ações */
+.navbar-acoes {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+/* Barra de Busca - Tamanho reduzido */
+.navbar-busca {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.busca-input {
+  width: 280px;
+  padding: 0.6rem 1rem 0.6rem 3.5rem; /* AUMENTADO de 3rem para 3.5rem */
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 50px;
+  font-family: var(--fonte-ui);
+  font-size: 0.8rem;
+  transition: var(--transicao);
+  background: var(--branco-primario);
+  color: var(--preto-primario);
+}
+
+.busca-input:focus {
+  outline: none;
+  border-color: var(--destaque-ouro);
+  box-shadow: 0 0 0 2px rgba(230, 199, 123, 0.1);
+  width: 320px;
+}
+
+.busca-input::placeholder {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.busca-icone {
+  position: absolute;
+  left: 1.25rem; /* AUMENTADO de 1rem para 1.25rem */
+  color: rgba(0, 0, 0, 0.5);
+  font-size: 1rem;
+  pointer-events: none;
+}
+
+/* Sugestões de Busca */
+.busca-sugestoes {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--branco-primario);
+  border: 1px solid var(--cor-borda-dropdown);
+  border-radius: 8px;
+  box-shadow: var(--sombra-hover);
+  margin-top: 0.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: var(--transicao);
+  z-index: 1002;
+}
+
+.busca-sugestoes.ativo {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.sugestao-item {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  transition: var(--transicao);
+  font-family: var(--fonte-ui);
+  font-size: 0.9rem;
+  color: var(--preto-primario);
+}
+
+.sugestao-item:hover {
+  background: rgba(230, 199, 123, 0.1);
+  color: var(--destaque-ouro);
+}
+
+/* Ícones de Ação */
+.navbar-icones {
+  display: flex;
+  align-items: center;
+}
+
+.icone-acao {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: var(--transicao);
+  color: var(--preto-primario);
+  text-decoration: none;
+}
+
+.icone-acao:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--destaque-ouro);
+  transform: scale(1.05);
+}
+
+.icone-acao i {
+  font-size: 1.25rem;
+}
+
+/* Badge de Contador */
+.icone-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: var(--cor-badge);
+  color: var(--branco-primario);
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  font-size: 0.7rem;
+  font-weight: var(--peso-negrito);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  animation: badgePop 0.3s ease;
+}
+
+@keyframes badgePop {
+  0% {
+    transform: scale(0);
+  }
+  70% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ===== SEGUNDA NAVBAR ===== */
+.segunda-navbar {
+  height: var(--altura-segunda-navbar);
+  background: var(--branco-primario);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.6rem 3rem;
+}
+
+/* Navegação de Categorias - Centralizada */
+.navbar-categorias {
+  display: flex;
+  align-items: center;
+  gap: var(--espacamento-lg);
+  height: 100%;
+  justify-content: center;
+}
+
+.categoria-item {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+/* Links Padronizados - Segunda Navbar */
+.categoria-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 1rem 1.5rem;
+  text-decoration: none;
+  color: var(--preto-primario);
+  font-family: var(--fonte-corpo);
+  font-size: 1.2rem;
+  font-weight: var(--peso-medio);
+  transition: var(--transicao);
+  white-space: nowrap;
+}
+
+.categoria-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--destaque-ouro), var(--ouro-claro));
+  transition: var(--transicao);
+  transform: translateX(-50%);
+}
+
+.categoria-link:hover::after {
+  width: 80%;
+}
+
+.categoria-link.ativo {
+  color: var(--destaque-ouro);
+}
+
+.categoria-link.ativo::after {
+  width: 80%;
+}
+
+/* ===== TERCEIRA NAVBAR (DROPDOWN GLOBAL) ===== */
+.terceira-navbar {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: var(--altura-terceira-navbar);
+  background: #fffffffa;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05); /* Mesma borda da segunda navbar */
+  padding: 0 3rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transicao);
+  z-index: 1002;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f9f9f9;
+}
+
+/* Navegação da Terceira Navbar */
+.navbar-subcategorias {
+  display: flex;
+  align-items: center;
+  gap: var(--espacamento-lg);
+  height: 100%;
+  justify-content: center;
+}
+
+/* Links da Terceira Navbar - Estilo igual à segunda navbar mas com fonte Poppins */
+.subcategoria-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0.2rem 1rem;
+  text-decoration: none;
+  color: var(--preto-primario);
+  font-family: var(--fonte-corpo);
+  font-size: 1.08rem;
+  font-weight: 550;
+  transition: var(--transicao);
+  white-space: nowrap;
+}
+
+/* Efeito ::after para a terceira navbar - igual ao da segunda navbar */
+.subcategoria-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--destaque-ouro), var(--ouro-claro));
+  transition: var(--transicao);
+  transform: translateX(-50%);
+}
+
+.subcategoria-link:hover::after {
+  width: 80%;
+}
+
+.subcategoria-link.ativo {
+  color: var(--destaque-ouro);
+}
+
+.subcategoria-link.ativo::after {
+  width: 80%;
+}
+
+/* ===== NAVBAR MOBILE ===== */
+.navbar-mobile {
+  display: none;
+  height: var(--altura-navbar-mobile);
+  padding: 0 2rem; /* Padding lateral reduzido para mobile */
+  background: var(--branco-primario);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo Mobile - Corrigindo barra azul */
+.navbar-mobile-logo {
+  text-decoration: none;
+  display: block;
+}
+
+.navbar-mobile-logo h1 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.5rem;
+  font-weight: var(--peso-medio);
+  color: var(--preto-primario);
+  letter-spacing: 0.1rem;
+  margin: 0;
+  text-decoration: none; /* Remove sublinhado/barra azul */
+  border: none; /* Remove qualquer borda */
+  outline: none; /* Remove outline */
+}
+
+/* Ícones Mobile */
+.navbar-mobile-icones {
+  display: flex;
+  align-items: center;
+  gap: var(--espacamento-xs);
+}
+
+.mobile-icone-acao {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: var(--transicao);
+  color: var(--preto-primario);
+  text-decoration: none;
+}
+
+.mobile-icone-acao i {
+  font-size: 1.1rem;
+}
+
+/* Menu Mobile Expansível */
+.mobile-menu-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  opacity: 0;
+  transition: var(--transicao);
+}
+
+.mobile-menu-overlay.ativo {
+  display: block;
+  opacity: 1;
+}
+
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 85%;
+  max-width: 400px;
+  height: 100%;
+  background: var(--branco-primario);
+  z-index: 1000;
+  transition: var(--transicao);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-menu.ativo {
+  right: 0;
+}
+
+/* Cabeçalho do Menu Mobile */
+.mobile-menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 1.5rem; /* Padding lateral aumentado */
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  background: var(--branco-primario);
+}
+
+.mobile-menu-fechar {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--preto-primario);
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: var(--transicao);
+}
+
+.mobile-menu-fechar:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--destaque-ouro);
+}
+
+/* Busca Mobile - Distância maior entre lupa e texto */
+.mobile-busca {
+  padding: 1rem; /* Padding lateral aumentado */
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.mobile-busca-input {
+  width: 100%;
+  padding: 0.6rem 1rem 0.6rem 3.5rem; /* Padding-left aumentado para distanciar a lupa */
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 50px;
+  font-family: var(--fonte-ui);
+  font-size: 0.8rem;
+  background: var(--branco-primario);
+  position: relative;
+}
+
+.mobile-busca-icone {
+  position: absolute;
+  left: 2.5rem; /* Posição ajustada para mais distante */
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(0, 0, 0, 0.5);
+  font-size: 0.8rem;
+  z-index: 2;
+}
+
+/* Navegação Mobile */
+.mobile-navegacao {
+  flex: 1;
+}
+
+.mobile-categoria-titulo {
+  padding: 1rem 0; /* Padding lateral aumentado */
+  font-family: var(--fonte-ui);
+  font-size: 0.7rem;
+  font-weight: var(--peso-semi-negrito);
+  color: rgba(0, 0, 0, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.mobile-categoria-item {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.mobile-categoria-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem; /* Padding lateral aumentado */
+  text-decoration: none;
+  color: var(--preto-primario);
+  font-family: var(--fonte-corpo);
+  font-size: 1.1rem; /* Tamanho de fonte ligeiramente maior */
+  font-weight: var(--peso-medio);
+  transition: var(--transicao);
+}
+
+/* Hover em negrito (não dourado) */
+.mobile-categoria-link:hover {
+  background: rgba(0, 0, 0, 0.03);
+  color: var(--preto-primario);
+  font-weight: var(--peso-semi-negrito); /* Negrito no hover */
+}
+
+.mobile-categoria-icone {
+  transition: var(--transicao);
+  font-size: 0.8rem;
+}
+
+.mobile-categoria-link.ativo .mobile-categoria-icone {
+  transform: rotate(180deg);
+}
+
+/* Subcategorias Mobile */
+.mobile-subcategorias {
+  display: none;
+  background: rgba(0, 0, 0, 0.02);
+  padding-left: 1.5rem; /* Padding lateral aumentado */
+}
+
+.mobile-subcategorias.ativo {
+  display: block;
+}
+
+.mobile-subcategoria-link {
+  display: block;
+  padding: 1rem 1.5rem; /* Padding lateral aumentado */
+  text-decoration: none;
+  color: var(--preto-primario);
+  font-family: var(--fonte-ui);
+  font-size: 0.8rem; /* Tamanho de fonte ligeiramente maior */
+  border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+  transition: var(--transicao);
+}
+
+/* Hover em negrito (não dourado) para subcategorias */
+.mobile-subcategoria-link:hover {
+  background: rgba(0, 0, 0, 0.03);
+  color: var(--preto-primario);
+  font-weight: var(--peso-semi-negrito); /* Negrito no hover */
+}
+
+/* Rodapé do Menu Mobile - Posicionado mais para cima */
+.mobile-menu-rodape {
+  padding: 1.5rem 1.5rem 2rem 1.5rem; /* Padding superior aumentado, inferior reduzido */
+  background: var(--branco-primario);
+  margin-top: auto;
+}
+
+/* Botão Fale Conosco - Menor horizontalmente e melhor posicionado */
+.mobile-whatsapp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacamento-xs);
+  padding: 0.85rem 1.5rem; /* Padding horizontal reduzido */
+  background: var(--preto-primario);
+  color: var(--branco-primario);
+  text-decoration: none;
+  border-radius: 50px;
+  font-family: var(--fonte-ui);
+  font-weight: var(--peso-medio);
+  font-size: 0.9rem;
+  transition: var(--transicao);
+  max-width: 200px; /* Largura máxima reduzida */
+  margin: 0 auto; /* Centralizado */
+}
+
+.mobile-whatsapp:hover {
+  background: #333;
+  transform: translateY(-1px);
+}
+
+/* ===== RESPONSIVIDADE ===== */
+
+/* Tablet (768px - 1023px) */
+@media (max-width: 1023px) and (min-width: 768px) {
+  .primeira-navbar,
+  .segunda-navbar,
+  .terceira-navbar,
+  .navbar-mobile {
+    padding: 0 2rem;
+  }
+
+  .busca-input {
+    width: 240px;
+  }
+
+  .busca-input:focus {
+    width: 280px;
+  }
+
+  .navbar-categorias {
+    gap: var(--espacamento-md);
+  }
+
+  .categoria-link {
+    font-size: 1rem;
+    padding: 0 var(--espacamento-xs);
+  }
+
+  .navbar-subcategorias {
+    gap: var(--espacamento-md);
+  }
+
+  .subcategoria-link {
+    font-size: 1rem;
+    padding: 0 var(--espacamento-xs);
+  }
+}
+
+/* Mobile Large (481px - 767px) */
+@media (max-width: 767px) and (min-width: 481px) {
+  .primeira-navbar,
+  .segunda-navbar,
+  .terceira-navbar {
+    display: none;
+  }
+
+  .navbar-mobile {
+    display: flex;
+    padding: 0 2rem;
+  }
+}
+
+/* Mobile Small (até 480px) */
+@media (max-width: 480px) {
+  .primeira-navbar,
+  .segunda-navbar,
+  .terceira-navbar {
+    display: none;
+  }
+
+  .navbar-mobile {
+    display: flex;
+    padding: 0 1.5rem;
+    height: 4rem;
+  }
+
+  .navbar-mobile-logo h1 {
+    font-size: 1.3rem;
+  }
+
+  .mobile-menu {
+    width: 90%;
+  }
+
+  /* Ajustes adicionais para mobile muito pequeno */
+  .mobile-menu-header,
+  .mobile-busca,
+  .mobile-categoria-titulo,
+  .mobile-categoria-link,
+  .mobile-subcategoria-link,
+  .mobile-menu-rodape {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .mobile-subcategorias {
+    padding-left: 1.25rem;
+  }
+
+  .mobile-whatsapp {
+    padding: 0.8rem 1.25rem;
+    max-width: 180px;
+    font-size: 0.85rem;
+  }
+}
+
+/* Acessibilidade */
+@media (prefers-reduced-motion: reduce) {
+  .navbar-missaglia * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
